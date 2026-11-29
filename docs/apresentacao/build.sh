@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Builds the standalone HTML (with document skeleton) from the artifact fragment.
+# Monta a apresentação a partir de conteudo/, referencias.bib e modelo/ (ver build.py).
+# Uso: bash docs/apresentacao/build.sh [saída.html]
 set -e
-SRC="$(dirname "$0")/apresentacao-fragmento-artefato.html"
-OUT="${1:-$(dirname "$0")/../index.html}"
-{ printf '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'; cat "$SRC"; printf '\n</body>\n</html>\n'; } > "$OUT"
-python3 - "$OUT" <<'PY'
-import sys
-p=sys.argv[1]; s=open(p,encoding='utf-8').read(); i=s.index('</style>')+len('</style>'); s=s[:i]+'\n</head>\n<body>'+s[i:]; open(p,'w',encoding='utf-8').write(s)
-PY
-echo "built $OUT"
+for PY in python3 python py; do
+  # o python3 do Windows pode ser só o atalho da Microsoft Store: confere se roda de fato
+  if command -v "$PY" >/dev/null 2>&1 && "$PY" -c "import sys" >/dev/null 2>&1; then
+    exec "$PY" "$(dirname "$0")/build.py" "$@"
+  fi
+done
+echo "erro: Python não encontrado (python3, python ou py)" >&2
+exit 1

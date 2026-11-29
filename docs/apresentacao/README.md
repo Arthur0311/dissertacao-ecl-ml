@@ -19,7 +19,13 @@ A apresentação corrente é [../index.html](../index.html). Expõe a [proposta 
 
 ## Fonte e construção
 
-`apresentacao-fragmento-artefato.html` contém metadados, estilo, conteúdo e comportamento, sem bibliotecas externas além das fontes tipográficas. O construtor adiciona o esqueleto do documento HTML.
+O conteúdo fica fora do código, em arquivos editáveis:
+
+- `conteudo/NN-nome.md`: o texto de cada seção, em Markdown. As seções ainda não migradas estão em `conteudo/NN-nome.html`.
+- `../../referencias.bib`: as obras citadas, na raiz do repositório.
+- `modelo/`: o design (`pagina.html`, `estilo.css`, `app.js`).
+
+A sintaxe está no [guia de edição](GUIA-EDICAO.md) e o plano da migração em [plano-sistema-edicao.md](plano-sistema-edicao.md).
 
 Na raiz do repositório:
 
@@ -27,13 +33,7 @@ Na raiz do repositório:
 python docs/apresentacao/build.py
 ```
 
-Ou, em Git Bash, com `python3` disponível no PATH:
-
-```bash
-bash docs/apresentacao/build.sh
-```
-
-Não editar o HTML gerado: atualizar a fonte e reconstruir. A estrutura usa o primeiro fechamento de `style` como fronteira entre cabeçalho e corpo.
+O build gera `docs/index.html` e `apresentacao-fragmento-artefato.html` (o mesmo conteúdo sem o esqueleto do documento, para publicar como artefato). Os dois são saídas: editar a fonte e reconstruir. Em Git Bash, `bash docs/apresentacao/build.sh` faz o mesmo.
 
 ## Versões anteriores
 
