@@ -51,8 +51,30 @@ Instituições de modalidades distintas não dispõem necessariamente das mesmas
 ## Base sintética
 ### A base sintética: sete entidades e uma tabela trancada
 
-::: colunas 4 {#ents}
-:::
+```componente entidades
+- nome: Instituição
+  grao: instituição–mês
+  descricao: Perfil, início, política
+- nome: Tomador
+  grao: tomador–mês
+  descricao: Características observáveis
+- nome: Contrato
+  grao: contrato
+  descricao: Modalidade, valor, prazo, taxa, garantias
+- nome: Evolução
+  grao: contrato–mês
+  descricao: Saldo, pagamentos, atraso, renegociação
+- nome: Ambiente econômico
+  grao: mês
+  descricao: Variáveis, projeções, choques
+- nome: Eventos e recuperação
+  grao: contrato–mês
+  descricao: Início do evento, fluxos, baixa
+- nome: Verdade do simulador
+  grao: contrato–data-base
+  descricao: PD verdadeira e perda esperada verdadeira
+  trancada: sim
+```
 
 ::: colunas 2 {style="margin-top:14px"}
 ::: caixa +
@@ -69,10 +91,33 @@ Saldos não negativos, amortizações coerentes, atraso compatível com pagament
 ## Famílias de DGP
 ### Cinco famílias de mecanismos geradores
 
-<div class="tabs" id="dgpTabs" role="tablist"></div>
-
-::: colunas 2 {.panel #dgpPanel}
-:::
+```componente dgp
+- rotulo: DGP-L logístico
+  papel: núcleo
+  titulo: Relações aproximadamente logísticas
+  texto: |
+    Efeitos aditivos, sem interações fortes. É o cenário de referência em que a regressão logística está próxima da especificação verdadeira.
+- rotulo: DGP-N não linear
+  papel: núcleo
+  titulo: Relações não lineares
+  texto: |
+    Interações e limiares de risco, em funções contínuas ou por partes, para que nenhum algoritmo corresponda exatamente a todos os mecanismos.
+- rotulo: DGP-C composição
+  papel: núcleo
+  titulo: Heterogeneidade de composição
+  texto: |
+    Distribuições de atributos diferentes entre origem e destino, com relação condicional de risco compartilhada e suporte comum documentado.
+- rotulo: DGP-R condicional
+  papel: núcleo
+  titulo: Heterogeneidade condicional
+  texto: |
+    A mesma característica observada exerce efeito diferente sobre o risco no destino. Inclui regiões sem suporte comum e avaliação de transferência negativa.
+- rotulo: DGP-T temporal
+  papel: sensibilidade, se o piloto permitir
+  titulo: Mudança temporal
+  texto: |
+    Alterações de taxa-base, condições macroeconômicas e sensibilidade ao ciclo, com defasagens de maturação e saída da carteira.
+```
 
 <div class="f" style="font-size:17px">Pr(Y<sub>i,t</sub> = 1 | X<sub>i,t</sub>, M<sub>t</sub>, j) = logit<sup>−1</sup>(α<sub>j</sub> + β<sub>j</sub><sup>⊤</sup>X<sub>i,t</sub> + γ<sub>j</sub><sup>⊤</sup>M<sub>t</sub>) <span class="small muted" style="font-family:var(--sans)">&nbsp; cenário introdutório, apenas uma das famílias</span></div>
 

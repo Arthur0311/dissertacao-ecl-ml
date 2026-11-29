@@ -1,6 +1,6 @@
 # Plano: sistema de edição da apresentação
 
-**Estado:** aprovado em 29/11/2026, com as recomendações D-01 a D-05 · E01 e E02 feitas; E03 feita para as seções 1 a 12 (a capa segue em HTML)
+**Estado:** aprovado em 29/11/2026, com as recomendações D-01 a D-05 · E01 a E04 feitas (texto, capa e 8 componentes em Markdown); E05 quase completa; E06 não iniciada
 **Objetivo:** editar textos, tabelas, cartões, componentes e referências da apresentação sem mexer no código. O visual atual não muda.
 
 ## 1. Situação hoje
@@ -238,3 +238,12 @@ A comparação da E03 e da E04 é feita bloco a bloco, por captura de tela. Assi
 | D-03 | O `.bib` é o mesmo do projeto LaTeX? | Sim, um `referencias.bib` na raiz, lido pelos dois |
 | D-04 | Fazer a edição pelo navegador (E06)? | Depois: avaliar quando E01 a E05 estiverem em uso |
 | D-05 | Chaves das citações | Padrão `sobrenomeano` (as de hoje, como `riley2021`), para não reescrever nada |
+
+## 7. Como ficou a E04 (29/11/2026)
+
+- Viraram blocos `componente`, com os textos no Markdown: `objetivos`, `ademp`, `hipoteses`, `heterogeneidades`, `dgp`, `entidades`, `regimes` e `cronograma`. A capa virou `00-capa.md`, com `tipo: capa`.
+- Ficaram em código as ilustrações matemáticas: curva de calibração, pontos da realização, erro de Monte Carlo, carteira fictícia da ECL, laboratório de Monte Carlo, janela da validação temporal e grafo. Elas não têm dados a editar, só parâmetros de desenho; os rótulos dos controles ficam no HTML direto da seção.
+- O componente genérico `grafico` da seção 3.6 não foi feito: nenhum gráfico atual se alimenta de uma tabela de dados. Entra quando houver resultados do simulador para mostrar.
+- O YAML dos componentes é lido por um leitor próprio do `build.py` (subconjunto documentado no guia), porque o Python do sistema não tem `pyyaml`.
+- Conferência: `ferramentas/comparar_componentes.py` clica em cada aba das duas versões e comparou 42 trechos, todos iguais; as capturas dos 51 blocos também batem.
+

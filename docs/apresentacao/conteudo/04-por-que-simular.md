@@ -32,9 +32,36 @@ Estudos de simulação avaliam métodos estatísticos em condições nas quais a
 
 O esquema obriga a definir, antes dos resultados, o que o gerador conhece, quais métodos são comparados e quais estimandos justificam cada inferência [@morris2019] [§3.3]. {.lead2}
 
-<div class="ademp" id="ademp" role="tablist"></div>
-
-<div class="box panel" id="adempPanel" aria-live="polite"></div>
+```componente ademp
+fonte: |
+  Fonte: proposta v5, seções 3.3 e 6.1, e protocolo experimental v5 (preliminar, ainda não congelado).
+itens:
+- letra: A
+  nome: Aims · objetivos
+  titulo: Objetivos
+  texto: |
+    Estimar, sob mecanismos geradores fixados, a diferença esperada de desempenho entre regimes de estimação da PD de 12 meses, em função de disponibilidade local, heterogeneidade e algoritmo (H1–H4), e medir a propagação à ECL sintética (C1).
+- letra: D
+  nome: Data-generating mechanisms
+  titulo: Mecanismos geradores
+  texto: |
+    Instituições virtuais IF-A a IF-D e cinco famílias de DGP: L (logístico), N (não linear), C (composição), R (condicional) e T (temporal). Núcleo obrigatório: L, N, C e R.
+- letra: E
+  nome: Estimands · alvos
+  titulo: Estimandos
+  texto: |
+    Central: diferença esperada de *log-loss* entre métodos na população de teste do destino. Também: erro frente à PD verdadeira, probabilidade de transferência negativa e desvio da ECL sintética frente à verdadeira.
+- letra: M
+  nome: Methods · métodos
+  titulo: Métodos
+  texto: |
+    Regimes R0 (referência simples), R1 (local), R2 (agrupado), R3 (transferido) e R4 (transferido com recalibração), com regressão logística regularizada e *gradient boosting*.
+- letra: P
+  nome: Performance measures
+  titulo: Medidas de desempenho
+  texto: |
+    *Log-loss* (primária), Brier, intercepto e inclinação de calibração, AUC-ROC, erro frente à PD verdadeira, frequência de transferência negativa e desvio monetário, com erro-padrão de Monte Carlo.
+```
 
 ::: porque
 **Por que fixar o protocolo antes?**

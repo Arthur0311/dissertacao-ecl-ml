@@ -39,21 +39,44 @@ O desenho fatorial completo pode ser inviável computacionalmente, e desenhos pa
 ## Regimes R0–R4
 ### Cinco regimes de estimação
 
-<div class="tabs" id="regTabs" role="tablist"></div>
-
-::: colunas 2
-<svg class="pl rg" id="regSvg" viewBox="0 -26 640 270" role="img" aria-label="Fluxo de dados de cada regime">
-  <path class="e" id="eRP" d="M545 28 L545 98"/><path class="e" id="eOM" d="M180 51 L250 51"/><path class="e" id="eDM" d="M180 188 C218 188 212 62 250 62"/><path class="e" id="eDC" d="M180 205 L250 205"/><path class="e" id="eMP" d="M400 51 C438 51 432 118 470 118"/><path class="e" id="eMC" d="M325 78 L325 172"/><path class="e" id="eCP" d="M400 199 C438 199 432 132 470 132"/>
-  <g class="nd" id="nO"><rect x="20" y="24" width="160" height="54" rx="12"/><text x="100" y="47">Origem</text><text x="100" y="64" style="font-size:10.5px;font-weight:400">muitos dados</text></g>
-  <g class="nd" id="nD"><rect x="20" y="172" width="160" height="54" rx="12"/><text x="100" y="195">Destino</text><text x="100" y="212" style="font-size:10.5px;font-weight:400">desenvolvimento local</text></g>
-  <g class="nd" id="nM"><rect x="250" y="24" width="150" height="54" rx="12"/><text x="325" y="55">Modelo de PD</text></g>
-  <g class="nd" id="nC"><rect x="250" y="172" width="150" height="54" rx="12"/><text x="325" y="195">Recalibração</text><text x="325" y="212" style="font-size:10.5px;font-weight:400">intercepto e inclinação</text></g>
-  <g class="nd" id="nR"><rect x="470" y="-20" width="150" height="48" rx="12"/><text x="545" y="0">Referência agregada</text><text x="545" y="16" style="font-size:10.5px;font-weight:400">taxa na data-base</text></g>
-  <g class="nd" id="nP"><rect x="470" y="98" width="150" height="54" rx="12"/><text x="545" y="121">PD no destino</text><text x="545" y="138" style="font-size:10.5px;font-weight:400">teste futuro</text></g>
-</svg>
-
-<div class="box panel" id="regPanel" aria-live="polite"></div>
-:::
+```componente regimes
+marca: "[§6.7]"
+itens:
+- codigo: R0
+  nome: Referência simples
+  descricao: |
+    Taxa agregada comparável ao evento e ao horizonte, ou estimativa suavizada fundamentada nas informações disponíveis na data-base.
+  zero_evento: |
+    Aplicável se houver base documentada; sem ela, registra-se indisponibilidade.
+  por_que: |
+    Dá o piso de comparação: um modelo só é útil se superar a referência simples.
+- codigo: R1
+  nome: Local
+  descricao: Modelo ajustado apenas com o desenvolvimento do destino.
+  zero_evento: Pode ser não estimável sem regularização ou prior apropriado.
+  por_que: |
+    É o comparador da transferência negativa: transferir só vale se não piorar o local.
+- codigo: R2
+  nome: Agrupado
+  descricao: Modelo único com dados de origem e destino elegíveis.
+  zero_evento: Executável quando houver eventos na origem.
+  por_que: |
+    Representa o compartilhamento mais simples de informação, sem tratar as carteiras como distintas.
+- codigo: R3
+  nome: Transferido
+  descricao: Treinado na origem e aplicado no destino sem atualização.
+  zero_evento: Executável; a calibração local não pode ser comprovada sem rótulos.
+  por_que: |
+    Isola o efeito de usar o modelo alheio sem adaptação; continua disponível com zero evento local.
+- codigo: R4
+  nome: Transferido + recalibração
+  descricao: |
+    Modelo da origem atualizado com intercepto e, quando suportado, inclinação estimados no destino, com estabilização.
+  zero_evento: |
+    A adaptação supervisionada pode ser não estimável; retorna a R3 ou a atualização por prior documentado.
+  por_que: |
+    Com amostra local pequena, atualizações simples de intercepto e inclinação são preferíveis à reestimação completa [@steyerberg2004].
+```
 
 R1 a R4 são avaliados com os dois algoritmos, quando a arquitetura do regime comportar. Reponderação por importância, atualização bayesiana e modelo hierárquico parcial são extensões condicionadas ao piloto [§6.7]. {.small .muted style="margin-top:8px"}
 

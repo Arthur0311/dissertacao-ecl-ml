@@ -16,7 +16,7 @@ python docs/apresentacao/build.py
 
 O build gera `docs/index.html` e para com uma mensagem `arquivo:linha` se algo estiver errado (citação sem obra, contêiner desconhecido, bloco repetido).
 
-> **Migração em curso.** As seções 1 a 12 estão em Markdown. A capa (`00-capa.html`) ainda está em HTML. Dentro das seções, os trechos em HTML direto que sobraram são os pontos onde o código desenha um componente (abas, gráficos, grafo, laboratório). Eles viram `componente` na próxima etapa; até lá, não precisam ser editados.
+Todo o texto da apresentação está nos arquivos de `conteudo/`: a capa, as 12 seções e os textos dos componentes interativos. O HTML direto que sobrou nas seções desenha ilustrações matemáticas (curva de calibração, erro de Monte Carlo, carteira fictícia da ECL, laboratório de Monte Carlo e grafo); os rótulos dos controles dessas ilustrações ficam ali mesmo, e o cálculo fica em `modelo/app.js`.
 
 ## Seção e bloco
 
@@ -103,6 +103,47 @@ Para isolar um único componente… [§1.4, §3.1, §7.2]
 ## HTML direto
 
 Um parágrafo que começa com uma marca HTML (`<div`, `<svg`, `<table`…) passa intacto até a próxima linha em branco. Serve para peças visuais únicas, como a cadeia PD × LGD × EAD e os diagramas em SVG, enquanto não viram componentes.
+
+## Componentes interativos
+
+Abas, painéis, grades desenhadas e cronograma são blocos `componente`. O bloco traz os textos e os dados em YAML; a marcação está em `modelo/componentes/NOME.html` e o desenho em `modelo/app.js`.
+
+````markdown
+```componente hipoteses
+marca: "[§4]"
+itens:
+- rotulo: H1 Disponibilidade
+  titulo: H1 — Disponibilidade local
+  texto: |
+    Onde há compartilhamento informacional útil, a vantagem média…
+
+    Segundo parágrafo, se houver. {.small .muted}
+- rotulo: H2 Heterogeneidade
+  titulo: H2 — Heterogeneidade e transferência negativa
+  texto: |
+    Com o aumento da diferença condicional…
+```
+````
+
+Os textos aceitam a mesma marcação do resto: `**negrito**`, `[@chave]`, `[§n]`. Em `texto: |`, cada linha começa com dois espaços a mais que o campo, e uma linha em branco separa parágrafos.
+
+| Componente | Onde está | Campos de cada item | Outros campos |
+|---|---|---|---|
+| `objetivos` | 2 · Objetivos | `rotulo`, `texto` | `marca` (marca da proposta ao fim do painel) |
+| `heterogeneidades` | 3 · Três heterogeneidades | `titulo`, `termo`, `texto` | — (são 3; a curva de cada um está no código, na ordem) |
+| `ademp` | 4 · ADEMP | `letra`, `nome`, `titulo`, `texto` | `fonte` |
+| `entidades` | 5 · Base sintética | `nome`, `grao`, `descricao`, `trancada: sim` (opcional) | — |
+| `dgp` | 5 · Famílias de DGP | `rotulo`, `papel`, `titulo`, `texto` | — (são 5; o gráfico de cada um está no código, na ordem) |
+| `regimes` | 6 · Regimes R0–R4 | `codigo` (R0 a R4), `nome`, `descricao`, `zero_evento`, `por_que` | `marca` |
+| `hipoteses` | 9 · H1–H4 e C1 | `rotulo`, `titulo`, `texto` | `marca` |
+| `cronograma` | 11 · Cronograma | `de`, `ate` (meses de 1 a 12), `tarefa` | — |
+
+- Dá para acrescentar ou tirar itens de objetivos, ADEMP, entidades, hipóteses e cronograma. Em heterogeneidades e DGP, o número de itens é fixo, porque cada um tem um desenho próprio no código. Nos regimes, o código diz quais nós do diagrama acendem.
+- O build confere campos obrigatórios, quantidades e meses, e aponta a linha do bloco.
+
+## Capa
+
+`00-capa.md` tem `tipo: capa` no cabeçalho e, abaixo, os campos da capa em YAML: `selo`, `titulo` (o trecho em `*itálico*` sai em vermelho), `subtitulo`, os dois botões, as órbitas (`orbita_interna`, `orbita_externa`, `destaques`), `numeros` (lista de `valor` e `texto`), `aviso` e o rodapé.
 
 ## Referências
 

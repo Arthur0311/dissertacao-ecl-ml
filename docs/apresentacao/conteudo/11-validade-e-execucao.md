@@ -39,9 +39,35 @@ Conclusões de simulação valem para os mecanismos geradores considerados [@mor
 ## Cronograma
 ### Cronograma indicativo de 12 meses
 
-<div class="gm"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
-
-<div class="gantt" id="gantt"></div>
+```componente cronograma
+- de: 1
+  ate: 2
+  tarefa: Revisão de literatura; recorte de eventos; indicadores SCR.data
+- de: 2
+  ate: 3
+  tarefa: Dicionário inspirado no 3040; DGP piloto; coerência
+- de: 3
+  ate: 4
+  tarefa: Calibração agregada; cenários confirmatórios
+- de: 4
+  ate: 5
+  tarefa: Modelos locais, agrupados, transferidos, recalibrados
+- de: 5
+  ate: 7
+  tarefa: Simulações confirmatórias; precisão de Monte Carlo
+- de: 7
+  ate: 8
+  tarefa: Sensibilidades, zero eventos, custos
+- de: 8
+  ate: 9
+  tarefa: ECL sintética; fronteira; regra de seleção
+- de: 9
+  ate: 10
+  tarefa: Inferência e relatório de limites de validade
+- de: 10
+  ate: 12
+  tarefa: Redação, orientação e revisão final
+```
 
 Os prazos pressupõem aprovação do piloto nos quatro primeiros meses. Se a simulação longitudinal completa exceder os recursos, o núcleo mínimo será um DGP de evento em horizonte fixo, relatado como redução de escopo [§10.2]. O roteiro é técnico e não fixa a data de defesa. {.small .muted style="margin-top:10px"}
 

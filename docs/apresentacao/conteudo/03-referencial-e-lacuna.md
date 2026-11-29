@@ -9,8 +9,20 @@ icone: book
 
 A proposta separa a heterogeneidade em três componentes [§3.2], que correspondem à taxonomia de mudança de distribuição da literatura [@moreno2012]. <span style="color:var(--blue);font-weight:600">Origem</span> em azul, <span style="color:var(--accent);font-weight:600">destino</span> em vermelho. {.lead2}
 
-::: colunas 3 {#shifts}
-:::
+```componente heterogeneidades
+- titulo: Taxa-base
+  termo: prior shift
+  texto: |
+    Mesma relação entre atributo e risco, em outro nível. A curva sobe ou desce inteira.
+- titulo: Composição
+  termo: covariate shift
+  texto: |
+    A mesma curva de risco, mas o destino concentra tomadores em outra região do atributo.
+- titulo: Relação condicional
+  termo: concept shift
+  texto: |
+    O mesmo atributo tem efeito diferente sobre o risco no destino. A curva muda de forma.
+```
 
 ::: porque +
 **Por que separar os três?**

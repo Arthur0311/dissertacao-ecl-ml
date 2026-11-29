@@ -9,9 +9,40 @@ icone: bulb
 
 Estimando central: a diferença esperada de desempenho preditivo entre métodos na população de teste do destino, sob mecanismo gerador fixado [§4]. {.lead2}
 
-<div class="tabs" id="hypTabs" role="tablist"></div>
+```componente hipoteses
+marca: "[§4]"
+itens:
+- rotulo: H1 Disponibilidade
+  titulo: H1 — Disponibilidade local
+  texto: |
+    Onde há compartilhamento informacional útil, a vantagem média do modelo transferido e adaptado sobre o local tende a **diminuir** com o aumento do número de eventos disponíveis no destino.
 
-<div class="box panel" id="hypPanel" aria-live="polite"></div>
+    Teste: contraste pareado de *log-loss* em função da disponibilidade. A relação não é imposta como monotônica e pode não se verificar em todos os DGPs. {.small .muted}
+- rotulo: H2 Heterogeneidade
+  titulo: H2 — Heterogeneidade e transferência negativa
+  texto: |
+    Com o aumento da diferença condicional entre carteiras, a frequência e/ou a magnitude da transferência negativa tendem a **aumentar**, sobretudo quando a adaptação não recupera as relações específicas do destino.
+
+    Teste: contrastes pareados sob níveis controlados de heterogeneidade de composição e de relação condicional. {.small .muted}
+- rotulo: H3 Recalibração
+  titulo: H3 — Recalibração
+  texto: |
+    Quando as carteiras diferem predominantemente em taxa-base, o transferido com recalibração local tende a ter **melhor calibração média** que o transferido sem adaptação, desde que haja informação local suficiente.
+
+    A hipótese não presume correção adequada de diferenças condicionais. {.small .muted}
+- rotulo: H4 Algoritmo
+  titulo: H4 — Especificação do algoritmo
+  texto: |
+    A vantagem relativa entre *gradient boosting* e regressão logística regularizada depende **conjuntamente** do tamanho amostral e do mecanismo gerador. Prevê-se ausência de superioridade sistemática do algoritmo complexo em DGPs logísticos, com vantagem potencial em DGPs não lineares com informação suficiente.
+
+    Teste: interação entre algoritmo, volume local e tipo de DGP. {.small .muted}
+- rotulo: C1 Contábil
+  titulo: C1 — Desdobramento contábil pré-especificado
+  texto: |
+    Diferenças de PD entre métodos produzem diferenças no erro da ECL sintética; a magnitude depende da distribuição das exposições, das recuperações e do desconto.
+
+    Análise predominantemente quantitativa e descritiva, com intervalos de Monte Carlo e sensibilidade às hipóteses do simulador. {.small .muted}
+```
 
 ::: limite
 **Hipóteses dependentes de cenário.** Os sinais podem variar entre DGPs. Resultados discrepantes são interpretados como dependência das condições de geração, não como inconsistência a ocultar [§4].

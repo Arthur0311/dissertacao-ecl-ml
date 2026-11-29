@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+var DADOS={{dados}};
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var NS='http://www.w3.org/2000/svg';
 function S(tag,at,txt){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
@@ -119,33 +120,13 @@ function tabs(host,items,render,cls){
 function swap(p,html){p.classList.remove('panel');void p.offsetWidth;p.innerHTML=html;p.classList.add('panel')}
 
 /* Objetivos */
-tabs($('#objTabs'),[
- {l:'1 Cenários',h:'<b>Construir cenários</b> de carteiras sintéticas com diferentes históricos, perfis de tomadores e relações de risco, utilizando estatísticas públicas brasileiras para fundamentar características agregadas selecionadas.'},
- {l:'2 Comparar',h:'<b>Comparar</b> as estimativas de PD de 12 meses de modelos locais, transferidos e recalibrados com as referências disponíveis em cada cenário, avaliando também o treinamento agrupado quando houver acesso aos dados individuais da origem.'},
- {l:'3 Informação local',h:'<b>Examinar</b> como o número de tomadores, a extensão do histórico e a quantidade de eventos locais observados afetam a viabilidade e o desempenho de cada estratégia.'},
- {l:'4 Heterogeneidade',h:'<b>Analisar</b> como diferenças de composição, nível de risco e relação entre os atributos e a inadimplência afetam a transferência entre carteiras.'},
- {l:'5 Algoritmo',h:'<b>Avaliar</b> como a complexidade do algoritmo interage com a disponibilidade de dados e a estrutura do risco, comparando regressão logística regularizada e <i>gradient boosting</i> sob diferentes mecanismos geradores.'},
- {l:'6 Condições',h:'<b>Identificar</b> as condições em que cada estratégia produz melhores probabilidades na carteira de destino, considerando desempenho preditivo, calibração, erro frente à PD de referência e estabilidade entre replicações.'},
- {l:'7 Perda esperada',h:'<b>Quantificar</b> a repercussão dos erros de PD sobre a perda esperada simulada, sob premissas comuns de exposição, recuperação e desconto.'}
-],function(it,i){swap($('#objPanel'),'<span class="tag a">Objetivo específico '+(i+1)+' de 7</span><p style="font-size:16px;margin:0">'+it.h+' <i class="s" title="Proposta v5, seção 2.2">§2.2</i></p>')});
+tabs($('#objTabs'),DADOS.objetivos.itens,function(it,i){swap($('#objPanel'),'<span class="tag a">Objetivo específico '+(i+1)+' de '+DADOS.objetivos.itens.length+'</span><p style="font-size:16px;margin:0">'+it.h+(DADOS.objetivos.marca?' '+DADOS.objetivos.marca:'')+'</p>')});
 
 /* ADEMP */
-tabs($('#ademp'),[
- {l:'<b>A</b><span>Aims · objetivos</span>',h:'<h4>Objetivos</h4><p>Estimar, sob mecanismos geradores fixados, a diferença esperada de desempenho entre regimes de estimação da PD de 12 meses, em função de disponibilidade local, heterogeneidade e algoritmo (H1–H4), e medir a propagação à ECL sintética (C1).</p>'},
- {l:'<b>D</b><span>Data-generating mechanisms</span>',h:'<h4>Mecanismos geradores</h4><p>Instituições virtuais IF-A a IF-D e cinco famílias de DGP: L (logístico), N (não linear), C (composição), R (condicional) e T (temporal). Núcleo obrigatório: L, N, C e R.</p>'},
- {l:'<b>E</b><span>Estimands · alvos</span>',h:'<h4>Estimandos</h4><p>Central: diferença esperada de <i>log-loss</i> entre métodos na população de teste do destino. Também: erro frente à PD verdadeira, probabilidade de transferência negativa e desvio da ECL sintética frente à verdadeira.</p>'},
- {l:'<b>M</b><span>Methods · métodos</span>',h:'<h4>Métodos</h4><p>Regimes R0 (referência simples), R1 (local), R2 (agrupado), R3 (transferido) e R4 (transferido com recalibração), com regressão logística regularizada e <i>gradient boosting</i>.</p>'},
- {l:'<b>P</b><span>Performance measures</span>',h:'<h4>Medidas de desempenho</h4><p><i>Log-loss</i> (primária), Brier, intercepto e inclinação de calibração, AUC-ROC, erro frente à PD verdadeira, frequência de transferência negativa e desvio monetário, com erro-padrão de Monte Carlo.</p>'}
-],function(it){swap($('#adempPanel'),it.h+'<p class="small muted" style="margin:0">Fonte: proposta v5, seções 3.3 e 6.1, e protocolo experimental v5 (preliminar, ainda não congelado).</p>')},' ');
+tabs($('#ademp'),DADOS.ademp.itens,function(it){swap($('#adempPanel'),it.h+(DADOS.ademp.fonte?'<p class="small muted" style="margin:0">'+DADOS.ademp.fonte+'</p>':''))},' ');
 
 /* Hipóteses */
-tabs($('#hypTabs'),[
- {l:'H1 Disponibilidade',h:'<h4>H1 — Disponibilidade local</h4><p>Onde há compartilhamento informacional útil, a vantagem média do modelo transferido e adaptado sobre o local tende a <b>diminuir</b> com o aumento do número de eventos disponíveis no destino.</p><p class="small muted">Teste: contraste pareado de <i>log-loss</i> em função da disponibilidade. A relação não é imposta como monotônica e pode não se verificar em todos os DGPs.</p>'},
- {l:'H2 Heterogeneidade',h:'<h4>H2 — Heterogeneidade e transferência negativa</h4><p>Com o aumento da diferença condicional entre carteiras, a frequência e/ou a magnitude da transferência negativa tendem a <b>aumentar</b>, sobretudo quando a adaptação não recupera as relações específicas do destino.</p><p class="small muted">Teste: contrastes pareados sob níveis controlados de heterogeneidade de composição e de relação condicional.</p>'},
- {l:'H3 Recalibração',h:'<h4>H3 — Recalibração</h4><p>Quando as carteiras diferem predominantemente em taxa-base, o transferido com recalibração local tende a ter <b>melhor calibração média</b> que o transferido sem adaptação, desde que haja informação local suficiente.</p><p class="small muted">A hipótese não presume correção adequada de diferenças condicionais.</p>'},
- {l:'H4 Algoritmo',h:'<h4>H4 — Especificação do algoritmo</h4><p>A vantagem relativa entre <i>gradient boosting</i> e regressão logística regularizada depende <b>conjuntamente</b> do tamanho amostral e do mecanismo gerador. Prevê-se ausência de superioridade sistemática do algoritmo complexo em DGPs logísticos, com vantagem potencial em DGPs não lineares com informação suficiente.</p><p class="small muted">Teste: interação entre algoritmo, volume local e tipo de DGP.</p>'},
- {l:'C1 Contábil',h:'<h4>C1 — Desdobramento contábil pré-especificado</h4><p>Diferenças de PD entre métodos produzem diferenças no erro da ECL sintética; a magnitude depende da distribuição das exposições, das recuperações e do desconto.</p><p class="small muted">Análise predominantemente quantitativa e descritiva, com intervalos de Monte Carlo e sensibilidade às hipóteses do simulador.</p>'}
-],function(it){swap($('#hypPanel'),it.h+'<p class="small" style="margin:0"><i class="s" title="Proposta v5, seção 4">§4</i></p>')});
+tabs($('#hypTabs'),DADOS.hipoteses.itens,function(it){swap($('#hypPanel'),it.h+(DADOS.hipoteses.marca?'<p class="small" style="margin:0">'+DADOS.hipoteses.marca+'</p>':''))});
 
 /* ---------- Curvas auxiliares ---------- */
 var sig=function(z){return 1/(1+Math.exp(-z))}, logit=function(p){return Math.log(p/(1-p))};
@@ -160,36 +141,31 @@ function miniPlot(o){ /* o: curvas e densidades em eixo x∈[-3,3], y∈[0,1] */
   return s;
 }
 var base=function(x){return sig(-1.4+1.1*x)};
-[{t:'Taxa-base',tg:'prior shift',d:'Mesma relação entre atributo e risco, em outro nível. A curva sobe ou desce inteira.',o:{curves:[{c:'lo',f:base},{c:'ld',f:function(x){return sig(-.3+1.1*x)}}]}},
- {t:'Composição',tg:'covariate shift',d:'A mesma curva de risco, mas o destino concentra tomadores em outra região do atributo.',o:{dens:[{c:'fo',m:-.8,s:.8},{c:'fd',m:1,s:.7}],curves:[{c:'ln',f:base}]}},
- {t:'Relação condicional',tg:'concept shift',d:'O mesmo atributo tem efeito diferente sobre o risco no destino. A curva muda de forma.',o:{curves:[{c:'lo',f:base},{c:'ld',f:function(x){return sig(-.9-.5*x+.5*x*x-.6)}}]}}
-].forEach(function(it){var b=H('div','box','<span class="tag a">'+it.t+'</span> <span class="small muted mono">'+it.tg+'</span>');b.appendChild(miniPlot(it.o));b.appendChild(H('p','small',it.d));$('#shifts').appendChild(b)});
+[{o:{curves:[{c:'lo',f:base},{c:'ld',f:function(x){return sig(-.3+1.1*x)}}]}},
+ {o:{dens:[{c:'fo',m:-.8,s:.8},{c:'fd',m:1,s:.7}],curves:[{c:'ln',f:base}]}},
+ {o:{curves:[{c:'lo',f:base},{c:'ld',f:function(x){return sig(-.9-.5*x+.5*x*x-.6)}}]}}
+].map(function(x,i){var it=DADOS.heterogeneidades.itens[i];return {t:it.t,tg:it.tg,d:it.d,o:x.o}}).forEach(function(it){var b=H('div','box','<span class="tag a">'+it.t+'</span> <span class="small muted mono">'+it.tg+'</span>');b.appendChild(miniPlot(it.o));b.appendChild(H('p','small',it.d));$('#shifts').appendChild(b)});
 
 /* DGP */
 var DG=[
- {l:'DGP-L logístico',tg:'núcleo',h:'<h4>Relações aproximadamente logísticas</h4><p>Efeitos aditivos, sem interações fortes. É o cenário de referência em que a regressão logística está próxima da especificação verdadeira.</p>',o:{curves:[{c:'ld',f:base}]}},
- {l:'DGP-N não linear',tg:'núcleo',h:'<h4>Relações não lineares</h4><p>Interações e limiares de risco, em funções contínuas ou por partes, para que nenhum algoritmo corresponda exatamente a todos os mecanismos.</p>',o:{curves:[{c:'ld',f:function(x){return .06+.5*sig(6*(x-.6))+.22*Math.exp(-Math.pow(x+1.6,2)/.3)}}]}},
- {l:'DGP-C composição',tg:'núcleo',h:'<h4>Heterogeneidade de composição</h4><p>Distribuições de atributos diferentes entre origem e destino, com relação condicional de risco compartilhada e suporte comum documentado.</p>',o:{dens:[{c:'fo',m:-.8,s:.8},{c:'fd',m:1,s:.7}],curves:[{c:'ln',f:base}]}},
- {l:'DGP-R condicional',tg:'núcleo',h:'<h4>Heterogeneidade condicional</h4><p>A mesma característica observada exerce efeito diferente sobre o risco no destino. Inclui regiões sem suporte comum e avaliação de transferência negativa.</p>',o:{curves:[{c:'lo',f:base},{c:'ld',f:function(x){return sig(-1.2-.9*x)}}]}},
- {l:'DGP-T temporal',tg:'sensibilidade, se o piloto permitir',h:'<h4>Mudança temporal</h4><p>Alterações de taxa-base, condições macroeconômicas e sensibilidade ao ciclo, com defasagens de maturação e saída da carteira.</p>',o:{xl:'tempo',yl:'taxa-base',curves:[{c:'ld',f:function(x){return .22+.16*Math.sin(1.3*x)+.07*x}}]}}];
+ {o:{curves:[{c:'ld',f:base}]}},
+ {o:{curves:[{c:'ld',f:function(x){return .06+.5*sig(6*(x-.6))+.22*Math.exp(-Math.pow(x+1.6,2)/.3)}}]}},
+ {o:{dens:[{c:'fo',m:-.8,s:.8},{c:'fd',m:1,s:.7}],curves:[{c:'ln',f:base}]}},
+ {o:{curves:[{c:'lo',f:base},{c:'ld',f:function(x){return sig(-1.2-.9*x)}}]}},
+ {o:{xl:'tempo',yl:'taxa-base',curves:[{c:'ld',f:function(x){return .22+.16*Math.sin(1.3*x)+.07*x}}]}}].map(function(x,i){var it=DADOS.dgp.itens[i];return {l:it.l,tg:it.tg,h:it.h,o:x.o}});
 tabs($('#dgpTabs'),DG,function(it){var p=$('#dgpPanel');p.classList.remove('panel');void p.offsetWidth;p.innerHTML='';var a=H('div','box');a.appendChild(miniPlot(it.o));a.classList.add('in');var b=H('div',null,'<span class="tag '+(it.tg==='núcleo'?'a':'y')+'">'+it.tg+'</span>'+it.h+'<p class="small muted">Esboço ilustrativo da forma funcional; os parâmetros serão fixados antes do experimento final. <i class="s" title="Proposta v5, seção 6.4">§6.4</i></p>');p.appendChild(a);p.appendChild(b);p.classList.add('panel')});
 
 /* Entidades */
-[['Instituição','instituição–mês','Perfil, início, política'],['Tomador','tomador–mês','Características observáveis'],['Contrato','contrato','Modalidade, valor, prazo, taxa, garantias'],['Evolução','contrato–mês','Saldo, pagamentos, atraso, renegociação'],['Ambiente econômico','mês','Variáveis, projeções, choques'],['Eventos e recuperação','contrato–mês','Início do evento, fluxos, baixa'],['Verdade do simulador','contrato–data-base','PD verdadeira e perda esperada verdadeira']].forEach(function(e,i){
-  var lock=i===6,b=H('div','box','<span class="tag '+(lock?'a':'')+'">'+e[1]+'</span><h4>'+(lock?'<span style="display:inline-block;width:15px;vertical-align:-2px;color:var(--accent)" class="ic2">'+icon('lock')+'</span> ':'')+e[0]+'</h4><p class="small">'+e[2]+(lock?'. <b>Inacessível aos modelos.</b>':'')+'</p>');
+DADOS.entidades.itens.forEach(function(e,i){
+  var lock=!!e[3],b=H('div','box','<span class="tag '+(lock?'a':'')+'">'+e[1]+'</span><h4>'+(lock?'<span style="display:inline-block;width:15px;vertical-align:-2px;color:var(--accent)" class="ic2">'+icon('lock')+'</span> ':'')+e[0]+'</h4><p class="small">'+e[2]+(lock?'. <b>Inacessível aos modelos.</b>':'')+'</p>');
   if(lock){b.style.borderColor='var(--accent)';b.style.background='var(--accent-soft)'}b.setAttribute('data-step','');$('#ents').appendChild(b)});
 $$('.ic2 svg').forEach(function(s){s.style.cssText='width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2'});
 
 /* Regimes */
-var RG=[
- {l:'R0',n:'Referência simples',on:['nR','nP','eRP'],d:'Taxa agregada comparável ao evento e ao horizonte, ou estimativa suavizada fundamentada nas informações disponíveis na data-base.',z:'Aplicável se houver base documentada; sem ela, registra-se indisponibilidade.',w:'Dá o piso de comparação: um modelo só é útil se superar a referência simples.'},
- {l:'R1',n:'Local',on:['nD','nM','nP','eDM','eMP'],d:'Modelo ajustado apenas com o desenvolvimento do destino.',z:'Pode ser não estimável sem regularização ou prior apropriado.',w:'É o comparador da transferência negativa: transferir só vale se não piorar o local.'},
- {l:'R2',n:'Agrupado',on:['nO','nD','nM','nP','eOM','eDM','eMP'],d:'Modelo único com dados de origem e destino elegíveis.',z:'Executável quando houver eventos na origem.',w:'Representa o compartilhamento mais simples de informação, sem tratar as carteiras como distintas.'},
- {l:'R3',n:'Transferido',on:['nO','nM','nP','eOM','eMP'],d:'Treinado na origem e aplicado no destino sem atualização.',z:'Executável; a calibração local não pode ser comprovada sem rótulos.',w:'Isola o efeito de usar o modelo alheio sem adaptação; continua disponível com zero evento local.'},
- {l:'R4',n:'Transferido + recalibração',on:['nO','nD','nM','nC','nP','eOM','eMC','eDC','eCP'],d:'Modelo da origem atualizado com intercepto e, quando suportado, inclinação estimados no destino, com estabilização.',z:'A adaptação supervisionada pode ser não estimável; retorna a R3 ou a atualização por prior documentado.',w:'Com amostra local pequena, atualizações simples de intercepto e inclinação são preferíveis à reestimação completa <cite data-r="steyerberg2004"></cite>.'}];
+var RG=(function(){var ON={R0:['nR','nP','eRP'],R1:['nD','nM','nP','eDM','eMP'],R2:['nO','nD','nM','nP','eOM','eDM','eMP'],R3:['nO','nM','nP','eOM','eMP'],R4:['nO','nD','nM','nC','nP','eOM','eMC','eDC','eCP']};return DADOS.regimes.itens.map(function(r){return {l:r.l,n:r.n,d:r.d,z:r.z,w:r.w,on:ON[r.l]||[]}})})();
 tabs($('#regTabs'),RG.map(function(r){r.l=r.l+' '+r.n;return r}),function(r){
   $$('#regSvg .nd,#regSvg .e').forEach(function(e){e.classList.toggle('on',r.on.indexOf(e.id)>=0)});
-  swap($('#regPanel'),'<h4>'+r.l+'</h4><p>'+r.d+'</p><p><span class="tag y">Com zero evento local</span><br>'+r.z+'</p><p style="margin:0"><span class="tag a">Por que entra na comparação</span><br>'+r.w.replace(/<cite data-r="(\w+)"><\/cite>/,function(m,k){return '<button class="c x" data-k="'+k+'">'+REFS[k].s+'</button>'})+' <i class="s" title="Proposta v5, seção 6.7">§6.7</i></p>');
+  swap($('#regPanel'),'<h4>'+r.l+'</h4><p>'+r.d+'</p><p><span class="tag y">Com zero evento local</span><br>'+r.z+'</p><p style="margin:0"><span class="tag a">Por que entra na comparação</span><br>'+r.w.replace(/<cite data-r="(\w+)"><\/cite>/,function(m,k){return '<button class="c x" data-k="'+k+'">'+REFS[k].s+'</button>'})+(DADOS.regimes.marca?' '+DADOS.regimes.marca:'')+'</p>');
 });
 (usedIn.steyerberg2004=usedIn.steyerberg2004||[]).unshift($('#regSvg').closest('.slide'));
 
@@ -210,7 +186,7 @@ tabs($('#regTabs'),RG.map(function(r){r.l=r.l+' '+r.n;return r}),function(r){
   dots($('#dOrig'),24,54,172,144,150,.1);dots($('#dDest'),344,84,152,84,14,.1)})();
 
 /* Linha do tempo / Gantt */
-[[1,2,'Revisão de literatura; recorte de eventos; indicadores SCR.data'],[2,3,'Dicionário inspirado no 3040; DGP piloto; coerência'],[3,4,'Calibração agregada; cenários confirmatórios'],[4,5,'Modelos locais, agrupados, transferidos, recalibrados'],[5,7,'Simulações confirmatórias; precisão de Monte Carlo'],[7,8,'Sensibilidades, zero eventos, custos'],[8,9,'ECL sintética; fronteira; regra de seleção'],[9,10,'Inferência e relatório de limites de validade'],[10,12,'Redação, orientação e revisão final']].forEach(function(g,i){
+DADOS.cronograma.itens.forEach(function(g,i){
   var r=H('div','grow','<span>'+g[0]+'–'+g[1]+'</span>');var b=H('div','gbar'+(i%2?' alt':''),'<i>'+g[2]+'</i>');b.style.gridColumn=(g[0]+1)+' / '+(g[1]+2);b.style.transitionDelay=(i*90)+'ms';r.appendChild(b);$('#gantt').appendChild(r)});
 
 /* Três grandezas */
