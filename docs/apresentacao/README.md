@@ -6,8 +6,9 @@ A apresentação corrente é [../index.html](../index.html). Expõe a [proposta 
 
 - **Modo documento.** A página inicial lista as seções em cartões. Cada seção abre como página de leitura, com navegação para a anterior e a próxima.
 - **Modo apresentação.** Botão Apresentar ou tecla `P`. Setas, espaço ou toque lateral avançam; os itens de cada slide entram um a um. `F` alterna tela cheia, `T` alterna o tema, `Esc` sai.
+- **Sumário.** Botão Sumário na barra superior, ícone de lista na barra da apresentação (ou clique no nome do bloco atual) e tecla `S`. Lista as 12 seções e os 51 blocos, marca onde a pessoa está, filtra por texto e leva direto ao bloco escolhido, nos dois modos. Setas percorrem a lista, `Enter` vai e `Esc` fecha.
 - **Citações.** Cada chave de citação abre a referência completa e leva ao grafo. As marcas `§` indicam a seção da proposta v5 que sustenta a afirmação.
-- **Grafo de referências.** Último bloco. Nós arrastáveis, busca, detalhe com a lista de blocos em que cada obra é citada e alternância para a lista em APA.
+- **Grafo de referências.** Último bloco. Nós arrastáveis, busca, detalhe com a lista de blocos em que cada obra é citada e alternância para a lista em APA. Navegação: arrastar o fundo move o grafo, `Ctrl` + roda (ou pinça) amplia, os botões `+`, `−` e enquadrar ficam no canto, passar o mouse realça a vizinhança e o duplo clique aproxima o nó e seus vizinhos. Dois arranjos: **Por tema** (forças) e **Por ano** (uma faixa por tema, uma coluna por ano). **Linha do tempo:** o botão anima o grafo na ordem de publicação, ano a ano, com o ano corrente ao fundo e as obras que entram; o controle deslizante mostra o grafo até qualquer ano. A animação roda sozinha na primeira vez que o bloco aparece, exceto com movimento reduzido no sistema. O ano vem da chave da citação; obras sem data entram por último.
 
 ## Regras de conteúdo
 
