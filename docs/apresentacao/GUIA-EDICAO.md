@@ -16,7 +16,7 @@ python docs/apresentacao/build.py
 
 O build gera `docs/index.html` e para com uma mensagem `arquivo:linha` se algo estiver errado (citação sem obra, contêiner desconhecido, bloco repetido).
 
-> **Migração em curso.** As seções que ainda estão em `conteudo/NN-nome.html` continuam em HTML e entram como estão. Hoje, só a seção 1 está em Markdown.
+> **Migração em curso.** As seções 1 a 12 estão em Markdown. A capa (`00-capa.html`) ainda está em HTML. Dentro das seções, os trechos em HTML direto que sobraram são os pontos onde o código desenha um componente (abas, gráficos, grafo, laboratório). Eles viram `componente` na próxima etapa; até lá, não precisam ser editados.
 
 ## Seção e bloco
 
@@ -81,7 +81,8 @@ Para isolar um único componente… [§1.4, §3.1, §7.2]
 | `colunas 2`, `colunas 3`, `colunas 4` | grade |
 | `grupo` | agrupa itens dentro de uma coluna, sem moldura |
 | `nota` | texto menor e mais claro |
-| `tabela` | tabela (também sai sem o contêiner) |
+| `tabela` | tabela (também sai sem o contêiner); `::: tabela {#choices}` dá um identificador à tabela |
+| `conferir` | lista com caixas de marcar (`::: conferir` com uma lista de `-` dentro) |
 
 - O `+` depois do nome faz o item entrar com um clique no modo apresentação.
 - `{style="…"}`, `{.classe}` e `{#id}` no fim da linha de abertura acrescentam atributos.
@@ -93,7 +94,11 @@ Para isolar um único componente… [§1.4, §3.1, §7.2]
 | Objetivo | Hipótese ou análise | Desfechos |
 |---|---|---|
 | 2 e 3 | **H1** | Diferença de log-loss [@riley2021] |
+| 4 e 6 | **H2** | Transferência negativa | {+}
 ```
+
+- `{+}` depois da última barra faz a linha entrar com um clique.
+- Em listas, `- item {+}` faz o mesmo com o item.
 
 ## HTML direto
 

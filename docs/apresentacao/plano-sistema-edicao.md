@@ -1,6 +1,6 @@
 # Plano: sistema de edição da apresentação
 
-**Estado:** aprovado em 29/11/2026, com as recomendações D-01 a D-05 · E01 e E02 feitas; E03 em curso (seção 1 migrada)
+**Estado:** aprovado em 29/11/2026, com as recomendações D-01 a D-05 · E01 e E02 feitas; E03 feita para as seções 1 a 12 (a capa segue em HTML)
 **Objetivo:** editar textos, tabelas, cartões, componentes e referências da apresentação sem mexer no código. O visual atual não muda.
 
 ## 1. Situação hoje

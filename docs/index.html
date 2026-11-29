@@ -326,21 +326,12 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Objetivos e delimitação" data-desc="Objetivo geral, sete objetivos específicos e as fronteiras do que a pesquisa afirma" data-ic="target">
   <article class="slide" data-t="Objetivos">
     <h3>Objetivo geral e objetivos específicos</h3>
-    <p class="lead2">Avaliar, por simulações de Monte Carlo com carteiras de crédito sintéticas, como disponibilidade de dados locais, heterogeneidade entre carteiras e complexidade dos algoritmos influenciam a qualidade da PD em 12 meses obtida por estratégias com e sem transferência de aprendizado, examinando a repercussão na perda esperada simulada <i class="s" title="Proposta v5, seção 2.1">§2.1</i>.</p>
-    <div class="tabs" id="objTabs" role="tablist"></div>
-    <div class="box panel" id="objPanel" aria-live="polite"></div>
+    <p class="lead2">Avaliar, por simulações de Monte Carlo com carteiras de crédito sintéticas, como disponibilidade de dados locais, heterogeneidade entre carteiras e complexidade dos algoritmos influenciam a qualidade da PD em 12 meses obtida por estratégias com e sem transferência de aprendizado, examinando a repercussão na perda esperada simulada <i class="s" title="Proposta v5, seção 2.1">§2.1</i>.</p><div class="tabs" id="objTabs" role="tablist"></div><div class="box panel" id="objPanel" aria-live="polite"></div>
   </article>
+
   <article class="slide" data-t="Delimitação">
     <h3>Delimitação: o que está dentro e o que está fora</h3>
-    <div class="g3">
-      <div class="box" data-step><span class="tag a">Objeto estatístico</span><p>PD do primeiro atraso superior a 90 dias em até 12 meses, para contratos sem o evento na data-base. É <i>proxy</i> operacional <i class="s" title="Proposta v5, seção 1.4">§1.4</i>.</p></div>
-      <div class="box" data-step><span class="tag a">População</span><p>Instituições e carteiras <b>virtuais</b>, com perfis estilizados. Não é amostra representativa de instituições brasileiras <i class="s" title="Proposta v5, seção 1.4">§1.4</i>.</p></div>
-      <div class="box" data-step><span class="tag a">Fontes</span><p>Leiaute público do Documento 3040, agregados do SCR.data, séries macroeconômicas públicas e literatura <cite data-r="doc3040 scrdata"></cite>.</p></div>
-    </div>
-    <div class="g2" style="margin-top:14px">
-      <div class="why" data-step style="margin-top:0"><b class="t">Por que 90 dias e 12 meses?</b><p>A IFRS 9 adota a presunção refutável de que a inadimplência não ocorre depois de 90 dias de atraso e define a perda esperada de 12 meses a partir dos eventos de inadimplência possíveis nesse horizonte <cite data-r="ifrs9"></cite>. O horizonte único permite comparação uniforme entre métodos; 3 e 6 meses ficam como sensibilidade <i class="s" title="Proposta v5, seção 1.4">§1.4</i>.</p></div>
-      <div class="limit" data-step style="margin-top:0"><p><b>Exclusões.</b> Validação regulatória para instituições concretas, ECL por toda a vida em dados reais, balanço integral, piso de provisão por carteira C1–C5, inferência sobre decisões gerenciais e produto comercial. LGD e EAD não são modeladas por ML <i class="s" title="Proposta v5, seção 1.4">§1.4</i>.</p></div>
-    </div>
+    <div class="g3"><div class="box" data-step><span class="tag a">Objeto estatístico</span><p>PD do primeiro atraso superior a 90 dias em até 12 meses, para contratos sem o evento na data-base. É <i>proxy</i> operacional <i class="s" title="Proposta v5, seção 1.4">§1.4</i>.</p></div><div class="box" data-step><span class="tag a">População</span><p>Instituições e carteiras <b>virtuais</b>, com perfis estilizados. Não é amostra representativa de instituições brasileiras <i class="s" title="Proposta v5, seção 1.4">§1.4</i>.</p></div><div class="box" data-step><span class="tag a">Fontes</span><p>Leiaute público do Documento 3040, agregados do SCR.data, séries macroeconômicas públicas e literatura <cite data-r="doc3040 scrdata"></cite>.</p></div></div><div class="g2" style="margin-top:14px"><div class="why" data-step style="margin-top:0"><b class="t">Por que 90 dias e 12 meses?</b><p>A IFRS 9 adota a presunção refutável de que a inadimplência não ocorre depois de 90 dias de atraso e define a perda esperada de 12 meses a partir dos eventos de inadimplência possíveis nesse horizonte <cite data-r="ifrs9"></cite>. O horizonte único permite comparação uniforme entre métodos; 3 e 6 meses ficam como sensibilidade <i class="s" title="Proposta v5, seção 1.4">§1.4</i>.</p></div><div class="limit" data-step style="margin-top:0"><p><b>Exclusões.</b> Validação regulatória para instituições concretas, ECL por toda a vida em dados reais, balanço integral, piso de provisão por carteira C1–C5, inferência sobre decisões gerenciais e produto comercial. LGD e EAD não são modeladas por ML <i class="s" title="Proposta v5, seção 1.4">§1.4</i>.</p></div></div>
   </article>
 </section>
 
@@ -348,39 +339,21 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Referencial e lacuna" data-desc="Tipos de heterogeneidade, calibração e a lacuna candidata, ainda a confirmar pela mini revisão" data-ic="book">
   <article class="slide" data-t="Três heterogeneidades">
     <h3>Três formas de duas carteiras serem diferentes</h3>
-    <p class="lead2">A proposta separa a heterogeneidade em três componentes <i class="s" title="Proposta v5, seção 3.2">§3.2</i>, que correspondem à taxonomia de mudança de distribuição da literatura <cite data-r="moreno2012"></cite>. <span style="color:var(--blue);font-weight:600">Origem</span> em azul, <span style="color:var(--accent);font-weight:600">destino</span> em vermelho.</p>
-    <div class="g3" id="shifts"></div>
-    <div class="why" data-step><b class="t">Por que separar os três?</b><p>Porque o remédio depende do tipo. A correção de intercepto trata diferenças de taxa-base. A reponderação por importância corrige diferenças de composição, mas supõe relação condicional estável e suporte comum <cite data-r="shimodaira2000"></cite>, e pesos extremos aumentam a variância <cite data-r="sugiyama2007"></cite>. Diferenças na relação condicional podem provocar transferência negativa <cite data-r="panyang2010"></cite>.</p></div>
+    <p class="lead2">A proposta separa a heterogeneidade em três componentes <i class="s" title="Proposta v5, seção 3.2">§3.2</i>, que correspondem à taxonomia de mudança de distribuição da literatura <cite data-r="moreno2012"></cite>. <span style="color:var(--blue);font-weight:600">Origem</span> em azul, <span style="color:var(--accent);font-weight:600">destino</span> em vermelho.</p><div class="g3" id="shifts"></div><div class="why" data-step><b class="t">Por que separar os três?</b><p>Porque o remédio depende do tipo. A correção de intercepto trata diferenças de taxa-base. A reponderação por importância corrige diferenças de composição, mas supõe relação condicional estável e suporte comum <cite data-r="shimodaira2000"></cite>, e pesos extremos aumentam a variância <cite data-r="sugiyama2007"></cite>. Diferenças na relação condicional podem provocar transferência negativa <cite data-r="panyang2010"></cite>.</p></div>
   </article>
 
   <article class="slide" data-t="Calibração">
     <h3>Calibração: a probabilidade prevista corresponde ao risco?</h3>
-    <div class="g2">
-      <div>
-        <svg class="pl" id="calPlot" viewBox="0 0 320 300" role="img" aria-label="Curva de calibração interativa"></svg>
-      </div>
-      <div>
-        <p>Calibração é a concordância entre probabilidades previstas e riscos efetivos. A literatura distingue calibração média, inclinação e curva de calibração, e mostra que boa discriminação não garante boa calibração <cite data-r="vancalster2019"></cite>.</p>
-        <div class="ctl box">
-          <label>Intercepto de calibração (a)<output id="calAo"></output><input type="range" id="calA" min="-1.5" max="1.5" step="0.05" value="0"></label>
-          <label>Inclinação de calibração (b)<output id="calBo"></output><input type="range" id="calB" min="0.3" max="1.8" step="0.05" value="1"></label>
-          <p class="small muted" id="calMsg" style="margin:0"></p>
-        </div>
-        <p class="small muted" style="margin-top:8px">Curva: risco = logit⁻¹(a + b · logit(p̂)). A calibração perfeita é a = 0 e b = 1. Ilustração matemática da definição, sem dados.</p>
-      </div>
-    </div>
-    <div class="why"><b class="t">Por que calibração e não só discriminação?</b><p>A perda esperada usa o <b>valor</b> da probabilidade, não apenas a ordenação dos contratos. Um modelo que ordena bem e erra o nível distorce o montante estimado. A proposta preserva as distinções entre calibração média, inclinação, discriminação e pontuação probabilística <i class="s" title="Proposta v5, seção 3.2">§3.2</i> <cite data-r="vancalster2019"></cite>.</p></div>
+    <div class="g2"><div><svg class="pl" id="calPlot" viewBox="0 0 320 300" role="img" aria-label="Curva de calibração interativa"></svg></div><div><p>Calibração é a concordância entre probabilidades previstas e riscos efetivos. A literatura distingue calibração média, inclinação e curva de calibração, e mostra que boa discriminação não garante boa calibração <cite data-r="vancalster2019"></cite>.</p><div class="ctl box">
+  <label>Intercepto de calibração (a)<output id="calAo"></output><input type="range" id="calA" min="-1.5" max="1.5" step="0.05" value="0"></label>
+  <label>Inclinação de calibração (b)<output id="calBo"></output><input type="range" id="calB" min="0.3" max="1.8" step="0.05" value="1"></label>
+  <p class="small muted" id="calMsg" style="margin:0"></p>
+</div><p class="small muted" style="margin-top:8px">Curva: risco = logit⁻¹(a + b · logit(p̂)). A calibração perfeita é a = 0 e b = 1. Ilustração matemática da definição, sem dados.</p></div></div><div class="why"><b class="t">Por que calibração e não só discriminação?</b><p>A perda esperada usa o <b>valor</b> da probabilidade, não apenas a ordenação dos contratos. Um modelo que ordena bem e erra o nível distorce o montante estimado. A proposta preserva as distinções entre calibração média, inclinação, discriminação e pontuação probabilística <i class="s" title="Proposta v5, seção 3.2">§3.2</i> <cite data-r="vancalster2019"></cite>.</p></div>
   </article>
 
   <article class="slide" data-t="Lacuna candidata">
     <h3>Lacuna candidata, em três eixos combinados</h3>
-    <div class="g3">
-      <div class="box" data-step><span class="tag a">Eixo a</span><h4>Fronteira de utilidade</h4><p>Onde a transferência deixa de ajudar, segundo a disponibilidade de eventos e a diferença entre populações.</p></div>
-      <div class="box" data-step><span class="tag a">Eixo b</span><h4>Estabilidade da fronteira</h4><p>Entre mecanismos geradores distintos e sob avaliação de calibração, além de discriminação.</p></div>
-      <div class="box" data-step><span class="tag a">Eixo c</span><h4>Repercussão monetária</h4><p>Do erro de PD em uma medida sintética de perda esperada, sob condições conhecidas.</p></div>
-    </div>
-    <p class="small muted" style="margin-top:10px">Antecedentes necessários: <cite data-r="kiefer2009 blumke2020 suryanto2022"></cite> <i class="s" title="Proposta v5, seção 3.4">§3.4</i></p>
-    <div class="limit" data-step><p><b>A lacuna não está demonstrada.</b> A mini revisão sistematizada (consultas Q0–Q6 na Web of Science) está estruturada e <b>não foi executada</b>. Se houver estudos com a mesma combinação, a contribuição será reclassificada como replicação, extensão metodológica ou aplicação em condições calibradas com dados brasileiros <i class="s" title="Proposta v5, seções 3.4 e 11">§3.4, §11</i>.</p></div>
+    <div class="g3"><div class="box" data-step><span class="tag a">Eixo a</span><h4>Fronteira de utilidade</h4><p>Onde a transferência deixa de ajudar, segundo a disponibilidade de eventos e a diferença entre populações.</p></div><div class="box" data-step><span class="tag a">Eixo b</span><h4>Estabilidade da fronteira</h4><p>Entre mecanismos geradores distintos e sob avaliação de calibração, além de discriminação.</p></div><div class="box" data-step><span class="tag a">Eixo c</span><h4>Repercussão monetária</h4><p>Do erro de PD em uma medida sintética de perda esperada, sob condições conhecidas.</p></div></div><p class="small muted" style="margin-top:10px">Antecedentes necessários: <cite data-r="kiefer2009 blumke2020 suryanto2022"></cite> <i class="s" title="Proposta v5, seção 3.4">§3.4</i></p><div class="limit" data-step><p><b>A lacuna não está demonstrada.</b> A mini revisão sistematizada (consultas Q0–Q6 na Web of Science) está estruturada e <b>não foi executada</b>. Se houver estudos com a mesma combinação, a contribuição será reclassificada como replicação, extensão metodológica ou aplicação em condições calibradas com dados brasileiros <i class="s" title="Proposta v5, seções 3.4 e 11">§3.4, §11</i>.</p></div>
   </article>
 </section>
 
@@ -388,49 +361,29 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Por que simular" data-desc="A passagem da v4 para a v5, o esquema ADEMP e o papel de cada fonte pública" data-ic="flask">
   <article class="slide" data-t="Da v4 à v5">
     <h3>Da v4 à v5: de microdados reais a um laboratório sintético</h3>
-    <div class="tw"><table>
-      <thead><tr><th></th><th>Proposta v4</th><th>Proposta v5</th></tr></thead>
-      <tbody>
-        <tr><td><b>Dados</b></td><td>Microdados reais, com acesso não confirmado</td><td>Carteiras sintéticas geradas por DGP explícito</td></tr>
-        <tr><td><b>Referência de verdade</b></td><td>Evento observado</td><td>PD verdadeira do simulador e evento observado</td></tr>
-        <tr><td><b>Documento 3040</b></td><td>Possível fonte de dados</td><td>Referência estrutural; nenhum arquivo individual</td></tr>
-        <tr><td><b>Regimes</b></td><td>Sete, com reponderação</td><td>Cinco (R0–R4); reponderação é extensão</td></tr>
-        <tr><td><b>Incerteza</b></td><td>Reamostragem das carteiras estudadas</td><td>Replicações independentes de Monte Carlo</td></tr>
-        <tr><td><b>Alcance</b></td><td>Condicional às carteiras estudadas</td><td>Condicional às famílias de DGP estudadas</td></tr>
-      </tbody></table></div>
-    <p class="small muted" style="margin-top:8px">Fonte: registro de alterações da proposta v5 e proposta v4.</p>
-    <div class="why" data-step><b class="t">Por que simulação de Monte Carlo?</b><p>Estudos de simulação avaliam métodos estatísticos em condições nas quais a verdade é conhecida, porque decorre do próprio processo de geração dos dados <cite data-r="morris2019"></cite>. Isso permite variar um fator de cada vez e medir o erro frente à PD verdadeira, o que dados observacionais não permitem <i class="s" title="Proposta v5, seções 1.1, 1.3 e 6.1">§1.1, §1.3, §6.1</i>.</p></div>
-    <div class="limit" data-step><p><b>O custo da troca.</b> A simulação reduz a dependência de dados sigilosos, mas transfere esforço científico para construir, calibrar e validar o mecanismo gerador, e impede afirmar validação externa em carteiras reais <i class="s" title="Proposta v5, seções 8.1 e 11">§8.1, §11</i>.</p></div>
+    <div class="tw"><table><thead><tr><th></th><th>Proposta v4</th><th>Proposta v5</th></tr></thead><tbody><tr><td><b>Dados</b></td><td>Microdados reais, com acesso não confirmado</td><td>Carteiras sintéticas geradas por DGP explícito</td></tr><tr><td><b>Referência de verdade</b></td><td>Evento observado</td><td>PD verdadeira do simulador e evento observado</td></tr><tr><td><b>Documento 3040</b></td><td>Possível fonte de dados</td><td>Referência estrutural; nenhum arquivo individual</td></tr><tr><td><b>Regimes</b></td><td>Sete, com reponderação</td><td>Cinco (R0–R4); reponderação é extensão</td></tr><tr><td><b>Incerteza</b></td><td>Reamostragem das carteiras estudadas</td><td>Replicações independentes de Monte Carlo</td></tr><tr><td><b>Alcance</b></td><td>Condicional às carteiras estudadas</td><td>Condicional às famílias de DGP estudadas</td></tr></tbody></table></div><p class="small muted" style="margin-top:8px">Fonte: registro de alterações da proposta v5 e proposta v4.</p><div class="why" data-step><b class="t">Por que simulação de Monte Carlo?</b><p>Estudos de simulação avaliam métodos estatísticos em condições nas quais a verdade é conhecida, porque decorre do próprio processo de geração dos dados <cite data-r="morris2019"></cite>. Isso permite variar um fator de cada vez e medir o erro frente à PD verdadeira, o que dados observacionais não permitem <i class="s" title="Proposta v5, seções 1.1, 1.3 e 6.1">§1.1, §1.3, §6.1</i>.</p></div><div class="limit" data-step><p><b>O custo da troca.</b> A simulação reduz a dependência de dados sigilosos, mas transfere esforço científico para construir, calibrar e validar o mecanismo gerador, e impede afirmar validação externa em carteiras reais <i class="s" title="Proposta v5, seções 8.1 e 11">§8.1, §11</i>.</p></div>
   </article>
 
   <article class="slide" data-t="ADEMP">
     <h3>O protocolo segue o esquema ADEMP</h3>
-    <p class="lead2">O esquema obriga a definir, antes dos resultados, o que o gerador conhece, quais métodos são comparados e quais estimandos justificam cada inferência <cite data-r="morris2019"></cite> <i class="s" title="Proposta v5, seção 3.3">§3.3</i>.</p>
-    <div class="ademp" id="ademp" role="tablist"></div>
-    <div class="box panel" id="adempPanel" aria-live="polite"></div>
-    <div class="why"><b class="t">Por que fixar o protocolo antes?</b><p>Planejar a simulação em protocolo prévio é recomendação da literatura de desenho de estudos de simulação <cite data-r="burton2006 morris2019"></cite>. A proposta separa um <b>piloto</b>, que configura o experimento, das <b>simulações confirmatórias</b> independentes, para não escolher cenários em função do resultado desejado <i class="s" title="Proposta v5, seção 6.1">§6.1</i>.</p></div>
+    <p class="lead2">O esquema obriga a definir, antes dos resultados, o que o gerador conhece, quais métodos são comparados e quais estimandos justificam cada inferência <cite data-r="morris2019"></cite> <i class="s" title="Proposta v5, seção 3.3">§3.3</i>.</p><div class="ademp" id="ademp" role="tablist"></div><div class="box panel" id="adempPanel" aria-live="polite"></div><div class="why"><b class="t">Por que fixar o protocolo antes?</b><p>Planejar a simulação em protocolo prévio é recomendação da literatura de desenho de estudos de simulação <cite data-r="burton2006 morris2019"></cite>. A proposta separa um <b>piloto</b>, que configura o experimento, das <b>simulações confirmatórias</b> independentes, para não escolher cenários em função do resultado desejado <i class="s" title="Proposta v5, seção 6.1">§6.1</i>.</p></div>
   </article>
 
   <article class="slide" data-t="Fluxo do estudo">
     <h3>O fluxo do estudo, de ponta a ponta</h3>
     <div class="pipe">
-      <div class="pn" data-step><span class="ic" data-i="database"></span><b>Fontes públicas</b>Leiaute 3040, SCR.data, séries macro</div>
-      <div class="pn" data-step><span class="ic" data-i="flask"></span><b>DGPs</b>Instituições virtuais e PD verdadeira</div>
-      <div class="pn" data-step><span class="ic" data-i="play"></span><b>Monte Carlo</b>Replicações independentes, sementes versionadas</div>
-      <div class="pn" data-step><span class="ic" data-i="sliders"></span><b>Regimes R0–R4</b>Logística regularizada e gradient boosting</div>
-      <div class="pn" data-step><span class="ic" data-i="bars"></span><b>Avaliação da PD</b>Log-loss, calibração, erro frente à verdade</div>
-      <div class="pn" data-step><span class="ic" data-i="coins"></span><b>ECL sintética</b>Propagação do erro de PD</div>
-    </div>
-    <p class="small muted">Os modelos nunca acessam a tabela de verdade do simulador; ela serve só à avaliação externa dos métodos <i class="s" title="Proposta v5, seções 6.3 e 6.8">§6.3, §6.8</i>.</p>
+  <div class="pn" data-step><span class="ic" data-i="database"></span><b>Fontes públicas</b>Leiaute 3040, SCR.data, séries macro</div>
+  <div class="pn" data-step><span class="ic" data-i="flask"></span><b>DGPs</b>Instituições virtuais e PD verdadeira</div>
+  <div class="pn" data-step><span class="ic" data-i="play"></span><b>Monte Carlo</b>Replicações independentes, sementes versionadas</div>
+  <div class="pn" data-step><span class="ic" data-i="sliders"></span><b>Regimes R0–R4</b>Logística regularizada e gradient boosting</div>
+  <div class="pn" data-step><span class="ic" data-i="bars"></span><b>Avaliação da PD</b>Log-loss, calibração, erro frente à verdade</div>
+  <div class="pn" data-step><span class="ic" data-i="coins"></span><b>ECL sintética</b>Propagação do erro de PD</div>
+</div><p class="small muted">Os modelos nunca acessam a tabela de verdade do simulador; ela serve só à avaliação externa dos métodos <i class="s" title="Proposta v5, seções 6.3 e 6.8">§6.3, §6.8</i>.</p>
   </article>
 
   <article class="slide" data-t="Fontes públicas">
     <h3>O que cada fonte pública oferece, e o que não oferece</h3>
-    <div class="g2">
-      <div class="box" data-step><span class="tag y">Documento 3040</span><h4>Referência semântica e estrutural</h4><p>Orienta a representação de contratos, exposições, vencimentos, modalidades, garantias e evolução mensal <cite data-r="doc3040"></cite>. O leiaute é atualizado periodicamente; a versão usada será congelada e identificada <cite data-r="in733"></cite> <i class="s" title="Proposta v5, seção 5.2">§5.2</i>.</p><p class="small muted"><b>Não oferece:</b> históricos de originação, renda, fluxos de recuperação nem relações condicionais de risco. Nenhum arquivo de instituição real é acessado.</p></div>
-      <div class="box" data-step><span class="tag y">SCR.data</span><h4>Calibração de agregados</h4><p>Estatísticas mensais agregadas por segmento, tipo de cliente e modalidade, usadas para faixas de exposição, participação por modalidade e indicadores agregados <cite data-r="scrdata"></cite> <i class="s" title="Proposta v5, seção 5.3">§5.3</i>.</p><p class="small muted"><b>Não oferece:</b> a PD de cada tomador, correlações microeconômicas, coeficientes de risco ou fluxos de recuperação.</p></div>
-    </div>
-    <div class="limit" data-step><p><b>Estoque não é fluxo.</b> A inadimplência agregada em estoque não equivale à incidência de primeiro atraso superior a 90 dias nos 12 meses seguintes. A taxa do SCR.data não é usada como PD verdadeira nem como rótulo <i class="s" title="Proposta v5, seção 5.3">§5.3</i>.</p></div>
+    <div class="g2"><div class="box" data-step><span class="tag y">Documento 3040</span><h4>Referência semântica e estrutural</h4><p>Orienta a representação de contratos, exposições, vencimentos, modalidades, garantias e evolução mensal <cite data-r="doc3040"></cite>. O leiaute é atualizado periodicamente; a versão usada será congelada e identificada <cite data-r="in733"></cite> <i class="s" title="Proposta v5, seção 5.2">§5.2</i>.</p><p class="small muted"><b>Não oferece:</b> históricos de originação, renda, fluxos de recuperação nem relações condicionais de risco. Nenhum arquivo de instituição real é acessado.</p></div><div class="box" data-step><span class="tag y">SCR.data</span><h4>Calibração de agregados</h4><p>Estatísticas mensais agregadas por segmento, tipo de cliente e modalidade, usadas para faixas de exposição, participação por modalidade e indicadores agregados <cite data-r="scrdata"></cite> <i class="s" title="Proposta v5, seção 5.3">§5.3</i>.</p><p class="small muted"><b>Não oferece:</b> a PD de cada tomador, correlações microeconômicas, coeficientes de risco ou fluxos de recuperação.</p></div></div><div class="limit" data-step><p><b>Estoque não é fluxo.</b> A inadimplência agregada em estoque não equivale à incidência de primeiro atraso superior a 90 dias nos 12 meses seguintes. A taxa do SCR.data não é usada como PD verdadeira nem como rótulo <i class="s" title="Proposta v5, seção 5.3">§5.3</i>.</p></div>
   </article>
 </section>
 
@@ -438,41 +391,22 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="O laboratório sintético" data-desc="Instituições virtuais, base relacional, famílias de mecanismos geradores e calibração do simulador" data-ic="database">
   <article class="slide" data-t="Instituições virtuais">
     <h3>Quatro instituições virtuais, como arquétipos experimentais</h3>
-    <div class="g4">
-      <div class="box" data-step><span class="tag a">IF-A · iniciante</span><h4>Crédito pessoal PF</h4><p>Histórico curto, poucos eventos.</p><p class="small muted">Varia: disponibilidade e ausência de eventos observados.</p></div>
-      <div class="box" data-step><span class="tag a">IF-B · especializada</span><h4>Consignado PF</h4><p>Histórico maior, público específico.</p><p class="small muted">Varia: composição e taxa-base.</p></div>
-      <div class="box" data-step><span class="tag a">IF-C · especializada</span><h4>Capital de giro PJ</h4><p>Histórico médio, exposição heterogênea.</p><p class="small muted">Varia: relação condicional e sensibilidade econômica.</p></div>
-      <div class="box" data-step><span class="tag b">IF-D · referência</span><h4>Conjunto de carteiras</h4><p>Histórico longo e maior volume.</p><p class="small muted">Papel: possível origem do aprendizado.</p></div>
-    </div>
-    <p class="small muted" style="margin-top:10px">Sugestão inicial da proposta <i class="s" title="Proposta v5, seção 6.2">§6.2</i>. Não reproduzem empresas reais nem representam segmentos prudenciais.</p>
-    <div class="why" data-step><b class="t">Por que um núcleo comum de atributos?</b><p>Instituições de modalidades distintas não dispõem necessariamente das mesmas variáveis. Os testes confirmatórios de transferência usam só atributos representáveis de modo consistente em origem e destino; variáveis específicas ficam para testes complementares <i class="s" title="Proposta v5, seção 6.2">§6.2</i>.</p></div>
+    <div class="g4"><div class="box" data-step><span class="tag a">IF-A · iniciante</span><h4>Crédito pessoal PF</h4><p>Histórico curto, poucos eventos.</p><p class="small muted">Varia: disponibilidade e ausência de eventos observados.</p></div><div class="box" data-step><span class="tag a">IF-B · especializada</span><h4>Consignado PF</h4><p>Histórico maior, público específico.</p><p class="small muted">Varia: composição e taxa-base.</p></div><div class="box" data-step><span class="tag a">IF-C · especializada</span><h4>Capital de giro PJ</h4><p>Histórico médio, exposição heterogênea.</p><p class="small muted">Varia: relação condicional e sensibilidade econômica.</p></div><div class="box" data-step><span class="tag b">IF-D · referência</span><h4>Conjunto de carteiras</h4><p>Histórico longo e maior volume.</p><p class="small muted">Papel: possível origem do aprendizado.</p></div></div><p class="small muted" style="margin-top:10px">Sugestão inicial da proposta <i class="s" title="Proposta v5, seção 6.2">§6.2</i>. Não reproduzem empresas reais nem representam segmentos prudenciais.</p><div class="why" data-step><b class="t">Por que um núcleo comum de atributos?</b><p>Instituições de modalidades distintas não dispõem necessariamente das mesmas variáveis. Os testes confirmatórios de transferência usam só atributos representáveis de modo consistente em origem e destino; variáveis específicas ficam para testes complementares <i class="s" title="Proposta v5, seção 6.2">§6.2</i>.</p></div>
   </article>
 
   <article class="slide" data-t="Base sintética">
     <h3>A base sintética: sete entidades e uma tabela trancada</h3>
-    <div class="g4" id="ents"></div>
-    <div class="g2" style="margin-top:14px">
-      <div class="box" data-step><h4>Quatro classes de atributo</h4><p>(a) inspirado na estrutura do 3040; (b) variável analítica adicional; (c) variável latente do DGP, invisível ao algoritmo; (d) parâmetro de cenário <i class="s" title="Proposta v5, seção 5.2">§5.2</i>.</p></div>
-      <div class="box" data-step><h4>Restrições de coerência</h4><p>Saldos não negativos, amortizações coerentes, atraso compatível com pagamentos e nenhum fluxo após a extinção do contrato, salvo recuperação <i class="s" title="Proposta v5, seção 6.3">§6.3</i>.</p></div>
-    </div>
+    <div class="g4" id="ents"></div><div class="g2" style="margin-top:14px"><div class="box" data-step><h4>Quatro classes de atributo</h4><p>(a) inspirado na estrutura do 3040; (b) variável analítica adicional; (c) variável latente do DGP, invisível ao algoritmo; (d) parâmetro de cenário <i class="s" title="Proposta v5, seção 5.2">§5.2</i>.</p></div><div class="box" data-step><h4>Restrições de coerência</h4><p>Saldos não negativos, amortizações coerentes, atraso compatível com pagamentos e nenhum fluxo após a extinção do contrato, salvo recuperação <i class="s" title="Proposta v5, seção 6.3">§6.3</i>.</p></div></div>
   </article>
 
   <article class="slide" data-t="Famílias de DGP">
     <h3>Cinco famílias de mecanismos geradores</h3>
-    <div class="tabs" id="dgpTabs" role="tablist"></div>
-    <div class="g2 panel" id="dgpPanel"></div>
-    <div class="f" style="font-size:17px">Pr(Y<sub>i,t</sub> = 1 | X<sub>i,t</sub>, M<sub>t</sub>, j) = logit<sup>−1</sup>(α<sub>j</sub> + β<sub>j</sub><sup>⊤</sup>X<sub>i,t</sub> + γ<sub>j</sub><sup>⊤</sup>M<sub>t</sub>) <span class="small muted" style="font-family:var(--sans)">&nbsp; cenário introdutório, apenas uma das famílias</span></div>
-    <div class="why"><b class="t">Por que mais de uma família?</b><p>Um experimento inteiramente logístico favoreceria, por construção, o modelo logístico <i class="s" title="Proposta v5, seção 6.4">§6.4</i>. A literatura de simulação recomenda que os mecanismos geradores cubram condições variadas e sejam declarados antes da análise <cite data-r="morris2019"></cite>. O núcleo obrigatório é L, N, C e R; T é sensibilidade, se o piloto demonstrar viabilidade.</p></div>
+    <div class="tabs" id="dgpTabs" role="tablist"></div><div class="g2 panel" id="dgpPanel"></div><div class="f" style="font-size:17px">Pr(Y<sub>i,t</sub> = 1 | X<sub>i,t</sub>, M<sub>t</sub>, j) = logit<sup>−1</sup>(α<sub>j</sub> + β<sub>j</sub><sup>⊤</sup>X<sub>i,t</sub> + γ<sub>j</sub><sup>⊤</sup>M<sub>t</sub>) <span class="small muted" style="font-family:var(--sans)">&nbsp; cenário introdutório, apenas uma das famílias</span></div><div class="why"><b class="t">Por que mais de uma família?</b><p>Um experimento inteiramente logístico favoreceria, por construção, o modelo logístico <i class="s" title="Proposta v5, seção 6.4">§6.4</i>. A literatura de simulação recomenda que os mecanismos geradores cubram condições variadas e sejam declarados antes da análise <cite data-r="morris2019"></cite>. O núcleo obrigatório é L, N, C e R; T é sensibilidade, se o piloto demonstrar viabilidade.</p></div>
   </article>
 
   <article class="slide" data-t="Calibração do simulador">
     <h3>Calibrar o simulador em dois níveis que não se confundem</h3>
-    <div class="g2">
-      <div class="box" data-step><span class="tag g">Nível 1</span><h4>Coerência estrutural</h4><p>Integridade de contratos, transições entre estados, saldos, cronogramas, ausência de eventos impossíveis e consistência do primeiro evento em 12 meses. Verificada por testes unitários e de propriedades.</p></div>
-      <div class="box" data-step><span class="tag y">Nível 2</span><h4>Plausibilidade agregada</h4><p>Confronto entre métricas da base sintética e indicadores selecionados do SCR.data, com tolerâncias definidas antes. Um recorte público é reservado, quando possível, para verificar a estabilidade <cite data-r="scrdata"></cite>.</p></div>
-    </div>
-    <div class="limit" data-step><p><b>Como isso é nomeado.</b> Parâmetros identificados só por suposição são variados em análise de sensibilidade e não são descritos como “estimados pelo SCR”. Aproximar estatísticas agregadas não é validação microeconômica nem externa <i class="s" title="Proposta v5, seção 6.5">§6.5</i>.</p></div>
-    <div class="why" data-step><b class="t">Por que gerar por DGP e não sintetizar a partir de dados reais?</b><p>A literatura distingue gerar dados por modelo paramétrico de reamostrar dados existentes <cite data-r="morris2019"></cite>. Só a geração por DGP explícito dá a PD verdadeira de cada contrato e dispensa microdados sob sigilo; dados sintéticos derivados de registros reais exigiriam avaliação de risco de reidentificação <i class="s" title="Proposta v5, seções 3.3 e 9">§3.3, §9</i>.</p></div>
+    <div class="g2"><div class="box" data-step><span class="tag g">Nível 1</span><h4>Coerência estrutural</h4><p>Integridade de contratos, transições entre estados, saldos, cronogramas, ausência de eventos impossíveis e consistência do primeiro evento em 12 meses. Verificada por testes unitários e de propriedades.</p></div><div class="box" data-step><span class="tag y">Nível 2</span><h4>Plausibilidade agregada</h4><p>Confronto entre métricas da base sintética e indicadores selecionados do SCR.data, com tolerâncias definidas antes. Um recorte público é reservado, quando possível, para verificar a estabilidade <cite data-r="scrdata"></cite>.</p></div></div><div class="limit" data-step><p><b>Como isso é nomeado.</b> Parâmetros identificados só por suposição são variados em análise de sensibilidade e não são descritos como “estimados pelo SCR”. Aproximar estatísticas agregadas não é validação microeconômica nem externa <i class="s" title="Proposta v5, seção 6.5">§6.5</i>.</p></div><div class="why" data-step><b class="t">Por que gerar por DGP e não sintetizar a partir de dados reais?</b><p>A literatura distingue gerar dados por modelo paramétrico de reamostrar dados existentes <cite data-r="morris2019"></cite>. Só a geração por DGP explícito dá a PD verdadeira de cada contrato e dispensa microdados sob sigilo; dados sintéticos derivados de registros reais exigiriam avaliação de risco de reidentificação <i class="s" title="Proposta v5, seções 3.3 e 9">§3.3, §9</i>.</p></div>
   </article>
 </section>
 
@@ -480,57 +414,30 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Fatores e regimes" data-desc="O que é manipulado, os cinco regimes de estimação, os dois algoritmos e a validação temporal" data-ic="sliders">
   <article class="slide" data-t="Fatores experimentais">
     <h3>Três fatores manipulados</h3>
-    <div class="g3">
-      <div class="box" data-step><span class="tag a">Disponibilidade local</span><p>Número de tomadores, número de eventos e extensão do histórico, variados separadamente quando possível. Malha candidata para o piloto: <b class="mono">0 · 5 · 20 · 50 · 200</b> eventos maturados, e níveis maiores <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div>
-      <div class="box" data-step><span class="tag a">Heterogeneidade</span><p>Taxa-base (interceptos), composição (distribuição dos atributos e suporte) e relação condicional (coeficientes, interações ou funções). As diferenças de parâmetros são a verdade experimental <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div>
-      <div class="box" data-step><span class="tag a">Algoritmo</span><p>Regressão logística regularizada e <i>gradient boosting</i>, com protocolo comparável de seleção de hiperparâmetros. O custo observado é reportado à parte <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div>
-    </div>
-    <div class="g2">
-      <div class="why" data-step><b class="t">Por que contar eventos, e não só contratos?</b><p>O desempenho de modelos de risco binário depende do número de eventos e da fração de eventos, não apenas do total de observações <cite data-r="vansmeden2019"></cite>; a precisão das medidas de calibração também <cite data-r="riley2021"></cite>.</p></div>
-      <div class="why" data-step><b class="t">Por que desenho fracionário?</b><p>O desenho fatorial completo pode ser inviável computacionalmente, e desenhos parciais são admitidos desde que declarados <cite data-r="morris2019"></cite>. A proposta parte de dois níveis por fator e amplia só as regiões de mudança relevante, sem usar o resultado final reservado <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div>
-    </div>
+    <div class="g3"><div class="box" data-step><span class="tag a">Disponibilidade local</span><p>Número de tomadores, número de eventos e extensão do histórico, variados separadamente quando possível. Malha candidata para o piloto: <b class="mono">0 · 5 · 20 · 50 · 200</b> eventos maturados, e níveis maiores <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div><div class="box" data-step><span class="tag a">Heterogeneidade</span><p>Taxa-base (interceptos), composição (distribuição dos atributos e suporte) e relação condicional (coeficientes, interações ou funções). As diferenças de parâmetros são a verdade experimental <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div><div class="box" data-step><span class="tag a">Algoritmo</span><p>Regressão logística regularizada e <i>gradient boosting</i>, com protocolo comparável de seleção de hiperparâmetros. O custo observado é reportado à parte <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div></div><div class="g2"><div class="why" data-step><b class="t">Por que contar eventos, e não só contratos?</b><p>O desempenho de modelos de risco binário depende do número de eventos e da fração de eventos, não apenas do total de observações <cite data-r="vansmeden2019"></cite>; a precisão das medidas de calibração também <cite data-r="riley2021"></cite>.</p></div><div class="why" data-step><b class="t">Por que desenho fracionário?</b><p>O desenho fatorial completo pode ser inviável computacionalmente, e desenhos parciais são admitidos desde que declarados <cite data-r="morris2019"></cite>. A proposta parte de dois níveis por fator e amplia só as regiões de mudança relevante, sem usar o resultado final reservado <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div></div>
   </article>
 
   <article class="slide" data-t="Regimes R0–R4">
     <h3>Cinco regimes de estimação</h3>
-    <div class="tabs" id="regTabs" role="tablist"></div>
-    <div class="g2">
-      <svg class="pl rg" id="regSvg" viewBox="0 -26 640 270" role="img" aria-label="Fluxo de dados de cada regime">
-        <path class="e" id="eRP" d="M545 28 L545 98"/><path class="e" id="eOM" d="M180 51 L250 51"/><path class="e" id="eDM" d="M180 188 C218 188 212 62 250 62"/><path class="e" id="eDC" d="M180 205 L250 205"/><path class="e" id="eMP" d="M400 51 C438 51 432 118 470 118"/><path class="e" id="eMC" d="M325 78 L325 172"/><path class="e" id="eCP" d="M400 199 C438 199 432 132 470 132"/>
-        <g class="nd" id="nO"><rect x="20" y="24" width="160" height="54" rx="12"/><text x="100" y="47">Origem</text><text x="100" y="64" style="font-size:10.5px;font-weight:400">muitos dados</text></g>
-        <g class="nd" id="nD"><rect x="20" y="172" width="160" height="54" rx="12"/><text x="100" y="195">Destino</text><text x="100" y="212" style="font-size:10.5px;font-weight:400">desenvolvimento local</text></g>
-        <g class="nd" id="nM"><rect x="250" y="24" width="150" height="54" rx="12"/><text x="325" y="55">Modelo de PD</text></g>
-        <g class="nd" id="nC"><rect x="250" y="172" width="150" height="54" rx="12"/><text x="325" y="195">Recalibração</text><text x="325" y="212" style="font-size:10.5px;font-weight:400">intercepto e inclinação</text></g>
-        <g class="nd" id="nR"><rect x="470" y="-20" width="150" height="48" rx="12"/><text x="545" y="0">Referência agregada</text><text x="545" y="16" style="font-size:10.5px;font-weight:400">taxa na data-base</text></g>
-        <g class="nd" id="nP"><rect x="470" y="98" width="150" height="54" rx="12"/><text x="545" y="121">PD no destino</text><text x="545" y="138" style="font-size:10.5px;font-weight:400">teste futuro</text></g>
-      </svg>
-      <div class="box panel" id="regPanel" aria-live="polite"></div>
-    </div>
-    <p class="small muted" style="margin-top:8px">R1 a R4 são avaliados com os dois algoritmos, quando a arquitetura do regime comportar. Reponderação por importância, atualização bayesiana e modelo hierárquico parcial são extensões condicionadas ao piloto <i class="s" title="Proposta v5, seção 6.7">§6.7</i>.</p>
+    <div class="tabs" id="regTabs" role="tablist"></div><div class="g2"><svg class="pl rg" id="regSvg" viewBox="0 -26 640 270" role="img" aria-label="Fluxo de dados de cada regime">
+  <path class="e" id="eRP" d="M545 28 L545 98"/><path class="e" id="eOM" d="M180 51 L250 51"/><path class="e" id="eDM" d="M180 188 C218 188 212 62 250 62"/><path class="e" id="eDC" d="M180 205 L250 205"/><path class="e" id="eMP" d="M400 51 C438 51 432 118 470 118"/><path class="e" id="eMC" d="M325 78 L325 172"/><path class="e" id="eCP" d="M400 199 C438 199 432 132 470 132"/>
+  <g class="nd" id="nO"><rect x="20" y="24" width="160" height="54" rx="12"/><text x="100" y="47">Origem</text><text x="100" y="64" style="font-size:10.5px;font-weight:400">muitos dados</text></g>
+  <g class="nd" id="nD"><rect x="20" y="172" width="160" height="54" rx="12"/><text x="100" y="195">Destino</text><text x="100" y="212" style="font-size:10.5px;font-weight:400">desenvolvimento local</text></g>
+  <g class="nd" id="nM"><rect x="250" y="24" width="150" height="54" rx="12"/><text x="325" y="55">Modelo de PD</text></g>
+  <g class="nd" id="nC"><rect x="250" y="172" width="150" height="54" rx="12"/><text x="325" y="195">Recalibração</text><text x="325" y="212" style="font-size:10.5px;font-weight:400">intercepto e inclinação</text></g>
+  <g class="nd" id="nR"><rect x="470" y="-20" width="150" height="48" rx="12"/><text x="545" y="0">Referência agregada</text><text x="545" y="16" style="font-size:10.5px;font-weight:400">taxa na data-base</text></g>
+  <g class="nd" id="nP"><rect x="470" y="98" width="150" height="54" rx="12"/><text x="545" y="121">PD no destino</text><text x="545" y="138" style="font-size:10.5px;font-weight:400">teste futuro</text></g>
+</svg><div class="box panel" id="regPanel" aria-live="polite"></div></div><p class="small muted" style="margin-top:8px">R1 a R4 são avaliados com os dois algoritmos, quando a arquitetura do regime comportar. Reponderação por importância, atualização bayesiana e modelo hierárquico parcial são extensões condicionadas ao piloto <i class="s" title="Proposta v5, seção 6.7">§6.7</i>.</p>
   </article>
 
   <article class="slide" data-t="Algoritmos">
     <h3>Dois algoritmos, sem presumir um vencedor</h3>
-    <div class="g2">
-      <div class="box" data-step><span class="tag b">Regressão logística regularizada</span><p>Referência estatística transparente <i class="s" title="Proposta v5, seção 3.2">§3.2</i>. É o padrão de comparação em <i>credit scoring</i> <cite data-r="lessmann2015"></cite>, e a penalização é recomendada quando há poucos eventos <cite data-r="pavlou2015"></cite>.</p></div>
-      <div class="box" data-step><span class="tag a">Gradient boosting</span><p>Combina árvores de decisão em sequência e capta não linearidades e interações <cite data-r="friedman2001"></cite>. Métodos de <i>ensemble</i> estão entre os avaliados em comparações amplas de classificadores de crédito <cite data-r="lessmann2015"></cite>.</p></div>
-    </div>
-    <div class="g2">
-      <div class="why" data-step><b class="t">Por que não assumir que o mais complexo vence?</b><p>Ganhos de classificadores sofisticados sobre métodos simples podem ser menores na prática do que em comparações controladas, inclusive por mudança da população <cite data-r="hand2006"></cite>. A superioridade é objeto de teste (H4), não premissa <i class="s" title="Proposta v5, seções 3.2 e 4">§3.2, §4</i>.</p></div>
-      <div class="why" data-step><b class="t">Por que medir calibração dos dois?</b><p>Métodos de <i>boosting</i> podem produzir probabilidades distorcidas mesmo quando ordenam bem <cite data-r="niculescu2005"></cite>. Como a perda esperada usa o nível da probabilidade, comparar só a discriminação seria insuficiente <cite data-r="vancalster2019"></cite>.</p></div>
-    </div>
+    <div class="g2"><div class="box" data-step><span class="tag b">Regressão logística regularizada</span><p>Referência estatística transparente <i class="s" title="Proposta v5, seção 3.2">§3.2</i>. É o padrão de comparação em <i>credit scoring</i> <cite data-r="lessmann2015"></cite>, e a penalização é recomendada quando há poucos eventos <cite data-r="pavlou2015"></cite>.</p></div><div class="box" data-step><span class="tag a">Gradient boosting</span><p>Combina árvores de decisão em sequência e capta não linearidades e interações <cite data-r="friedman2001"></cite>. Métodos de <i>ensemble</i> estão entre os avaliados em comparações amplas de classificadores de crédito <cite data-r="lessmann2015"></cite>.</p></div></div><div class="g2"><div class="why" data-step><b class="t">Por que não assumir que o mais complexo vence?</b><p>Ganhos de classificadores sofisticados sobre métodos simples podem ser menores na prática do que em comparações controladas, inclusive por mudança da população <cite data-r="hand2006"></cite>. A superioridade é objeto de teste (H4), não premissa <i class="s" title="Proposta v5, seções 3.2 e 4">§3.2, §4</i>.</p></div><div class="why" data-step><b class="t">Por que medir calibração dos dois?</b><p>Métodos de <i>boosting</i> podem produzir probabilidades distorcidas mesmo quando ordenam bem <cite data-r="niculescu2005"></cite>. Como a perda esperada usa o nível da probabilidade, comparar só a discriminação seria insuficiente <cite data-r="vancalster2019"></cite>.</p></div></div>
   </article>
 
   <article class="slide" data-t="Validação temporal">
     <h3>Treino, ajuste e teste separados no tempo</h3>
-    <div class="tl" aria-hidden="true"><span class="win">resultado 12 m</span><div class="dv">Desenvolvimento</div><div class="em">embargo</div><div class="va">Validação interna</div><div class="em">embargo</div><div class="te">Teste futuro, sem reuso</div></div>
-    <p class="small muted">Cada data-base de treino precisa de 12 meses de resultado. As datas-base cuja janela invade a validação ou o teste são excluídas ou separadas por embargo <i class="s" title="Proposta v5, seção 6.8">§6.8</i>.</p>
-    <div class="g3">
-      <div class="box" data-step><h4>Rótulos maturados</h4><p>O rótulo de primeiro evento em 12 meses exige maturação completa do horizonte ou tratamento explícito de censura.</p></div>
-      <div class="box" data-step><h4>Um tomador, um domínio</h4><p>O identificador de tomador controla a dependência entre contratos; ninguém aparece em origem e destino.</p></div>
-      <div class="box" data-step><h4>Tudo dentro da janela</h4><p>Transformações, imputação, seleção, reponderação e recalibração ocorrem só com dados permitidos, sem a PD verdadeira.</p></div>
-    </div>
-    <div class="why" data-step><b class="t">Por que separar cronologicamente?</b><p>O poder preditivo se avalia fora da amostra <cite data-r="shmueli2010"></cite>. Usar informação que não estaria disponível no momento da previsão é vazamento e infla o desempenho estimado <cite data-r="kaufman2012"></cite>.</p></div>
+    <div class="tl" aria-hidden="true"><span class="win">resultado 12 m</span><div class="dv">Desenvolvimento</div><div class="em">embargo</div><div class="va">Validação interna</div><div class="em">embargo</div><div class="te">Teste futuro, sem reuso</div></div><p class="small muted">Cada data-base de treino precisa de 12 meses de resultado. As datas-base cuja janela invade a validação ou o teste são excluídas ou separadas por embargo <i class="s" title="Proposta v5, seção 6.8">§6.8</i>.</p><div class="g3"><div class="box" data-step><h4>Rótulos maturados</h4><p>O rótulo de primeiro evento em 12 meses exige maturação completa do horizonte ou tratamento explícito de censura.</p></div><div class="box" data-step><h4>Um tomador, um domínio</h4><p>O identificador de tomador controla a dependência entre contratos; ninguém aparece em origem e destino.</p></div><div class="box" data-step><h4>Tudo dentro da janela</h4><p>Transformações, imputação, seleção, reponderação e recalibração ocorrem só com dados permitidos, sem a PD verdadeira.</p></div></div><div class="why" data-step><b class="t">Por que separar cronologicamente?</b><p>O poder preditivo se avalia fora da amostra <cite data-r="shmueli2010"></cite>. Usar informação que não estaria disponível no momento da previsão é vazamento e infla o desempenho estimado <cite data-r="kaufman2012"></cite>.</p></div>
   </article>
 </section>
 
@@ -538,22 +445,13 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Demonstração ao vivo" data-desc="Um Monte Carlo de brinquedo, executado no navegador, para entender a lógica do experimento" data-ic="play">
   <article class="slide" data-t="Laboratório de brinquedo">
     <h3>Laboratório de brinquedo: a lógica do experimento em miniatura</h3>
-    <p class="small muted">Simulação executada agora, no seu navegador. DGP logístico com dois atributos e parâmetros <b>arbitrários</b>; modelos logísticos com penalização. Serve para entender o desenho. <b>Não é o simulador da dissertação e não antecipa resultados.</b></p>
-    <div class="g2">
-      <div class="ctl box">
-        <label>Eventos locais esperados<output id="tEo"></output><input type="range" id="tE" min="0" max="4" step="1" value="2"></label>
-        <label>Diferença de taxa-base (logito)<output id="tAo"></output><input type="range" id="tA" min="0" max="1.5" step="0.1" value="0.5"></label>
-        <label>Diferença de composição<output id="tMo"></output><input type="range" id="tM" min="0" max="1.5" step="0.1" value="0.3"></label>
-        <label>Diferença condicional<output id="tDo"></output><input type="range" id="tD" min="0" max="1" step="0.05" value="0.1"></label>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="tR" aria-label="Número de replicações"><option>20</option><option selected>40</option><option>80</option><option>160</option></select><span class="small muted">replicações</span><span class="sp"></span><button class="btn pri" id="tRun"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>Rodar</button></div>
-      </div>
-      <div>
-        <svg class="pl" id="tStrip" viewBox="0 0 520 150" role="img" aria-label="Diferença pareada de log-loss entre o regime recalibrado e o local, por replicação"></svg>
-        <svg class="pl" id="tBars" viewBox="0 0 520 170" role="img" aria-label="Excesso médio de log-loss por regime"></svg>
-      </div>
-    </div>
-    <div class="tiles"><div class="tile"><b id="tk1">–</b><span>eventos locais realizados (média)</span></div><div class="tile"><b id="tk2">–</b><span>R3 pior que o local</span></div><div class="tile"><b id="tk3">–</b><span>R4 pior que o local</span></div><div class="tile"><b id="tk4">–</b><span>local não estimável</span></div></div>
-    <p class="small muted" style="margin-top:10px">Como a PD verdadeira é conhecida, o gráfico usa o <b>excesso de log-loss esperado</b> sobre a PD verdadeira, que não depende do sorteio do evento. Barras: média ± 1,96 erro-padrão de Monte Carlo; aumente as replicações e veja o intervalo encolher <cite data-r="morris2019"></cite>. “Pior que o local” usa margem zero; na dissertação haverá margem de irrelevância pré-especificada <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</p>
+    <p class="small muted">Simulação executada agora, no seu navegador. DGP logístico com dois atributos e parâmetros <b>arbitrários</b>; modelos logísticos com penalização. Serve para entender o desenho. <b>Não é o simulador da dissertação e não antecipa resultados.</b></p><div class="g2"><div class="ctl box">
+  <label>Eventos locais esperados<output id="tEo"></output><input type="range" id="tE" min="0" max="4" step="1" value="2"></label>
+  <label>Diferença de taxa-base (logito)<output id="tAo"></output><input type="range" id="tA" min="0" max="1.5" step="0.1" value="0.5"></label>
+  <label>Diferença de composição<output id="tMo"></output><input type="range" id="tM" min="0" max="1.5" step="0.1" value="0.3"></label>
+  <label>Diferença condicional<output id="tDo"></output><input type="range" id="tD" min="0" max="1" step="0.05" value="0.1"></label>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="tR" aria-label="Número de replicações"><option>20</option><option selected>40</option><option>80</option><option>160</option></select><span class="small muted">replicações</span><span class="sp"></span><button class="btn pri" id="tRun"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>Rodar</button></div>
+</div><div><svg class="pl" id="tStrip" viewBox="0 0 520 150" role="img" aria-label="Diferença pareada de log-loss entre o regime recalibrado e o local, por replicação"></svg><svg class="pl" id="tBars" viewBox="0 0 520 170" role="img" aria-label="Excesso médio de log-loss por regime"></svg></div></div><div class="tiles"><div class="tile"><b id="tk1">–</b><span>eventos locais realizados (média)</span></div><div class="tile"><b id="tk2">–</b><span>R3 pior que o local</span></div><div class="tile"><b id="tk3">–</b><span>R4 pior que o local</span></div><div class="tile"><b id="tk4">–</b><span>local não estimável</span></div></div><p class="small muted" style="margin-top:10px">Como a PD verdadeira é conhecida, o gráfico usa o <b>excesso de log-loss esperado</b> sobre a PD verdadeira, que não depende do sorteio do evento. Barras: média ± 1,96 erro-padrão de Monte Carlo; aumente as replicações e veja o intervalo encolher <cite data-r="morris2019"></cite>. “Pior que o local” usa margem zero; na dissertação haverá margem de irrelevância pré-especificada <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</p>
   </article>
 </section>
 
@@ -561,64 +459,22 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Medidas e inferência" data-desc="O que é medido, por que cada medida, e como a incerteza de Monte Carlo é tratada" data-ic="bars">
   <article class="slide" data-t="Medidas de desempenho">
     <h3>O que é medido, e por quê</h3>
-    <div class="tw"><table>
-      <thead><tr><th>Medida</th><th>Papel</th><th>Por que foi escolhida</th></tr></thead>
-      <tbody>
-        <tr data-step><td><b>Log-loss</b> no destino</td><td>Primária</td><td>É regra de pontuação estritamente própria: em expectativa, é minimizada pela probabilidade verdadeira, de modo que não premia previsões distorcidas <cite data-r="gneiting2007"></cite>.</td></tr>
-        <tr data-step><td><b>Escore de Brier</b></td><td>Complementar</td><td>Também é regra própria, em escala quadrática <cite data-r="brier1950 gneiting2007"></cite>.</td></tr>
-        <tr data-step><td><b>Intercepto, inclinação e curva</b> de calibração</td><td>Calibração observada</td><td>Separam erro de nível, de dispersão e de forma <cite data-r="vancalster2019"></cite>.</td></tr>
-        <tr data-step><td><b>AUC-ROC</b></td><td>Complementar</td><td>Mede só a ordenação; não informa o nível da probabilidade <cite data-r="vancalster2019"></cite>.</td></tr>
-        <tr data-step><td><b>Erro frente à PD verdadeira</b> (médio, absoluto, quadrático)</td><td>Verdade conhecida</td><td>Só a simulação permite; o viés é calculado ao longo das replicações <cite data-r="morris2019"></cite> <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</td></tr>
-        <tr data-step><td><b>Frequência de transferência negativa</b></td><td>Risco da estratégia</td><td>Operacionaliza o conceito de transferência que piora o desempenho <cite data-r="panyang2010"></cite>, com margem pré-especificada.</td></tr>
-        <tr data-step><td><b>Custo operacional</b></td><td>Descritivo</td><td>Tempo, memória e decisões de ajuste; não sustenta afirmações sobre custo comercial <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</td></tr>
-      </tbody></table></div>
+    <div class="tw"><table><thead><tr><th>Medida</th><th>Papel</th><th>Por que foi escolhida</th></tr></thead><tbody><tr data-step><td><b>Log-loss</b> no destino</td><td>Primária</td><td>É regra de pontuação estritamente própria: em expectativa, é minimizada pela probabilidade verdadeira, de modo que não premia previsões distorcidas <cite data-r="gneiting2007"></cite>.</td></tr><tr data-step><td><b>Escore de Brier</b></td><td>Complementar</td><td>Também é regra própria, em escala quadrática <cite data-r="brier1950 gneiting2007"></cite>.</td></tr><tr data-step><td><b>Intercepto, inclinação e curva</b> de calibração</td><td>Calibração observada</td><td>Separam erro de nível, de dispersão e de forma <cite data-r="vancalster2019"></cite>.</td></tr><tr data-step><td><b>AUC-ROC</b></td><td>Complementar</td><td>Mede só a ordenação; não informa o nível da probabilidade <cite data-r="vancalster2019"></cite>.</td></tr><tr data-step><td><b>Erro frente à PD verdadeira</b> (médio, absoluto, quadrático)</td><td>Verdade conhecida</td><td>Só a simulação permite; o viés é calculado ao longo das replicações <cite data-r="morris2019"></cite> <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</td></tr><tr data-step><td><b>Frequência de transferência negativa</b></td><td>Risco da estratégia</td><td>Operacionaliza o conceito de transferência que piora o desempenho <cite data-r="panyang2010"></cite>, com margem pré-especificada.</td></tr><tr data-step><td><b>Custo operacional</b></td><td>Descritivo</td><td>Tempo, memória e decisões de ajuste; não sustenta afirmações sobre custo comercial <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</td></tr></tbody></table></div>
   </article>
 
   <article class="slide" data-t="Três grandezas">
     <h3>Três grandezas que não se confundem</h3>
-    <div class="g3">
-      <div class="box"><span class="tag g">PD verdadeira</span><div class="f" style="margin:4px 0">PD<sup>*</sup><sub>12,i</sub></div><p class="small">Produzida pelo DGP. Só o simulador conhece.</p></div>
-      <div class="box"><span class="tag a">PD estimada</span><div class="f" style="margin:4px 0"><span class="hat">PD</span><sub>12,i</sub></div><p class="small">Saída do modelo.</p></div>
-      <div class="box"><span class="tag b">Evento observado</span><div class="f" style="margin:4px 0">Y<sub>12,i</sub> ∈ {0, 1}</div><p class="small">Sujeito à variabilidade aleatória.</p></div>
-    </div>
-    <div class="g2" style="margin-top:14px">
-      <div class="box">
-        <div class="ctl"><label>PD verdadeira de cada um dos 100 contratos<output id="qPo"></output><input type="range" id="qP" min="1" max="30" step="1" value="8"></label></div>
-        <div class="dots" id="qDots" aria-hidden="true"></div>
-        <div style="display:flex;gap:10px;align-items:center"><button class="btn" id="qGo">Sortear outra realização</button><span class="small" id="qMsg" aria-live="polite"></span></div>
-      </div>
-      <div>
-        <p>Com a mesma PD verdadeira, a taxa observada muda a cada sorteio. A diferença entre PD estimada e evento observado é <b>erro de previsão realizado</b>, não medida direta de viés <i class="s" title="Proposta v5, seção 7.1">§7.1</i>.</p>
-        <div class="why" style="margin-top:8px"><b class="t">Por que isso muda o desenho?</b><p>O desvio sistemático é calculado ao longo de replicações independentes, e não a partir de uma única realização binária <i class="s" title="Proposta v5, seção 6.9">§6.9</i> <cite data-r="morris2019"></cite>.</p></div>
-      </div>
-    </div>
+    <div class="g3"><div class="box"><span class="tag g">PD verdadeira</span><div class="f" style="margin:4px 0">PD<sup>*</sup><sub>12,i</sub></div><p class="small">Produzida pelo DGP. Só o simulador conhece.</p></div><div class="box"><span class="tag a">PD estimada</span><div class="f" style="margin:4px 0"><span class="hat">PD</span><sub>12,i</sub></div><p class="small">Saída do modelo.</p></div><div class="box"><span class="tag b">Evento observado</span><div class="f" style="margin:4px 0">Y<sub>12,i</sub> ∈ {0, 1}</div><p class="small">Sujeito à variabilidade aleatória.</p></div></div><div class="g2" style="margin-top:14px"><div class="box"><div class="ctl"><label>PD verdadeira de cada um dos 100 contratos<output id="qPo"></output><input type="range" id="qP" min="1" max="30" step="1" value="8"></label></div><div class="dots" id="qDots" aria-hidden="true"></div><div style="display:flex;gap:10px;align-items:center"><button class="btn" id="qGo">Sortear outra realização</button><span class="small" id="qMsg" aria-live="polite"></span></div></div><div><p>Com a mesma PD verdadeira, a taxa observada muda a cada sorteio. A diferença entre PD estimada e evento observado é <b>erro de previsão realizado</b>, não medida direta de viés <i class="s" title="Proposta v5, seção 7.1">§7.1</i>.</p><div class="why" style="margin-top:8px"><b class="t">Por que isso muda o desenho?</b><p>O desvio sistemático é calculado ao longo de replicações independentes, e não a partir de uma única realização binária <i class="s" title="Proposta v5, seção 6.9">§6.9</i> <cite data-r="morris2019"></cite>.</p></div></div></div>
   </article>
 
   <article class="slide" data-t="Incerteza de Monte Carlo">
     <h3>Replicações, pareamento e erro de Monte Carlo</h3>
-    <div class="g2">
-      <div>
-        <svg class="pl" id="mcPlot" viewBox="0 0 520 220" role="img" aria-label="Erro-padrão de Monte Carlo em função do número de replicações"></svg>
-        <p class="small muted">Erro-padrão de Monte Carlo de uma média = desvio-padrão entre replicações ÷ √(número de replicações) <cite data-r="morris2019"></cite>. Curva em unidades do desvio-padrão; relação matemática, sem dados.</p>
-      </div>
-      <div>
-        <div class="box" data-step><h4>Unidade de incerteza</h4><p>A replicação independente. Contratos, tomadores e datas-base dentro de uma replicação não contam como replicações <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div>
-        <div class="box" data-step style="margin-top:10px"><h4>Comparação pareada</h4><p>Todos os métodos são avaliados nas mesmas operações de teste de cada replicação; a comparação entre métodos aplicados aos mesmos dados simulados é pareada <cite data-r="morris2019"></cite>.</p></div>
-        <div class="box" data-step style="margin-top:10px"><h4>Multiplicidade</h4><p>Os testes confirmatórios são controlados por procedimento pré-especificado, por exemplo o sequencial de Holm <cite data-r="holm1979"></cite>.</p></div>
-      </div>
-    </div>
-    <div class="why" data-step><b class="t">Por que não fixar agora o número de replicações?</b><p>Ele deve ser escolhido para que o erro de Monte Carlo dos contrastes principais seja suficientemente pequeno <cite data-r="morris2019"></cite>. As 100 replicações por condição do piloto são valor ilustrativo, não dimensionamento definitivo <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div>
+    <div class="g2"><div><svg class="pl" id="mcPlot" viewBox="0 0 520 220" role="img" aria-label="Erro-padrão de Monte Carlo em função do número de replicações"></svg><p class="small muted">Erro-padrão de Monte Carlo de uma média = desvio-padrão entre replicações ÷ √(número de replicações) <cite data-r="morris2019"></cite>. Curva em unidades do desvio-padrão; relação matemática, sem dados.</p></div><div><div class="box" data-step><h4>Unidade de incerteza</h4><p>A replicação independente. Contratos, tomadores e datas-base dentro de uma replicação não contam como replicações <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div><div class="box" data-step style="margin-top:10px"><h4>Comparação pareada</h4><p>Todos os métodos são avaliados nas mesmas operações de teste de cada replicação; a comparação entre métodos aplicados aos mesmos dados simulados é pareada <cite data-r="morris2019"></cite>.</p></div><div class="box" data-step style="margin-top:10px"><h4>Multiplicidade</h4><p>Os testes confirmatórios são controlados por procedimento pré-especificado, por exemplo o sequencial de Holm <cite data-r="holm1979"></cite>.</p></div></div></div><div class="why" data-step><b class="t">Por que não fixar agora o número de replicações?</b><p>Ele deve ser escolhido para que o erro de Monte Carlo dos contrastes principais seja suficientemente pequeno <cite data-r="morris2019"></cite>. As 100 replicações por condição do piloto são valor ilustrativo, não dimensionamento definitivo <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div>
   </article>
 
   <article class="slide" data-t="Critério de adequação">
     <h3>Critério de adequação com três classes</h3>
-    <div class="g3">
-      <div class="box" data-step style="border-color:var(--green)"><span class="tag g">Adequada</span><p>O intervalo e as margens de relevância prática permitem concluir a favor.</p></div>
-      <div class="box" data-step style="border-color:var(--accent)"><span class="tag a">Inadequada</span><p>O intervalo e as margens permitem concluir contra.</p></div>
-      <div class="box" data-step style="border-color:var(--amber)"><span class="tag y">Inconclusiva</span><p>O intervalo ou o número de eventos não permite conclusão. <b>Não é “adequada por ausência de rejeição”.</b></p></div>
-    </div>
-    <p class="small muted" style="margin-top:10px">As margens serão fixadas após piloto independente, sem acesso aos resultados confirmatórios <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</p>
-    <div class="why" data-step><b class="t">Por que uma classe “inconclusiva”?</b><p>A precisão das medidas de calibração depende do tamanho da amostra e do número de eventos <cite data-r="riley2021"></cite>. Mesmo milhares de replicações não tornam precisa a calibração de uma carteira individual com poucos eventos; apenas descrevem o comportamento esperado do método sob o DGP. A frequência de falha, não estimação ou inconclusão é resultado substantivo <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div>
+    <div class="g3"><div class="box" data-step style="border-color:var(--green)"><span class="tag g">Adequada</span><p>O intervalo e as margens de relevância prática permitem concluir a favor.</p></div><div class="box" data-step style="border-color:var(--accent)"><span class="tag a">Inadequada</span><p>O intervalo e as margens permitem concluir contra.</p></div><div class="box" data-step style="border-color:var(--amber)"><span class="tag y">Inconclusiva</span><p>O intervalo ou o número de eventos não permite conclusão. <b>Não é “adequada por ausência de rejeição”.</b></p></div></div><p class="small muted" style="margin-top:10px">As margens serão fixadas após piloto independente, sem acesso aos resultados confirmatórios <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</p><div class="why" data-step><b class="t">Por que uma classe “inconclusiva”?</b><p>A precisão das medidas de calibração depende do tamanho da amostra e do número de eventos <cite data-r="riley2021"></cite>. Mesmo milhares de replicações não tornam precisa a calibração de uma carteira individual com poucos eventos; apenas descrevem o comportamento esperado do método sob o DGP. A frequência de falha, não estimação ou inconclusão é resultado substantivo <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div>
   </article>
 </section>
 
@@ -626,40 +482,17 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Hipóteses" data-desc="H1 a H4, o desdobramento contábil C1, a matriz de amarração e a fronteira de utilidade" data-ic="bulb">
   <article class="slide" data-t="H1–H4 e C1">
     <h3>Quatro hipóteses e um desdobramento contábil</h3>
-    <p class="lead2">Estimando central: a diferença esperada de desempenho preditivo entre métodos na população de teste do destino, sob mecanismo gerador fixado <i class="s" title="Proposta v5, seção 4">§4</i>.</p>
-    <div class="tabs" id="hypTabs" role="tablist"></div>
-    <div class="box panel" id="hypPanel" aria-live="polite"></div>
-    <div class="limit"><p><b>Hipóteses dependentes de cenário.</b> Os sinais podem variar entre DGPs. Resultados discrepantes são interpretados como dependência das condições de geração, não como inconsistência a ocultar <i class="s" title="Proposta v5, seção 4">§4</i>.</p></div>
+    <p class="lead2">Estimando central: a diferença esperada de desempenho preditivo entre métodos na população de teste do destino, sob mecanismo gerador fixado <i class="s" title="Proposta v5, seção 4">§4</i>.</p><div class="tabs" id="hypTabs" role="tablist"></div><div class="box panel" id="hypPanel" aria-live="polite"></div><div class="limit"><p><b>Hipóteses dependentes de cenário.</b> Os sinais podem variar entre DGPs. Resultados discrepantes são interpretados como dependência das condições de geração, não como inconsistência a ocultar <i class="s" title="Proposta v5, seção 4">§4</i>.</p></div>
   </article>
 
   <article class="slide" data-t="Matriz de amarração">
     <h3>Matriz de amarração</h3>
-    <div class="tw"><table>
-      <thead><tr><th>Objetivo</th><th>Hipótese ou análise</th><th>Fatores manipulados</th><th>Desfechos</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>Verificação do DGP</td><td>Família de DGP, parâmetros, sementes</td><td>Taxas agregadas, eventos, distribuições</td></tr>
-        <tr><td>2, 3 e 6</td><td>Cenário sem modelo externo</td><td>Histórico e eventos locais</td><td>Viabilidade de R0 e R1; diferença pareada de log-loss</td></tr>
-        <tr><td>2 e 3</td><td><b>H1</b></td><td>Volume local e número de eventos</td><td>Diferença de log-loss, calibração</td></tr>
-        <tr><td>4 e 6</td><td><b>H2</b></td><td>Composição e diferença condicional</td><td>Transferência negativa, desempenho</td></tr>
-        <tr><td>2 e 4</td><td><b>H3</b></td><td>Diferença de taxa-base e tamanho local</td><td>Calibração média; log-loss</td></tr>
-        <tr><td>5</td><td><b>H4</b></td><td>Complexidade × DGP × volume</td><td>Diferença de desempenho</td></tr>
-        <tr><td>7</td><td><b>C1</b></td><td>Exposição, LGD, recuperação, desconto</td><td>Desvio da ECL estimada frente à verdadeira simulada</td></tr>
-        <tr><td>6</td><td>Regra de seleção</td><td>Condições conhecidas de treino</td><td>Arrependimento e frequência de acerto</td></tr>
-      </tbody></table></div>
-    <p class="small muted" style="margin-top:8px">Unidade de inferência: replicação de Monte Carlo × cenário; para a regra de seleção, novas replicações independentes <i class="s" title="Proposta v5, seção 4, matriz de amarração">§4</i>.</p>
+    <div class="tw"><table><thead><tr><th>Objetivo</th><th>Hipótese ou análise</th><th>Fatores manipulados</th><th>Desfechos</th></tr></thead><tbody><tr><td>1</td><td>Verificação do DGP</td><td>Família de DGP, parâmetros, sementes</td><td>Taxas agregadas, eventos, distribuições</td></tr><tr><td>2, 3 e 6</td><td>Cenário sem modelo externo</td><td>Histórico e eventos locais</td><td>Viabilidade de R0 e R1; diferença pareada de log-loss</td></tr><tr><td>2 e 3</td><td><b>H1</b></td><td>Volume local e número de eventos</td><td>Diferença de log-loss, calibração</td></tr><tr><td>4 e 6</td><td><b>H2</b></td><td>Composição e diferença condicional</td><td>Transferência negativa, desempenho</td></tr><tr><td>2 e 4</td><td><b>H3</b></td><td>Diferença de taxa-base e tamanho local</td><td>Calibração média; log-loss</td></tr><tr><td>5</td><td><b>H4</b></td><td>Complexidade × DGP × volume</td><td>Diferença de desempenho</td></tr><tr><td>7</td><td><b>C1</b></td><td>Exposição, LGD, recuperação, desconto</td><td>Desvio da ECL estimada frente à verdadeira simulada</td></tr><tr><td>6</td><td>Regra de seleção</td><td>Condições conhecidas de treino</td><td>Arrependimento e frequência de acerto</td></tr></tbody></table></div><p class="small muted" style="margin-top:8px">Unidade de inferência: replicação de Monte Carlo × cenário; para a regra de seleção, novas replicações independentes <i class="s" title="Proposta v5, seção 4, matriz de amarração">§4</i>.</p>
   </article>
 
   <article class="slide" data-t="Fronteira e regra de seleção">
     <h3>Fronteira de utilidade e regra de seleção</h3>
-    <div class="g2">
-      <div class="box" data-step><span class="tag a">Resultado derivado</span><h4>Fronteira de utilidade</h4><p>Ponto ou faixa de disponibilidade em que o contraste esperado entre a estratégia adaptada e a local cruza zero ou a margem de irrelevância prática. Sem cruzamento na região testada, registra-se <b>“não identificado no domínio experimental”</b>, sem extrapolar <i class="s" title="Proposta v5, seção 4">§4</i>.</p></div>
-      <div class="box" data-step><span class="tag a">Contribuição metodológica</span><h4>Regra experimental de seleção</h4><p>Usa só o que se conhece antes de estimar o destino: volume local, eventos maturados, duração do histórico e distância de composição. Não usa as diferenças condicionais que só o simulador conhece <i class="s" title="Proposta v5, seção 6.11">§6.11</i>.</p></div>
-    </div>
-    <div class="g2">
-      <div class="why" data-step><b class="t">Por que medir arrependimento?</b><p>A regra é comparada ao local, ao transferido e a um oráculo retrospectivo que escolhe o melhor método conhecendo o desempenho de teste. A distância ao oráculo é o arrependimento, critério clássico da teoria da decisão <cite data-r="savage1951"></cite>. O oráculo não é aplicável por instituição real <i class="s" title="Proposta v5, seção 6.11">§6.11</i>.</p></div>
-      <div class="why" data-step><b class="t">Por que testar em novas replicações?</b><p>A regra é ajustada em replicações de desenvolvimento e testada em replicações geradas com sementes independentes, para não escolher o vencedor conhecendo o conjunto de avaliação <i class="s" title="Proposta v5, seção 6.8">§6.8</i> <cite data-r="kaufman2012"></cite>.</p></div>
-    </div>
-    <div class="limit" data-step><p>Se as condições observáveis não permitirem prever qual regime é melhor, esse resultado será relatado. Não há compromisso de produzir um seletor universal <i class="s" title="Proposta v5, seção 6.11">§6.11</i>.</p></div>
+    <div class="g2"><div class="box" data-step><span class="tag a">Resultado derivado</span><h4>Fronteira de utilidade</h4><p>Ponto ou faixa de disponibilidade em que o contraste esperado entre a estratégia adaptada e a local cruza zero ou a margem de irrelevância prática. Sem cruzamento na região testada, registra-se <b>“não identificado no domínio experimental”</b>, sem extrapolar <i class="s" title="Proposta v5, seção 4">§4</i>.</p></div><div class="box" data-step><span class="tag a">Contribuição metodológica</span><h4>Regra experimental de seleção</h4><p>Usa só o que se conhece antes de estimar o destino: volume local, eventos maturados, duração do histórico e distância de composição. Não usa as diferenças condicionais que só o simulador conhece <i class="s" title="Proposta v5, seção 6.11">§6.11</i>.</p></div></div><div class="g2"><div class="why" data-step><b class="t">Por que medir arrependimento?</b><p>A regra é comparada ao local, ao transferido e a um oráculo retrospectivo que escolhe o melhor método conhecendo o desempenho de teste. A distância ao oráculo é o arrependimento, critério clássico da teoria da decisão <cite data-r="savage1951"></cite>. O oráculo não é aplicável por instituição real <i class="s" title="Proposta v5, seção 6.11">§6.11</i>.</p></div><div class="why" data-step><b class="t">Por que testar em novas replicações?</b><p>A regra é ajustada em replicações de desenvolvimento e testada em replicações geradas com sementes independentes, para não escolher o vencedor conhecendo o conjunto de avaliação <i class="s" title="Proposta v5, seção 6.8">§6.8</i> <cite data-r="kaufman2012"></cite>.</p></div></div><div class="limit" data-step><p>Se as condições observáveis não permitirem prever qual regime é melhor, esse resultado será relatado. Não há compromisso de produzir um seletor universal <i class="s" title="Proposta v5, seção 6.11">§6.11</i>.</p></div>
   </article>
 </section>
 
@@ -667,32 +500,15 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Da PD à ECL sintética" data-desc="Como o erro de PD vira erro monetário, e o que essa medida não autoriza concluir" data-ic="coins">
   <article class="slide" data-t="Propagação do erro">
     <h3>Como o erro de PD vira erro monetário</h3>
-    <div class="g2">
-      <div>
-        <div class="f">LP<sub>12</sub><sup>sim</sup>(m) = Σ<sub>i</sub> <span class="hat">PD</span><sub>12,i</sub><sup>(m)</sup> · LGD<sub>i</sub> · EAD<sub>i</sub></div>
-        <div class="f">LP<sub>12</sub><sup>*</sup> = Σ<sub>i</sub> PD<sup>*</sup><sub>12,i</sub> · LGD<sub>i</sub> · EAD<sub>i</sub></div>
-        <p class="small muted">Com LGD e EAD comuns aos métodos, o desvio LP<sup>sim</sup>(m) − LP<sup>*</sup> isola, sob essas premissas, o componente monetário das diferenças de PD <i class="s" title="Proposta v5, seção 7.2">§7.2</i>.</p>
-        <div class="ctl box">
-          <label>Erro absoluto de PD em cada contrato afetado<output id="eEo"></output><input type="range" id="eE" min="0" max="5" step="0.5" value="2"></label>
-          <label style="grid-template-columns:auto 1fr;align-items:center">Onde o modelo erra <select id="eW"><option value="all">em todos os contratos</option><option value="big" selected>nas 2 maiores exposições</option><option value="small">nas 2 menores exposições</option></select></label>
-        </div>
-      </div>
-      <div>
-        <svg class="pl" id="ePlot" viewBox="0 0 520 240" role="img" aria-label="Carteira fictícia: perda esperada verdadeira e estimada por contrato"></svg>
-        <div class="tiles" style="grid-template-columns:repeat(3,1fr)"><div class="tile"><b id="ek1"></b><span>perda esperada verdadeira</span></div><div class="tile"><b id="ek2"></b><span>perda esperada estimada</span></div><div class="tile"><b id="ek3"></b><span>desvio em pontos-base da exposição</span></div></div>
-      </div>
-    </div>
-    <p class="small muted" style="margin-top:10px">Carteira fictícia de oito contratos, com valores arbitrários; cálculo aritmético das duas fórmulas. Compare “maiores” e “menores” exposições com o mesmo erro por contrato: o desvio monetário muda. É o motivo de variar a heterogeneidade de EAD e LGD nos exercícios complementares <i class="s" title="Proposta v5, seção 3.1">§3.1</i>.</p>
+    <div class="g2"><div><div class="f">LP<sub>12</sub><sup>sim</sup>(m) = Σ<sub>i</sub> <span class="hat">PD</span><sub>12,i</sub><sup>(m)</sup> · LGD<sub>i</sub> · EAD<sub>i</sub></div><div class="f">LP<sub>12</sub><sup>*</sup> = Σ<sub>i</sub> PD<sup>*</sup><sub>12,i</sub> · LGD<sub>i</sub> · EAD<sub>i</sub></div><p class="small muted">Com LGD e EAD comuns aos métodos, o desvio LP<sup>sim</sup>(m) − LP<sup>*</sup> isola, sob essas premissas, o componente monetário das diferenças de PD <i class="s" title="Proposta v5, seção 7.2">§7.2</i>.</p><div class="ctl box">
+  <label>Erro absoluto de PD em cada contrato afetado<output id="eEo"></output><input type="range" id="eE" min="0" max="5" step="0.5" value="2"></label>
+  <label style="grid-template-columns:auto 1fr;align-items:center">Onde o modelo erra <select id="eW"><option value="all">em todos os contratos</option><option value="big" selected>nas 2 maiores exposições</option><option value="small">nas 2 menores exposições</option></select></label>
+</div></div><div><svg class="pl" id="ePlot" viewBox="0 0 520 240" role="img" aria-label="Carteira fictícia: perda esperada verdadeira e estimada por contrato"></svg><div class="tiles" style="grid-template-columns:repeat(3,1fr)"><div class="tile"><b id="ek1"></b><span>perda esperada verdadeira</span></div><div class="tile"><b id="ek2"></b><span>perda esperada estimada</span></div><div class="tile"><b id="ek3"></b><span>desvio em pontos-base da exposição</span></div></div></div></div><p class="small muted" style="margin-top:10px">Carteira fictícia de oito contratos, com valores arbitrários; cálculo aritmético das duas fórmulas. Compare “maiores” e “menores” exposições com o mesmo erro por contrato: o desvio monetário muda. É o motivo de variar a heterogeneidade de EAD e LGD nos exercícios complementares <i class="s" title="Proposta v5, seção 3.1">§3.1</i>.</p>
   </article>
 
   <article class="slide" data-t="Limites da leitura contábil">
     <h3>O que a ECL sintética permite, e o que não permite, concluir</h3>
-    <div class="g2">
-      <div class="box" data-step style="border-color:var(--green)"><span class="tag g">Permite</span><ul><li>Mostrar, em condições controladas, quando o erro da PD torna materialmente diferente a medida monetária de perdas esperadas.</li><li>Separar viés frente à ECL verdadeira do ruído de realização das perdas.</li><li>Examinar o efeito da concentração de exposições.</li></ul></div>
-      <div class="box" data-step style="border-color:var(--accent)"><span class="tag a">Não permite</span><ul><li>Apresentar o valor como provisão contábil válida para instituição real.</li><li>Concluir que uma divergência frente a um piso regulatório gera obrigação de complemento.</li><li>Demonstrar insuficiência de provisão de qualquer instituição.</li></ul></div>
-    </div>
-    <p class="small muted" style="margin-top:8px"><i class="s" title="Proposta v5, seções 5.1, 7.2 e 7.3">§5.1, §7.2, §7.3</i></p>
-    <div class="why" data-step><b class="t">Por que a ECL de 12 meses não é “o que vence em 12 meses”?</b><p>A perda esperada de 12 meses decorre dos eventos de inadimplência que possam ocorrer nos próximos 12 meses <cite data-r="ifrs9"></cite>; as recuperações desses eventos podem ocorrer depois. Por isso a proposta prevê, se o piloto permitir, uma versão que desconta os fluxos de recuperação, identificada à parte da aproximação estática <i class="s" title="Proposta v5, seções 1.4, 7.2 e 7.3">§1.4, §7.2, §7.3</i>.</p></div>
+    <div class="g2"><div class="box" data-step style="border-color:var(--green)"><span class="tag g">Permite</span><ul><li>Mostrar, em condições controladas, quando o erro da PD torna materialmente diferente a medida monetária de perdas esperadas.</li><li>Separar viés frente à ECL verdadeira do ruído de realização das perdas.</li><li>Examinar o efeito da concentração de exposições.</li></ul></div><div class="box" data-step style="border-color:var(--accent)"><span class="tag a">Não permite</span><ul><li>Apresentar o valor como provisão contábil válida para instituição real.</li><li>Concluir que uma divergência frente a um piso regulatório gera obrigação de complemento.</li><li>Demonstrar insuficiência de provisão de qualquer instituição.</li></ul></div></div><p class="small muted" style="margin-top:8px"><i class="s" title="Proposta v5, seções 5.1, 7.2 e 7.3">§5.1, §7.2, §7.3</i></p><div class="why" data-step><b class="t">Por que a ECL de 12 meses não é “o que vence em 12 meses”?</b><p>A perda esperada de 12 meses decorre dos eventos de inadimplência que possam ocorrer nos próximos 12 meses <cite data-r="ifrs9"></cite>; as recuperações desses eventos podem ocorrer depois. Por isso a proposta prevê, se o piloto permitir, uma versão que desconta os fluxos de recuperação, identificada à parte da aproximação estática <i class="s" title="Proposta v5, seções 1.4, 7.2 e 7.3">§1.4, §7.2, §7.3</i>.</p></div>
   </article>
 </section>
 
@@ -700,50 +516,22 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Validade e execução" data-desc="Ameaças à validade, cronograma, entregas, contingência e decisões pendentes" data-ic="shield">
   <article class="slide" data-t="Validade">
     <h3>Validade: o que o desenho garante e o que não garante</h3>
-    <div class="g4">
-      <div class="box" data-step><span class="tag g">Interna</span><p>Deriva do controle experimental, da geração transparente, dos contrastes pareados e da verdade conhecida. Ameaças: falhas de código, vazamento temporal e escolha retrospectiva de cenários.</p></div>
-      <div class="box" data-step><span class="tag y">De construto</span><p>Instituições virtuais não reproduzem políticas de crédito, seleção, cobrança, renegociação e governança reais. Reduzir a amostra não equivale a início de operação.</p></div>
-      <div class="box" data-step><span class="tag a">Externa</span><p>Calibrar com agregados do SCR não valida relações individuais de risco nem o desempenho em instituições reais. A inferência é condicional aos DGPs estudados.</p></div>
-      <div class="box" data-step><span class="tag b">Robustez</span><p>Repetir conclusões sob DGP linear e não linear, heterogeneidade de composição e condicional, diferentes frequências do evento e ausência de eventos.</p></div>
-    </div>
-    <p class="small muted" style="margin-top:8px"><i class="s" title="Proposta v5, seção 6.12">§6.12</i></p>
-    <div class="why" data-step><b class="t">Por que tratar validade externa como etapa separada?</b><p>Conclusões de simulação valem para os mecanismos geradores considerados <cite data-r="morris2019"></cite>. Se surgirem dados reais autorizados, sua aplicação será validação externa complementar, com protocolo próprio e sem rever as hipóteses confirmatórias <i class="s" title="Proposta v5, seções 6.12 e 8.2">§6.12, §8.2</i>.</p></div>
+    <div class="g4"><div class="box" data-step><span class="tag g">Interna</span><p>Deriva do controle experimental, da geração transparente, dos contrastes pareados e da verdade conhecida. Ameaças: falhas de código, vazamento temporal e escolha retrospectiva de cenários.</p></div><div class="box" data-step><span class="tag y">De construto</span><p>Instituições virtuais não reproduzem políticas de crédito, seleção, cobrança, renegociação e governança reais. Reduzir a amostra não equivale a início de operação.</p></div><div class="box" data-step><span class="tag a">Externa</span><p>Calibrar com agregados do SCR não valida relações individuais de risco nem o desempenho em instituições reais. A inferência é condicional aos DGPs estudados.</p></div><div class="box" data-step><span class="tag b">Robustez</span><p>Repetir conclusões sob DGP linear e não linear, heterogeneidade de composição e condicional, diferentes frequências do evento e ausência de eventos.</p></div></div><p class="small muted" style="margin-top:8px"><i class="s" title="Proposta v5, seção 6.12">§6.12</i></p><div class="why" data-step><b class="t">Por que tratar validade externa como etapa separada?</b><p>Conclusões de simulação valem para os mecanismos geradores considerados <cite data-r="morris2019"></cite>. Se surgirem dados reais autorizados, sua aplicação será validação externa complementar, com protocolo próprio e sem rever as hipóteses confirmatórias <i class="s" title="Proposta v5, seções 6.12 e 8.2">§6.12, §8.2</i>.</p></div>
   </article>
 
   <article class="slide" data-t="Cronograma">
     <h3>Cronograma indicativo de 12 meses</h3>
-    <div class="gm"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
-    <div class="gantt" id="gantt"></div>
-    <p class="small muted" style="margin-top:10px">Os prazos pressupõem aprovação do piloto nos quatro primeiros meses. Se a simulação longitudinal completa exceder os recursos, o núcleo mínimo será um DGP de evento em horizonte fixo, relatado como redução de escopo <i class="s" title="Proposta v5, seção 10.2">§10.2</i>. O roteiro é técnico e não fixa a data de defesa.</p>
+    <div class="gm"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div><div class="gantt" id="gantt"></div><p class="small muted" style="margin-top:10px">Os prazos pressupõem aprovação do piloto nos quatro primeiros meses. Se a simulação longitudinal completa exceder os recursos, o núcleo mínimo será um DGP de evento em horizonte fixo, relatado como redução de escopo <i class="s" title="Proposta v5, seção 10.2">§10.2</i>. O roteiro é técnico e não fixa a data de defesa.</p>
   </article>
 
   <article class="slide" data-t="Entregas e contingência">
     <h3>Entregas científicas e plano de contingência</h3>
-    <div class="g2">
-      <div class="box"><h4>Oito entregas</h4><ol style="font-size:14px"><li data-step>Revisão sistematizada e protocolo ADEMP.</li><li data-step>Dicionário sintético inspirado no 3040.</li><li data-step>Gerador longitudinal reproduzível.</li><li data-step>Relatório de calibração frente ao SCR.data.</li><li data-step>Comparação de regimes e algoritmos, com erros de Monte Carlo.</li><li data-step>Mapas de transferência negativa, fronteiras e regra de seleção.</li><li data-step>Repercussão monetária do erro de PD.</li><li data-step>Relatório de validade e de ausência de validação externa automática.</li></ol><p class="small muted"><i class="s" title="Proposta v5, seção 10.1">§10.1</i></p></div>
-      <div>
-        <div class="box" data-step><span class="tag g">Plano principal</span><p>Dados inteiramente sintéticos, com plausibilidade agregada verificada; conclusões condicionais aos DGPs.</p></div>
-        <div class="box" data-step style="margin-top:10px"><span class="tag y">Extensão opcional</span><p>Parte dos regimes em base pública de microdados de crédito legalmente utilizável; não comprova aderência ao mercado brasileiro se for de outra jurisdição.</p></div>
-        <div class="box" data-step style="margin-top:10px"><span class="tag b">Extensão externa posterior</span><p>Acesso autorizado a carteiras reais, em avaliação totalmente separada.</p></div>
-        <p class="small muted" style="margin-top:8px">A dissertação segue executável no plano principal sem as extensões <i class="s" title="Proposta v5, seção 8.2">§8.2</i>.</p>
-      </div>
-    </div>
+    <div class="g2"><div class="box"><h4>Oito entregas</h4><ol style="font-size:14px"><li data-step>Revisão sistematizada e protocolo ADEMP.</li><li data-step>Dicionário sintético inspirado no 3040.</li><li data-step>Gerador longitudinal reproduzível.</li><li data-step>Relatório de calibração frente ao SCR.data.</li><li data-step>Comparação de regimes e algoritmos, com erros de Monte Carlo.</li><li data-step>Mapas de transferência negativa, fronteiras e regra de seleção.</li><li data-step>Repercussão monetária do erro de PD.</li><li data-step>Relatório de validade e de ausência de validação externa automática.</li></ol><p class="small muted"><i class="s" title="Proposta v5, seção 10.1">§10.1</i></p></div><div><div class="box" data-step><span class="tag g">Plano principal</span><p>Dados inteiramente sintéticos, com plausibilidade agregada verificada; conclusões condicionais aos DGPs.</p></div><div class="box" data-step style="margin-top:10px"><span class="tag y">Extensão opcional</span><p>Parte dos regimes em base pública de microdados de crédito legalmente utilizável; não comprova aderência ao mercado brasileiro se for de outra jurisdição.</p></div><div class="box" data-step style="margin-top:10px"><span class="tag b">Extensão externa posterior</span><p>Acesso autorizado a carteiras reais, em avaliação totalmente separada.</p></div><p class="small muted" style="margin-top:8px">A dissertação segue executável no plano principal sem as extensões <i class="s" title="Proposta v5, seção 8.2">§8.2</i>.</p></div></div>
   </article>
 
   <article class="slide" data-t="Decisões pendentes">
     <h3>Oito decisões pendentes, anteriores aos experimentos confirmatórios</h3>
-    <ul class="chk">
-      <li data-step><b>Revisão da lacuna.</b> Verificar se há estudos com desenho equivalente.</li>
-      <li data-step><b>Agregados do SCR.data.</b> Séries, intervalos e segmentos comparáveis.</li>
-      <li data-step><b>Versão do 3040.</b> Data-base de referência e dicionário congelado.</li>
-      <li data-step><b>DGPs e parâmetros.</b> Hipóteses identificáveis, parcialmente identificáveis e arbitradas.</li>
-      <li data-step><b>Escopo temporal.</b> Horizonte fixo ou trajetórias mensais completas.</li>
-      <li data-step><b>Precisão.</b> Replicações, eventos e faixas de adequação por piloto.</li>
-      <li data-step><b>Contribuição contábil.</b> Aproximação estática ou também fluxos descontados.</li>
-      <li data-step><b>Limite de generalização.</b> Resultados não valem como evidência para instituições reais.</li>
-    </ul>
-    <p class="small muted" style="margin-top:10px"><i class="s" title="Proposta v5, seção 11">§11</i></p>
-    <div class="limit" data-step><p><b>Parecer de viabilidade da própria proposta.</b> A viabilidade deve ser comprovada por um piloto anterior à execução confirmatória. A aplicação comercial posterior exigiria dados legítimos da instituição, validação externa e governança, fora do objeto da dissertação <i class="s" title="Proposta v5, seções 10.3 e 11">§10.3, §11</i>.</p></div>
+    <ul class="chk"><li data-step><b>Revisão da lacuna.</b> Verificar se há estudos com desenho equivalente.</li><li data-step><b>Agregados do SCR.data.</b> Séries, intervalos e segmentos comparáveis.</li><li data-step><b>Versão do 3040.</b> Data-base de referência e dicionário congelado.</li><li data-step><b>DGPs e parâmetros.</b> Hipóteses identificáveis, parcialmente identificáveis e arbitradas.</li><li data-step><b>Escopo temporal.</b> Horizonte fixo ou trajetórias mensais completas.</li><li data-step><b>Precisão.</b> Replicações, eventos e faixas de adequação por piloto.</li><li data-step><b>Contribuição contábil.</b> Aproximação estática ou também fluxos descontados.</li><li data-step><b>Limite de generalização.</b> Resultados não valem como evidência para instituições reais.</li></ul><p class="small muted" style="margin-top:10px"><i class="s" title="Proposta v5, seção 11">§11</i></p><div class="limit" data-step><p><b>Parecer de viabilidade da própria proposta.</b> A viabilidade deve ser comprovada por um piloto anterior à execução confirmatória. A aplicação comercial posterior exigiria dados legítimos da instituição, validação externa e governança, fora do objeto da dissertação <i class="s" title="Proposta v5, seções 10.3 e 11">§10.3, §11</i>.</p></div>
   </article>
 </section>
 
@@ -751,64 +539,35 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 <section class="view" data-title="Escolhas e referências" data-desc="Quadro-resumo de cada escolha metodológica com sua justificativa, e o grafo interativo das referências" data-ic="network">
   <article class="slide" data-t="Quadro de escolhas (1)">
     <h3>Cada escolha metodológica e sua justificativa</h3>
-    <div class="tw"><table id="choices">
-      <thead><tr><th>Escolha</th><th>Por que foi adotada</th><th>Base</th></tr></thead>
-      <tbody>
-        <tr><td><b>Simulação de Monte Carlo</b></td><td>Verdade conhecida e fatores isoláveis</td><td><cite data-r="morris2019 burton2006"></cite></td></tr>
-        <tr><td><b>Protocolo ADEMP prévio, com piloto separado</b></td><td>Evita escolher cenários pelo resultado</td><td><cite data-r="morris2019 burton2006"></cite></td></tr>
-        <tr><td><b>Várias famílias de DGP</b></td><td>Um único DGP logístico favoreceria o modelo logístico</td><td><cite data-r="morris2019"></cite> <i class="s" title="Proposta v5, seção 6.4">§6.4</i></td></tr>
-        <tr><td><b>Três tipos de heterogeneidade</b></td><td>Cada tipo pede um remédio diferente</td><td><cite data-r="moreno2012 shimodaira2000"></cite></td></tr>
-        <tr><td><b>Evento: atraso superior a 90 dias, em 12 meses</b></td><td>Presunção de 90 dias e perda esperada de 12 meses; <i>proxy</i> declarado</td><td><cite data-r="ifrs9"></cite> <i class="s" title="Proposta v5, seção 1.4">§1.4</i></td></tr>
-        <tr><td><b>Malha por número de eventos</b></td><td>Desempenho e precisão dependem dos eventos</td><td><cite data-r="vansmeden2019 riley2021"></cite></td></tr>
-        <tr><td><b>Regressão logística regularizada</b></td><td>Referência transparente; penalização com poucos eventos</td><td><cite data-r="lessmann2015 pavlou2015"></cite></td></tr>
-        <tr><td><b>Gradient boosting</b></td><td>Capta não linearidades e interações</td><td><cite data-r="friedman2001 lessmann2015"></cite></td></tr>
-        <tr><td><b>Sem presumir superioridade do algoritmo complexo</b></td><td>Ganhos podem não se manter na prática</td><td><cite data-r="hand2006"></cite></td></tr>
-        <tr><td><b>R4: recalibrar intercepto e inclinação</b></td><td>Atualização simples é preferível com amostra local pequena</td><td><cite data-r="steyerberg2004"></cite></td></tr>
-      </tbody></table></div>
-    <p class="small muted" style="margin-top:8px">Continua no próximo bloco.</p>
+    <div class="tw"><table id="choices"><thead><tr><th>Escolha</th><th>Por que foi adotada</th><th>Base</th></tr></thead><tbody><tr><td><b>Simulação de Monte Carlo</b></td><td>Verdade conhecida e fatores isoláveis</td><td><cite data-r="morris2019 burton2006"></cite></td></tr><tr><td><b>Protocolo ADEMP prévio, com piloto separado</b></td><td>Evita escolher cenários pelo resultado</td><td><cite data-r="morris2019 burton2006"></cite></td></tr><tr><td><b>Várias famílias de DGP</b></td><td>Um único DGP logístico favoreceria o modelo logístico</td><td><cite data-r="morris2019"></cite> <i class="s" title="Proposta v5, seção 6.4">§6.4</i></td></tr><tr><td><b>Três tipos de heterogeneidade</b></td><td>Cada tipo pede um remédio diferente</td><td><cite data-r="moreno2012 shimodaira2000"></cite></td></tr><tr><td><b>Evento: atraso superior a 90 dias, em 12 meses</b></td><td>Presunção de 90 dias e perda esperada de 12 meses; <i>proxy</i> declarado</td><td><cite data-r="ifrs9"></cite> <i class="s" title="Proposta v5, seção 1.4">§1.4</i></td></tr><tr><td><b>Malha por número de eventos</b></td><td>Desempenho e precisão dependem dos eventos</td><td><cite data-r="vansmeden2019 riley2021"></cite></td></tr><tr><td><b>Regressão logística regularizada</b></td><td>Referência transparente; penalização com poucos eventos</td><td><cite data-r="lessmann2015 pavlou2015"></cite></td></tr><tr><td><b>Gradient boosting</b></td><td>Capta não linearidades e interações</td><td><cite data-r="friedman2001 lessmann2015"></cite></td></tr><tr><td><b>Sem presumir superioridade do algoritmo complexo</b></td><td>Ganhos podem não se manter na prática</td><td><cite data-r="hand2006"></cite></td></tr><tr><td><b>R4: recalibrar intercepto e inclinação</b></td><td>Atualização simples é preferível com amostra local pequena</td><td><cite data-r="steyerberg2004"></cite></td></tr></tbody></table></div><p class="small muted" style="margin-top:8px">Continua no próximo bloco.</p>
   </article>
 
   <article class="slide" data-t="Quadro de escolhas (2)">
     <h3>Escolhas de avaliação, inferência e leitura contábil</h3>
-    <div class="tw"><table>
-      <thead><tr><th>Escolha</th><th>Por que foi adotada</th><th>Base</th></tr></thead>
-      <tbody>
-        <tr><td><b>Reponderação só como extensão</b></td><td>Supõe relação condicional estável; pesos instáveis</td><td><cite data-r="shimodaira2000 sugiyama2007"></cite></td></tr>
-        <tr><td><b>Log-loss como medida primária</b></td><td>Regra de pontuação estritamente própria</td><td><cite data-r="gneiting2007"></cite></td></tr>
-        <tr><td><b>Calibração além da discriminação</b></td><td>A perda esperada usa o nível da probabilidade</td><td><cite data-r="vancalster2019 niculescu2005"></cite></td></tr>
-        <tr><td><b>Validação cronológica com embargo</b></td><td>Avaliação fora da amostra, sem vazamento</td><td><cite data-r="shmueli2010 kaufman2012"></cite></td></tr>
-        <tr><td><b>Replicações dimensionadas pelo erro de Monte Carlo</b></td><td>A precisão do contraste define o tamanho</td><td><cite data-r="morris2019"></cite></td></tr>
-        <tr><td><b>Controle de multiplicidade</b></td><td>Vários contrastes confirmatórios</td><td><cite data-r="holm1979"></cite></td></tr>
-        <tr><td><b>Classe “inconclusiva”</b></td><td>Poucos eventos não permitem concluir sobre calibração</td><td><cite data-r="riley2021"></cite></td></tr>
-        <tr><td><b>Arrependimento frente a um oráculo</b></td><td>Mede o custo de não saber o melhor regime</td><td><cite data-r="savage1951"></cite></td></tr>
-        <tr><td><b>ECL sintética com LGD e EAD comuns</b></td><td>Isola o componente monetário da PD</td><td><cite data-r="ifrs9 bcbs2015"></cite> <i class="s" title="Proposta v5, seção 7.2">§7.2</i></td></tr>
-      </tbody></table></div>
-    <div class="limit"><p><b>Sobre as fontes.</b> As referências com borda tracejada são <b>apoio metodológico acrescentado nesta apresentação</b>: não constam na lista da proposta v5 e devem ser confirmadas na mini revisão antes de entrarem no texto da dissertação. Seus metadados foram conferidos no Crossref em 15/11/2026.</p></div>
+    <div class="tw"><table><thead><tr><th>Escolha</th><th>Por que foi adotada</th><th>Base</th></tr></thead><tbody><tr><td><b>Reponderação só como extensão</b></td><td>Supõe relação condicional estável; pesos instáveis</td><td><cite data-r="shimodaira2000 sugiyama2007"></cite></td></tr><tr><td><b>Log-loss como medida primária</b></td><td>Regra de pontuação estritamente própria</td><td><cite data-r="gneiting2007"></cite></td></tr><tr><td><b>Calibração além da discriminação</b></td><td>A perda esperada usa o nível da probabilidade</td><td><cite data-r="vancalster2019 niculescu2005"></cite></td></tr><tr><td><b>Validação cronológica com embargo</b></td><td>Avaliação fora da amostra, sem vazamento</td><td><cite data-r="shmueli2010 kaufman2012"></cite></td></tr><tr><td><b>Replicações dimensionadas pelo erro de Monte Carlo</b></td><td>A precisão do contraste define o tamanho</td><td><cite data-r="morris2019"></cite></td></tr><tr><td><b>Controle de multiplicidade</b></td><td>Vários contrastes confirmatórios</td><td><cite data-r="holm1979"></cite></td></tr><tr><td><b>Classe “inconclusiva”</b></td><td>Poucos eventos não permitem concluir sobre calibração</td><td><cite data-r="riley2021"></cite></td></tr><tr><td><b>Arrependimento frente a um oráculo</b></td><td>Mede o custo de não saber o melhor regime</td><td><cite data-r="savage1951"></cite></td></tr><tr><td><b>ECL sintética com LGD e EAD comuns</b></td><td>Isola o componente monetário da PD</td><td><cite data-r="ifrs9 bcbs2015"></cite> <i class="s" title="Proposta v5, seção 7.2">§7.2</i></td></tr></tbody></table></div><div class="limit"><p><b>Sobre as fontes.</b> As referências com borda tracejada são <b>apoio metodológico acrescentado nesta apresentação</b>: não constam na lista da proposta v5 e devem ser confirmadas na mini revisão antes de entrarem no texto da dissertação. Seus metadados foram conferidos no Crossref em 15/11/2026.</p></div>
   </article>
 
   <article class="slide wide" data-t="Grafo de referências">
     <h3>Grafo interativo das referências</h3>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><input type="search" id="gq" placeholder="Buscar autor, ano ou tema" aria-label="Buscar no grafo"><button class="btn" id="gList">Ver lista APA</button><span class="small muted">arraste o fundo para mover · <kbd>Ctrl</kbd> + roda amplia · clique abre a referência · duplo clique foca a vizinhança</span></div>
-    <div class="leg"><span><i style="background:var(--text)"></i>tema</span><span><i style="background:var(--accent)"></i>literatura da proposta v5</span><span><i style="background:var(--amber)"></i>norma ou fonte oficial</span><span><i style="background:var(--blue)"></i>apoio metodológico adicional</span></div>
-    <div class="gw" id="gWrap">
-      <div class="gcol">
-        <div class="gbox">
-          <svg id="graph" viewBox="0 0 1000 680" role="img" aria-label="Grafo das referências por tema e por ano de publicação"></svg>
-          <div class="gseg" id="gSeg" role="group" aria-label="Arranjo do grafo"><button data-m="tema" aria-pressed="true">Por tema</button><button data-m="ano" aria-pressed="false">Por ano</button></div>
-          <div class="gctl"><button id="gZin" aria-label="Ampliar" title="Ampliar">+</button><button id="gZout" aria-label="Reduzir" title="Reduzir">−</button><button id="gFit" aria-label="Enquadrar tudo" title="Enquadrar tudo"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>
-          <div class="ghint" id="gHint">Segure <b>Ctrl</b> e use a roda do mouse para ampliar</div>
-        </div>
-        <div class="gtl">
-          <button class="btn pri" id="gPlay" aria-pressed="false"></button>
-          <div class="gtrack"><div class="gdots" id="gDots"></div><input type="range" id="gYr" aria-label="Mostrar as referências publicadas até o ano"><div class="gscale" id="gScale"></div></div>
-          <output id="gYo">Todas</output>
-        </div>
-      </div>
-      <div class="gd" id="gDet" aria-live="polite"><p class="muted">Selecione um nó. Os temas mostram as referências ligadas; as referências mostram a citação completa e os blocos da apresentação em que aparecem.</p><p class="small muted">O botão <b>Linha do tempo</b> refaz o grafo na ordem de publicação das obras. O arranjo <b>Por ano</b> põe cada tema numa faixa e cada obra no seu ano.</p></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><input type="search" id="gq" placeholder="Buscar autor, ano ou tema" aria-label="Buscar no grafo"><button class="btn" id="gList">Ver lista APA</button><span class="small muted">arraste o fundo para mover · <kbd>Ctrl</kbd> + roda amplia · clique abre a referência · duplo clique foca a vizinhança</span></div><div class="leg"><span><i style="background:var(--text)"></i>tema</span><span><i style="background:var(--accent)"></i>literatura da proposta v5</span><span><i style="background:var(--amber)"></i>norma ou fonte oficial</span><span><i style="background:var(--blue)"></i>apoio metodológico adicional</span></div><div class="gw" id="gWrap">
+  <div class="gcol">
+    <div class="gbox">
+      <svg id="graph" viewBox="0 0 1000 680" role="img" aria-label="Grafo das referências por tema e por ano de publicação"></svg>
+      <div class="gseg" id="gSeg" role="group" aria-label="Arranjo do grafo"><button data-m="tema" aria-pressed="true">Por tema</button><button data-m="ano" aria-pressed="false">Por ano</button></div>
+      <div class="gctl"><button id="gZin" aria-label="Ampliar" title="Ampliar">+</button><button id="gZout" aria-label="Reduzir" title="Reduzir">−</button><button id="gFit" aria-label="Enquadrar tudo" title="Enquadrar tudo"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>
+      <div class="ghint" id="gHint">Segure <b>Ctrl</b> e use a roda do mouse para ampliar</div>
     </div>
-    <ol class="apa" id="apa" hidden></ol>
+    <div class="gtl">
+      <button class="btn pri" id="gPlay" aria-pressed="false"></button>
+      <div class="gtrack"><div class="gdots" id="gDots"></div><input type="range" id="gYr" aria-label="Mostrar as referências publicadas até o ano"><div class="gscale" id="gScale"></div></div>
+      <output id="gYo">Todas</output>
+    </div>
+  </div>
+  <div class="gd" id="gDet" aria-live="polite"><p class="muted">Selecione um nó. Os temas mostram as referências ligadas; as referências mostram a citação completa e os blocos da apresentação em que aparecem.</p><p class="small muted">O botão <b>Linha do tempo</b> refaz o grafo na ordem de publicação das obras. O arranjo <b>Por ano</b> põe cada tema numa faixa e cada obra no seu ano.</p></div>
+</div><ol class="apa" id="apa" hidden></ol>
   </article>
 </section>
+
 </main>
 
 <div id="pbg"></div><div id="pprog"></div>

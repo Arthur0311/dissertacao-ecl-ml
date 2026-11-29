@@ -215,9 +215,10 @@ def abre(tag: str, classes: list[str], extras: dict, passo: bool) -> str:
 
 
 CONTEINERES = {"caixa": "box", "porque": "why", "limite": "limit", "grupo": None,
-               "colunas": "g{n}", "nota": "small muted", "tabela": "tw"}
+               "colunas": "g{n}", "nota": "small muted", "tabela": "tw", "conferir": "chk"}
 
-BLOCO_HTML = re.compile(r"^\s*</?(div|svg|table|section|article|ul|ol|p|blockquote|figure|details|h\d|span|b|i|canvas|g|path|rect|text)\b", re.I)
+BLOCO_HTML = re.compile(r"^\s*(<!--|</?(div|svg|table|section|article|ul|ol|p|blockquote|figure|details|h\d|canvas|"
+                        r"label|output|select|button|input|nav|hr|img|pre|dl|form|aside)\b)", re.I)
 
 
 class Conversor:
@@ -286,7 +287,11 @@ class Conversor:
                         itens[-1] += " " + t
                     j += 1
                 tag = "ol" if ordenada else "ul"
-                out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in itens) + f"</{tag}>")
+                lis = ""
+                for x in itens:
+                    x, _, _, ps = atributos(x)  # item que entra com um clique: - texto {+}
+                    lis += ("<li data-step>" if ps else "<li>") + inline(x) + "</li>"
+                out.append(f"<{tag}>{lis}</{tag}>")
                 i = j
             elif re.fullmatch(r"\[selo\s+\w\s*:[^\]]+\]", s) or (ctx == "porque" and primeiro and re.fullmatch(r"\*\*[^*]+\*\*", s)):
                 # linha de selo, ou título do quadro "Por que": fica fora do parágrafo
@@ -323,8 +328,13 @@ class Conversor:
             if not args or args[0] not in "234":
                 self.erro(n, "colunas pede 2, 3 ou 4")
             base = f"g{args[0]}"
-        if nome == "tabela":
-            return self.blocos(corpo, nome)  # a tabela já sai com o invólucro .tw
+        if nome == "tabela":  # a tabela já sai com o invólucro .tw; atributos vão para o <table>
+            return self.blocos(corpo, nome).replace("<table>", abre("table", cl, ex, False), 1)
+        if nome == "conferir":  # lista com caixas de marcar
+            h = self.blocos(corpo, nome)
+            if not h.startswith("<ul>"):
+                self.erro(n, "conferir espera uma lista com '-'")
+            return h.replace("<ul>", abre("ul", ["chk"] + cl, ex, ps), 1)
         classes = ([base] if base else []) + cl
         return abre("div", classes, ex, ps) + self.blocos(corpo, nome) + "</div>"
 
@@ -336,7 +346,12 @@ class Conversor:
             self.erro(n, "tabela sem a linha de separação |---|")
         cab = celulas(linhas[0])
         h = "<thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in cab) + "</tr></thead>"
-        corpo = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in celulas(l)) + "</tr>" for l in linhas[2:])
+        corpo = ""
+        for l in linhas[2:]:
+            passo = bool(re.search(r"\|\s*\{\+\}\s*$", l))  # linha que entra com um clique: | ... | {+}
+            if passo:
+                l = re.sub(r"\{\+\}\s*$", "", l)
+            corpo += ("<tr data-step>" if passo else "<tr>") + "".join(f"<td>{inline(c)}</td>" for c in celulas(l)) + "</tr>"
         return f'<div class="tw"><table>{h}<tbody>{corpo}</tbody></table></div>'
 
 
@@ -377,6 +392,7 @@ def secao_md(texto: str, arq: str, numero: int) -> str:
     vistos = set()
     corpo = []
     for n, nome, ls in slides:
+        nome = re.sub(r"\{\s*largo\s*", "{.largo ", nome).replace("{.largo }", "{.largo}")
         nome, cl, ex, ps = atributos(nome)
         if nome in vistos:
             raise ErroConteudo(f"{arq}:{n}: bloco '{nome}' repetido")
