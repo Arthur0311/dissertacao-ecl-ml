@@ -158,8 +158,14 @@ svg text{font-family:var(--sans);fill:var(--muted);font-size:11px}
 .chk{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.chk li{border:1px solid var(--border);border-radius:12px;padding:10px 14px 10px 40px;position:relative;font-size:14px;margin:0;background:var(--bg)}
 .chk li::before{content:"";position:absolute;left:14px;top:13px;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--amber)}
 /* graph */
-.gw{display:grid;grid-template-columns:1fr 320px;gap:16px}
-#graph{width:100%;height:560px;border:1px solid var(--border);border-radius:14px;background:var(--bg);touch-action:none;cursor:grab}
+.gw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.slide.wide{margin-left:calc(50% - min(740px, 50vw - 20px));margin-right:calc(50% - min(740px, 50vw - 20px))}
+body.present .slide.cur.wide{width:calc(100vw - 32px);height:calc(100vh - 76px);min-height:0;padding:26px 32px;transform:translate(-50%,-50%)}
+body.present .slide.cur.wide .gw{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+body.present .slide.cur.wide .gcol,body.present .slide.cur.wide .gbox{min-height:0}body.present .slide.cur.wide .gbox{flex:1;display:flex;flex-direction:column}
+body.present .slide.cur.wide #graph{flex:1;height:auto;min-height:0}body.present .slide.cur.wide .gd{max-height:none}
+body.present .slide.cur.wide .apa{overflow:auto;min-height:0;flex:1}
+#graph{display:block;width:100%;height:clamp(520px,calc(100vh - 230px),860px);border:1px solid var(--border);border-radius:14px;background:var(--bg);touch-action:none;cursor:grab}
 #graph line{stroke:var(--border2);stroke-width:1;transition:stroke .2s,opacity .2s}#graph .nd{cursor:pointer;transition:opacity .2s}
 #graph .nd circle{stroke:var(--bg);stroke-width:2;transition:r .2s}#graph .nd text{font-size:10.5px;pointer-events:none;fill:var(--text)}
 #graph .hub circle{fill:var(--text)}#graph .hub text{font-size:12px;font-weight:600}
@@ -804,14 +810,14 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
     <div class="limit"><p><b>Sobre as fontes.</b> As referências com borda tracejada são <b>apoio metodológico acrescentado nesta apresentação</b>: não constam na lista da proposta v5 e devem ser confirmadas na mini revisão antes de entrarem no texto da dissertação. Seus metadados foram conferidos no Crossref em 15/11/2026.</p></div>
   </article>
 
-  <article class="slide" data-t="Grafo de referências">
+  <article class="slide wide" data-t="Grafo de referências">
     <h3>Grafo interativo das referências</h3>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><input type="search" id="gq" placeholder="Buscar autor, ano ou tema" aria-label="Buscar no grafo"><button class="btn" id="gList">Ver lista APA</button><span class="small muted">arraste o fundo para mover · <kbd>Ctrl</kbd> + roda amplia · clique abre a referência · duplo clique foca a vizinhança</span></div>
     <div class="leg"><span><i style="background:var(--text)"></i>tema</span><span><i style="background:var(--accent)"></i>literatura da proposta v5</span><span><i style="background:var(--amber)"></i>norma ou fonte oficial</span><span><i style="background:var(--blue)"></i>apoio metodológico adicional</span></div>
     <div class="gw" id="gWrap">
       <div class="gcol">
         <div class="gbox">
-          <svg id="graph" viewBox="0 0 800 560" role="img" aria-label="Grafo das referências por tema e por ano de publicação"></svg>
+          <svg id="graph" viewBox="0 0 1000 680" role="img" aria-label="Grafo das referências por tema e por ano de publicação"></svg>
           <div class="gseg" id="gSeg" role="group" aria-label="Arranjo do grafo"><button data-m="tema" aria-pressed="true">Por tema</button><button data-m="ano" aria-pressed="false">Por ano</button></div>
           <div class="gctl"><button id="gZin" aria-label="Ampliar" title="Ampliar">+</button><button id="gZout" aria-label="Reduzir" title="Reduzir">−</button><button id="gFit" aria-label="Enquadrar tudo" title="Enquadrar tudo"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>
           <div class="ghint" id="gHint">Segure <b>Ctrl</b> e use a roda do mouse para ampliar</div>
@@ -1180,14 +1186,14 @@ function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.i
 /* ---------- Grafo ---------- */
 var selectNode=function(){};
 (function(){
-  var svg=$('#graph'),W=800,Hh=560,nodes=[],links=[],byId={},adj={},refs=[];
+  var svg=$('#graph'),W=1000,Hh=680,nodes=[],links=[],byId={},adj={},refs=[];
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var yrBig=S('text',{'class':'yrbig',x:W-22,y:86}),yrSub=S('text',{'class':'yrsub',x:W-26,y:108}),yrNew=S('text',{'class':'yrnew',x:W-26,y:128});
+  var yrBig=S('text',{'class':'yrbig',x:W-58,y:90}),yrSub=S('text',{'class':'yrsub',x:W-62,y:112}),yrNew=S('text',{'class':'yrnew',x:W-62,y:132});
   var vp=S('g',{}),ax=S('g',{'class':'ax'}),lg=S('g',{}),ng=S('g',{});
   [yrBig,yrSub,yrNew,vp].forEach(function(e){svg.appendChild(e)});[ax,lg,ng].forEach(function(e){vp.appendChild(e)});
   function yearOf(s){var m=/(\d{4})/.exec(s);return m?+m[1]:null}
   var tk=Object.keys(THEMES);
-  tk.forEach(function(k,i){var a=i/tk.length*2*Math.PI,n={id:'t:'+k,hub:1,lab:THEMES[k],lane:i,x:W/2-60+Math.cos(a)*250,y:Hh/2+Math.sin(a)*200};nodes.push(n);byId[n.id]=n});
+  tk.forEach(function(k,i){var a=i/tk.length*2*Math.PI,n={id:'t:'+k,hub:1,lab:THEMES[k],lane:i,x:W/2-60+Math.cos(a)*W*.31,y:Hh/2+Math.sin(a)*Hh*.36};nodes.push(n);byId[n.id]=n});
   var rr=rng(3);
   Object.keys(REFS).forEach(function(k){var r=REFS[k],h=byId['t:'+r.th[0]],n={id:k,lab:r.s,t:r.t,year:yearOf(r.s),home:h,x:h.x+(rr()-.5)*120,y:h.y+(rr()-.5)*120};nodes.push(n);refs.push(n);byId[k]=n;r.th.forEach(function(t){links.push({a:k,b:'t:'+t})})});
   nodes.forEach(function(n){n.vx=n.vy=0;n.deg=0;n.on=true;adj[n.id]=[n.id]});
@@ -1199,13 +1205,20 @@ var selectNode=function(){};
   YRS.sort(function(a,b){return a-b});
   var YMIN=YRS[0],YMAX=YRS[YRS.length-1],ALL=YMAX+1,cut=ALL,mode='tema';
   if(hasSD)byYear[ALL]=1;
-  var SLOTS=YRS.concat(hasSD?['s.d.']:[]),X0=255,X1=W-26;
-  function xSlot(i){return X0+i*(X1-X0)/Math.max(1,SLOTS.length-1)}
+  var SLOTS=YRS.concat(hasSD?['s.d.']:[]),X0=255;
+  function xSlot(i){var X1=W-26;return X0+i*(X1-X0)/Math.max(1,SLOTS.length-1)}
   function xOfYear(y){return xSlot(y==null?SLOTS.length-1:YRS.indexOf(y))}
   function laneY(i){return 46+i*(Hh-104)/(tk.length-1)}
-  tk.forEach(function(k,i){ax.appendChild(S('line',{x1:0,x2:W,y1:laneY(i),y2:laneY(i)}))});
-  SLOTS.forEach(function(y,i){var x=xSlot(i);ax.appendChild(S('line',{'class':'g',x1:x,x2:x,y1:26,y2:Hh-34}));ax.appendChild(S('text',{x:x,y:Hh-16},y))});
-  var curL=S('line',{'class':'cursor',y1:18,y2:Hh-30});ax.appendChild(curL);
+  var curL=S('line',{'class':'cursor',y1:18});
+  function drawAx(){while(ax.firstChild)ax.removeChild(ax.firstChild);
+    tk.forEach(function(k,i){ax.appendChild(S('line',{x1:0,x2:W,y1:laneY(i),y2:laneY(i)}))});
+    SLOTS.forEach(function(y,i){var x=xSlot(i);ax.appendChild(S('line',{'class':'g',x1:x,x2:x,y1:26,y2:Hh-34}));ax.appendChild(S('text',{x:x,y:Hh-16},y))});
+    curL.setAttribute('y2',Hh-30);ax.appendChild(curL)}
+  drawAx();
+  /* o quadro de desenho acompanha a proporção da área visível */
+  function fitView(){var r=svg.getBoundingClientRect();if(r.width<50||r.height<50)return;var w=Math.round(Math.max(560,Math.min(1000,r.width))),h=Math.round(Math.max(460,Math.min(1400,w*r.height/r.width)));if(Math.abs(h-Hh)<4&&Math.abs(w-W)<4)return;
+    var fx=w/W,dy=(h-Hh)/2;W=w;Hh=h;svg.setAttribute('viewBox','0 0 '+W+' '+Hh);nodes.forEach(function(n){n.x*=fx;n.y+=dy;if(n.on)place(n)});
+    [[yrBig,58],[yrSub,62],[yrNew,62]].forEach(function(t){t[0].setAttribute('x',W-t[1])});drawAx();if(typeof updCursor==='function')updCursor();kick(.5)}
 
   /* nós */
   var drag=null,moved=false,alpha=1,raf=0;
@@ -1227,14 +1240,15 @@ var selectNode=function(){};
         d=dx*dx+dy*dy+.01;f=Math.min(6,(a.hub&&b.hub?26000:(a.hub||b.hub?7000:4200))/d*alpha);d=Math.sqrt(d);dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}
       if(L){if(a.hub){a.vx+=(22-a.x)*.2;a.vy+=(laneY(a.lane)-a.y)*.2}else{a.vx+=(xOfYear(a.year)-a.x)*.1;a.vy+=(laneY(a.home.lane)-a.y)*.06}}
       else{a.vx+=(W/2-60-a.x)*.004*alpha;a.vy+=(Hh/2-a.y)*.007*alpha}}
-    if(!L)links.forEach(function(l){if(!l.s.on||!l.t.on)return;dx=l.t.x-l.s.x;dy=l.t.y-l.s.y;d=Math.sqrt(dx*dx+dy*dy)||1;f=(d-92)*.05*alpha;dx/=d;dy/=d;l.s.vx+=dx*f;l.s.vy+=dy*f;l.t.vx-=dx*f*.4;l.t.vy-=dy*f*.4});
-    on.forEach(function(n){if(n!==drag){n.vx=Math.max(-18,Math.min(18,n.vx*.78));n.vy=Math.max(-18,Math.min(18,n.vy*.78));n.x+=n.vx;n.y+=n.vy}var mx=L?W-12:W-(n.hub?175:120);n.x=Math.max(14,Math.min(mx,n.x));n.y=Math.max(18,Math.min(Hh-36,n.y));place(n)});
+    if(!L)links.forEach(function(l){if(!l.s.on||!l.t.on)return;dx=l.t.x-l.s.x;dy=l.t.y-l.s.y;d=Math.sqrt(dx*dx+dy*dy)||1;f=(d-105)*.05*alpha;dx/=d;dy/=d;l.s.vx+=dx*f;l.s.vy+=dy*f;l.t.vx-=dx*f*.4;l.t.vy-=dy*f*.4});
+    on.forEach(function(n){if(n!==drag){n.vx=Math.max(-18,Math.min(18,n.vx*.78));n.vy=Math.max(-18,Math.min(18,n.vy*.78));n.x+=n.vx;n.y+=n.vy}var mx=L?W-12:W-(n.hub?175:120);n.x=Math.max(14,Math.min(mx,n.x));n.y=Math.max(L?18:52,Math.min(Hh-36,n.y));place(n)});
     links.forEach(function(l){if(!l.s.on||!l.t.on)return;l.el.setAttribute('x1',l.s.x.toFixed(1));l.el.setAttribute('y1',l.s.y.toFixed(1));l.el.setAttribute('x2',l.t.x.toFixed(1));l.el.setAttribute('y2',l.t.y.toFixed(1))});
     alpha*=.985;raf=alpha>.02?requestAnimationFrame(tick):0}
   function place(n){n.el.setAttribute('transform','translate('+n.x.toFixed(1)+','+n.y.toFixed(1)+')')}
   function kick(a){alpha=Math.max(alpha,a);if(!raf)raf=requestAnimationFrame(tick)}
   for(var w=0;w<260;w++){alpha=Math.max(.15,1-w/260);tickSilent()}function tickSilent(){var r=raf;raf=1;tick();cancelAnimationFrame(raf);raf=r}
   alpha=.3;kick(.3);
+  if('ResizeObserver' in window)new ResizeObserver(function(){fitView()}).observe(svg);else window.addEventListener('resize',fitView);
 
   /* zoom e deslocamento */
   var Z={k:1,x:0,y:0},za=0;
@@ -1315,7 +1329,7 @@ var selectNode=function(){};
 /* ---------- Modo apresentação ---------- */
 var pi=0,body=document.body;
 function steps(s){return $$('[data-step]',s)}
-function fitSlide(){if(!body.classList.contains('present'))return;var s=slides[pi];s.style.setProperty('--sc',1);var w=s.offsetWidth,h=s.offsetHeight;s.style.setProperty('--sc',Math.min((innerWidth-40)/w,(innerHeight-84)/h,1.6).toFixed(4))}
+function fitSlide(){if(!body.classList.contains('present'))return;var s=slides[pi];s.style.setProperty('--sc',1);if(s.classList.contains('wide'))return;var w=s.offsetWidth,h=s.offsetHeight;s.style.setProperty('--sc',Math.min((innerWidth-40)/w,(innerHeight-84)/h,1.6).toFixed(4))}
 function pShow(i,all){
   pi=Math.max(0,Math.min(slides.length-1,i));
   slides.forEach(function(s,j){s.classList.toggle('cur',j===pi)});
