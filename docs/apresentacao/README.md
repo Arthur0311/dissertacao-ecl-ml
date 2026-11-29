@@ -33,7 +33,7 @@ Na raiz do repositório:
 python docs/apresentacao/build.py
 ```
 
-O build gera `docs/index.html` e `apresentacao-fragmento-artefato.html` (o mesmo conteúdo sem o esqueleto do documento, para publicar como artefato). Os dois são saídas: editar a fonte e reconstruir. O `build.sh` antigo ainda monta só a partir do fragmento e deve ser trocado por uma chamada ao `build.py`.
+O build gera `docs/index.html` e `apresentacao-fragmento-artefato.html` (o mesmo conteúdo sem o esqueleto do documento, para publicar como artefato). Os dois são saídas: editar a fonte e reconstruir. Em Git Bash, `bash docs/apresentacao/build.sh` faz o mesmo.
 
 ## Versões anteriores
 
