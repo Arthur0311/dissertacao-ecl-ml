@@ -1,0 +1,65 @@
+<!-- ================= 8 ================= -->
+<section class="view" data-title="Medidas e inferência" data-desc="O que é medido, por que cada medida, e como a incerteza de Monte Carlo é tratada" data-ic="bars">
+  <article class="slide" data-t="Medidas de desempenho">
+    <h3>O que é medido, e por quê</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Medida</th><th>Papel</th><th>Por que foi escolhida</th></tr></thead>
+      <tbody>
+        <tr data-step><td><b>Log-loss</b> no destino</td><td>Primária</td><td>É regra de pontuação estritamente própria: em expectativa, é minimizada pela probabilidade verdadeira, de modo que não premia previsões distorcidas <cite data-r="gneiting2007"></cite>.</td></tr>
+        <tr data-step><td><b>Escore de Brier</b></td><td>Complementar</td><td>Também é regra própria, em escala quadrática <cite data-r="brier1950 gneiting2007"></cite>.</td></tr>
+        <tr data-step><td><b>Intercepto, inclinação e curva</b> de calibração</td><td>Calibração observada</td><td>Separam erro de nível, de dispersão e de forma <cite data-r="vancalster2019"></cite>.</td></tr>
+        <tr data-step><td><b>AUC-ROC</b></td><td>Complementar</td><td>Mede só a ordenação; não informa o nível da probabilidade <cite data-r="vancalster2019"></cite>.</td></tr>
+        <tr data-step><td><b>Erro frente à PD verdadeira</b> (médio, absoluto, quadrático)</td><td>Verdade conhecida</td><td>Só a simulação permite; o viés é calculado ao longo das replicações <cite data-r="morris2019"></cite> <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</td></tr>
+        <tr data-step><td><b>Frequência de transferência negativa</b></td><td>Risco da estratégia</td><td>Operacionaliza o conceito de transferência que piora o desempenho <cite data-r="panyang2010"></cite>, com margem pré-especificada.</td></tr>
+        <tr data-step><td><b>Custo operacional</b></td><td>Descritivo</td><td>Tempo, memória e decisões de ajuste; não sustenta afirmações sobre custo comercial <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</td></tr>
+      </tbody></table></div>
+  </article>
+
+  <article class="slide" data-t="Três grandezas">
+    <h3>Três grandezas que não se confundem</h3>
+    <div class="g3">
+      <div class="box"><span class="tag g">PD verdadeira</span><div class="f" style="margin:4px 0">PD<sup>*</sup><sub>12,i</sub></div><p class="small">Produzida pelo DGP. Só o simulador conhece.</p></div>
+      <div class="box"><span class="tag a">PD estimada</span><div class="f" style="margin:4px 0"><span class="hat">PD</span><sub>12,i</sub></div><p class="small">Saída do modelo.</p></div>
+      <div class="box"><span class="tag b">Evento observado</span><div class="f" style="margin:4px 0">Y<sub>12,i</sub> ∈ {0, 1}</div><p class="small">Sujeito à variabilidade aleatória.</p></div>
+    </div>
+    <div class="g2" style="margin-top:14px">
+      <div class="box">
+        <div class="ctl"><label>PD verdadeira de cada um dos 100 contratos<output id="qPo"></output><input type="range" id="qP" min="1" max="30" step="1" value="8"></label></div>
+        <div class="dots" id="qDots" aria-hidden="true"></div>
+        <div style="display:flex;gap:10px;align-items:center"><button class="btn" id="qGo">Sortear outra realização</button><span class="small" id="qMsg" aria-live="polite"></span></div>
+      </div>
+      <div>
+        <p>Com a mesma PD verdadeira, a taxa observada muda a cada sorteio. A diferença entre PD estimada e evento observado é <b>erro de previsão realizado</b>, não medida direta de viés <i class="s" title="Proposta v5, seção 7.1">§7.1</i>.</p>
+        <div class="why" style="margin-top:8px"><b class="t">Por que isso muda o desenho?</b><p>O desvio sistemático é calculado ao longo de replicações independentes, e não a partir de uma única realização binária <i class="s" title="Proposta v5, seção 6.9">§6.9</i> <cite data-r="morris2019"></cite>.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide" data-t="Incerteza de Monte Carlo">
+    <h3>Replicações, pareamento e erro de Monte Carlo</h3>
+    <div class="g2">
+      <div>
+        <svg class="pl" id="mcPlot" viewBox="0 0 520 220" role="img" aria-label="Erro-padrão de Monte Carlo em função do número de replicações"></svg>
+        <p class="small muted">Erro-padrão de Monte Carlo de uma média = desvio-padrão entre replicações ÷ √(número de replicações) <cite data-r="morris2019"></cite>. Curva em unidades do desvio-padrão; relação matemática, sem dados.</p>
+      </div>
+      <div>
+        <div class="box" data-step><h4>Unidade de incerteza</h4><p>A replicação independente. Contratos, tomadores e datas-base dentro de uma replicação não contam como replicações <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div>
+        <div class="box" data-step style="margin-top:10px"><h4>Comparação pareada</h4><p>Todos os métodos são avaliados nas mesmas operações de teste de cada replicação; a comparação entre métodos aplicados aos mesmos dados simulados é pareada <cite data-r="morris2019"></cite>.</p></div>
+        <div class="box" data-step style="margin-top:10px"><h4>Multiplicidade</h4><p>Os testes confirmatórios são controlados por procedimento pré-especificado, por exemplo o sequencial de Holm <cite data-r="holm1979"></cite>.</p></div>
+      </div>
+    </div>
+    <div class="why" data-step><b class="t">Por que não fixar agora o número de replicações?</b><p>Ele deve ser escolhido para que o erro de Monte Carlo dos contrastes principais seja suficientemente pequeno <cite data-r="morris2019"></cite>. As 100 replicações por condição do piloto são valor ilustrativo, não dimensionamento definitivo <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div>
+  </article>
+
+  <article class="slide" data-t="Critério de adequação">
+    <h3>Critério de adequação com três classes</h3>
+    <div class="g3">
+      <div class="box" data-step style="border-color:var(--green)"><span class="tag g">Adequada</span><p>O intervalo e as margens de relevância prática permitem concluir a favor.</p></div>
+      <div class="box" data-step style="border-color:var(--accent)"><span class="tag a">Inadequada</span><p>O intervalo e as margens permitem concluir contra.</p></div>
+      <div class="box" data-step style="border-color:var(--amber)"><span class="tag y">Inconclusiva</span><p>O intervalo ou o número de eventos não permite conclusão. <b>Não é “adequada por ausência de rejeição”.</b></p></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">As margens serão fixadas após piloto independente, sem acesso aos resultados confirmatórios <i class="s" title="Proposta v5, seção 6.9">§6.9</i>.</p>
+    <div class="why" data-step><b class="t">Por que uma classe “inconclusiva”?</b><p>A precisão das medidas de calibração depende do tamanho da amostra e do número de eventos <cite data-r="riley2021"></cite>. Mesmo milhares de replicações não tornam precisa a calibração de uma carteira individual com poucos eventos; apenas descrevem o comportamento esperado do método sob o DGP. A frequência de falha, não estimação ou inconclusão é resultado substantivo <i class="s" title="Proposta v5, seção 6.10">§6.10</i>.</p></div>
+  </article>
+</section>
+

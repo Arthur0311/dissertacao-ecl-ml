@@ -1,0 +1,33 @@
+<!-- ================= 10 ================= -->
+<section class="view" data-title="Da PD à ECL sintética" data-desc="Como o erro de PD vira erro monetário, e o que essa medida não autoriza concluir" data-ic="coins">
+  <article class="slide" data-t="Propagação do erro">
+    <h3>Como o erro de PD vira erro monetário</h3>
+    <div class="g2">
+      <div>
+        <div class="f">LP<sub>12</sub><sup>sim</sup>(m) = Σ<sub>i</sub> <span class="hat">PD</span><sub>12,i</sub><sup>(m)</sup> · LGD<sub>i</sub> · EAD<sub>i</sub></div>
+        <div class="f">LP<sub>12</sub><sup>*</sup> = Σ<sub>i</sub> PD<sup>*</sup><sub>12,i</sub> · LGD<sub>i</sub> · EAD<sub>i</sub></div>
+        <p class="small muted">Com LGD e EAD comuns aos métodos, o desvio LP<sup>sim</sup>(m) − LP<sup>*</sup> isola, sob essas premissas, o componente monetário das diferenças de PD <i class="s" title="Proposta v5, seção 7.2">§7.2</i>.</p>
+        <div class="ctl box">
+          <label>Erro absoluto de PD em cada contrato afetado<output id="eEo"></output><input type="range" id="eE" min="0" max="5" step="0.5" value="2"></label>
+          <label style="grid-template-columns:auto 1fr;align-items:center">Onde o modelo erra <select id="eW"><option value="all">em todos os contratos</option><option value="big" selected>nas 2 maiores exposições</option><option value="small">nas 2 menores exposições</option></select></label>
+        </div>
+      </div>
+      <div>
+        <svg class="pl" id="ePlot" viewBox="0 0 520 240" role="img" aria-label="Carteira fictícia: perda esperada verdadeira e estimada por contrato"></svg>
+        <div class="tiles" style="grid-template-columns:repeat(3,1fr)"><div class="tile"><b id="ek1"></b><span>perda esperada verdadeira</span></div><div class="tile"><b id="ek2"></b><span>perda esperada estimada</span></div><div class="tile"><b id="ek3"></b><span>desvio em pontos-base da exposição</span></div></div>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Carteira fictícia de oito contratos, com valores arbitrários; cálculo aritmético das duas fórmulas. Compare “maiores” e “menores” exposições com o mesmo erro por contrato: o desvio monetário muda. É o motivo de variar a heterogeneidade de EAD e LGD nos exercícios complementares <i class="s" title="Proposta v5, seção 3.1">§3.1</i>.</p>
+  </article>
+
+  <article class="slide" data-t="Limites da leitura contábil">
+    <h3>O que a ECL sintética permite, e o que não permite, concluir</h3>
+    <div class="g2">
+      <div class="box" data-step style="border-color:var(--green)"><span class="tag g">Permite</span><ul><li>Mostrar, em condições controladas, quando o erro da PD torna materialmente diferente a medida monetária de perdas esperadas.</li><li>Separar viés frente à ECL verdadeira do ruído de realização das perdas.</li><li>Examinar o efeito da concentração de exposições.</li></ul></div>
+      <div class="box" data-step style="border-color:var(--accent)"><span class="tag a">Não permite</span><ul><li>Apresentar o valor como provisão contábil válida para instituição real.</li><li>Concluir que uma divergência frente a um piso regulatório gera obrigação de complemento.</li><li>Demonstrar insuficiência de provisão de qualquer instituição.</li></ul></div>
+    </div>
+    <p class="small muted" style="margin-top:8px"><i class="s" title="Proposta v5, seções 5.1, 7.2 e 7.3">§5.1, §7.2, §7.3</i></p>
+    <div class="why" data-step><b class="t">Por que a ECL de 12 meses não é “o que vence em 12 meses”?</b><p>A perda esperada de 12 meses decorre dos eventos de inadimplência que possam ocorrer nos próximos 12 meses <cite data-r="ifrs9"></cite>; as recuperações desses eventos podem ocorrer depois. Por isso a proposta prevê, se o piloto permitir, uma versão que desconta os fluxos de recuperação, identificada à parte da aproximação estática <i class="s" title="Proposta v5, seções 1.4, 7.2 e 7.3">§1.4, §7.2, §7.3</i>.</p></div>
+  </article>
+</section>
+

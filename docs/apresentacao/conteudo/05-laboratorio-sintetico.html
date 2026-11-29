@@ -1,0 +1,42 @@
+<!-- ================= 5 ================= -->
+<section class="view" data-title="O laboratório sintético" data-desc="Instituições virtuais, base relacional, famílias de mecanismos geradores e calibração do simulador" data-ic="database">
+  <article class="slide" data-t="Instituições virtuais">
+    <h3>Quatro instituições virtuais, como arquétipos experimentais</h3>
+    <div class="g4">
+      <div class="box" data-step><span class="tag a">IF-A · iniciante</span><h4>Crédito pessoal PF</h4><p>Histórico curto, poucos eventos.</p><p class="small muted">Varia: disponibilidade e ausência de eventos observados.</p></div>
+      <div class="box" data-step><span class="tag a">IF-B · especializada</span><h4>Consignado PF</h4><p>Histórico maior, público específico.</p><p class="small muted">Varia: composição e taxa-base.</p></div>
+      <div class="box" data-step><span class="tag a">IF-C · especializada</span><h4>Capital de giro PJ</h4><p>Histórico médio, exposição heterogênea.</p><p class="small muted">Varia: relação condicional e sensibilidade econômica.</p></div>
+      <div class="box" data-step><span class="tag b">IF-D · referência</span><h4>Conjunto de carteiras</h4><p>Histórico longo e maior volume.</p><p class="small muted">Papel: possível origem do aprendizado.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Sugestão inicial da proposta <i class="s" title="Proposta v5, seção 6.2">§6.2</i>. Não reproduzem empresas reais nem representam segmentos prudenciais.</p>
+    <div class="why" data-step><b class="t">Por que um núcleo comum de atributos?</b><p>Instituições de modalidades distintas não dispõem necessariamente das mesmas variáveis. Os testes confirmatórios de transferência usam só atributos representáveis de modo consistente em origem e destino; variáveis específicas ficam para testes complementares <i class="s" title="Proposta v5, seção 6.2">§6.2</i>.</p></div>
+  </article>
+
+  <article class="slide" data-t="Base sintética">
+    <h3>A base sintética: sete entidades e uma tabela trancada</h3>
+    <div class="g4" id="ents"></div>
+    <div class="g2" style="margin-top:14px">
+      <div class="box" data-step><h4>Quatro classes de atributo</h4><p>(a) inspirado na estrutura do 3040; (b) variável analítica adicional; (c) variável latente do DGP, invisível ao algoritmo; (d) parâmetro de cenário <i class="s" title="Proposta v5, seção 5.2">§5.2</i>.</p></div>
+      <div class="box" data-step><h4>Restrições de coerência</h4><p>Saldos não negativos, amortizações coerentes, atraso compatível com pagamentos e nenhum fluxo após a extinção do contrato, salvo recuperação <i class="s" title="Proposta v5, seção 6.3">§6.3</i>.</p></div>
+    </div>
+  </article>
+
+  <article class="slide" data-t="Famílias de DGP">
+    <h3>Cinco famílias de mecanismos geradores</h3>
+    <div class="tabs" id="dgpTabs" role="tablist"></div>
+    <div class="g2 panel" id="dgpPanel"></div>
+    <div class="f" style="font-size:17px">Pr(Y<sub>i,t</sub> = 1 | X<sub>i,t</sub>, M<sub>t</sub>, j) = logit<sup>−1</sup>(α<sub>j</sub> + β<sub>j</sub><sup>⊤</sup>X<sub>i,t</sub> + γ<sub>j</sub><sup>⊤</sup>M<sub>t</sub>) <span class="small muted" style="font-family:var(--sans)">&nbsp; cenário introdutório, apenas uma das famílias</span></div>
+    <div class="why"><b class="t">Por que mais de uma família?</b><p>Um experimento inteiramente logístico favoreceria, por construção, o modelo logístico <i class="s" title="Proposta v5, seção 6.4">§6.4</i>. A literatura de simulação recomenda que os mecanismos geradores cubram condições variadas e sejam declarados antes da análise <cite data-r="morris2019"></cite>. O núcleo obrigatório é L, N, C e R; T é sensibilidade, se o piloto demonstrar viabilidade.</p></div>
+  </article>
+
+  <article class="slide" data-t="Calibração do simulador">
+    <h3>Calibrar o simulador em dois níveis que não se confundem</h3>
+    <div class="g2">
+      <div class="box" data-step><span class="tag g">Nível 1</span><h4>Coerência estrutural</h4><p>Integridade de contratos, transições entre estados, saldos, cronogramas, ausência de eventos impossíveis e consistência do primeiro evento em 12 meses. Verificada por testes unitários e de propriedades.</p></div>
+      <div class="box" data-step><span class="tag y">Nível 2</span><h4>Plausibilidade agregada</h4><p>Confronto entre métricas da base sintética e indicadores selecionados do SCR.data, com tolerâncias definidas antes. Um recorte público é reservado, quando possível, para verificar a estabilidade <cite data-r="scrdata"></cite>.</p></div>
+    </div>
+    <div class="limit" data-step><p><b>Como isso é nomeado.</b> Parâmetros identificados só por suposição são variados em análise de sensibilidade e não são descritos como “estimados pelo SCR”. Aproximar estatísticas agregadas não é validação microeconômica nem externa <i class="s" title="Proposta v5, seção 6.5">§6.5</i>.</p></div>
+    <div class="why" data-step><b class="t">Por que gerar por DGP e não sintetizar a partir de dados reais?</b><p>A literatura distingue gerar dados por modelo paramétrico de reamostrar dados existentes <cite data-r="morris2019"></cite>. Só a geração por DGP explícito dá a PD verdadeira de cada contrato e dispensa microdados sob sigilo; dados sintéticos derivados de registros reais exigiriam avaliação de risco de reidentificação <i class="s" title="Proposta v5, seções 3.3 e 9">§3.3, §9</i>.</p></div>
+  </article>
+</section>
+

@@ -1,0 +1,58 @@
+<!-- ================= 6 ================= -->
+<section class="view" data-title="Fatores e regimes" data-desc="O que é manipulado, os cinco regimes de estimação, os dois algoritmos e a validação temporal" data-ic="sliders">
+  <article class="slide" data-t="Fatores experimentais">
+    <h3>Três fatores manipulados</h3>
+    <div class="g3">
+      <div class="box" data-step><span class="tag a">Disponibilidade local</span><p>Número de tomadores, número de eventos e extensão do histórico, variados separadamente quando possível. Malha candidata para o piloto: <b class="mono">0 · 5 · 20 · 50 · 200</b> eventos maturados, e níveis maiores <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div>
+      <div class="box" data-step><span class="tag a">Heterogeneidade</span><p>Taxa-base (interceptos), composição (distribuição dos atributos e suporte) e relação condicional (coeficientes, interações ou funções). As diferenças de parâmetros são a verdade experimental <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div>
+      <div class="box" data-step><span class="tag a">Algoritmo</span><p>Regressão logística regularizada e <i>gradient boosting</i>, com protocolo comparável de seleção de hiperparâmetros. O custo observado é reportado à parte <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div>
+    </div>
+    <div class="g2">
+      <div class="why" data-step><b class="t">Por que contar eventos, e não só contratos?</b><p>O desempenho de modelos de risco binário depende do número de eventos e da fração de eventos, não apenas do total de observações <cite data-r="vansmeden2019"></cite>; a precisão das medidas de calibração também <cite data-r="riley2021"></cite>.</p></div>
+      <div class="why" data-step><b class="t">Por que desenho fracionário?</b><p>O desenho fatorial completo pode ser inviável computacionalmente, e desenhos parciais são admitidos desde que declarados <cite data-r="morris2019"></cite>. A proposta parte de dois níveis por fator e amplia só as regiões de mudança relevante, sem usar o resultado final reservado <i class="s" title="Proposta v5, seção 6.6">§6.6</i>.</p></div>
+    </div>
+  </article>
+
+  <article class="slide" data-t="Regimes R0–R4">
+    <h3>Cinco regimes de estimação</h3>
+    <div class="tabs" id="regTabs" role="tablist"></div>
+    <div class="g2">
+      <svg class="pl rg" id="regSvg" viewBox="0 -26 640 270" role="img" aria-label="Fluxo de dados de cada regime">
+        <path class="e" id="eRP" d="M545 28 L545 98"/><path class="e" id="eOM" d="M180 51 L250 51"/><path class="e" id="eDM" d="M180 188 C218 188 212 62 250 62"/><path class="e" id="eDC" d="M180 205 L250 205"/><path class="e" id="eMP" d="M400 51 C438 51 432 118 470 118"/><path class="e" id="eMC" d="M325 78 L325 172"/><path class="e" id="eCP" d="M400 199 C438 199 432 132 470 132"/>
+        <g class="nd" id="nO"><rect x="20" y="24" width="160" height="54" rx="12"/><text x="100" y="47">Origem</text><text x="100" y="64" style="font-size:10.5px;font-weight:400">muitos dados</text></g>
+        <g class="nd" id="nD"><rect x="20" y="172" width="160" height="54" rx="12"/><text x="100" y="195">Destino</text><text x="100" y="212" style="font-size:10.5px;font-weight:400">desenvolvimento local</text></g>
+        <g class="nd" id="nM"><rect x="250" y="24" width="150" height="54" rx="12"/><text x="325" y="55">Modelo de PD</text></g>
+        <g class="nd" id="nC"><rect x="250" y="172" width="150" height="54" rx="12"/><text x="325" y="195">Recalibração</text><text x="325" y="212" style="font-size:10.5px;font-weight:400">intercepto e inclinação</text></g>
+        <g class="nd" id="nR"><rect x="470" y="-20" width="150" height="48" rx="12"/><text x="545" y="0">Referência agregada</text><text x="545" y="16" style="font-size:10.5px;font-weight:400">taxa na data-base</text></g>
+        <g class="nd" id="nP"><rect x="470" y="98" width="150" height="54" rx="12"/><text x="545" y="121">PD no destino</text><text x="545" y="138" style="font-size:10.5px;font-weight:400">teste futuro</text></g>
+      </svg>
+      <div class="box panel" id="regPanel" aria-live="polite"></div>
+    </div>
+    <p class="small muted" style="margin-top:8px">R1 a R4 são avaliados com os dois algoritmos, quando a arquitetura do regime comportar. Reponderação por importância, atualização bayesiana e modelo hierárquico parcial são extensões condicionadas ao piloto <i class="s" title="Proposta v5, seção 6.7">§6.7</i>.</p>
+  </article>
+
+  <article class="slide" data-t="Algoritmos">
+    <h3>Dois algoritmos, sem presumir um vencedor</h3>
+    <div class="g2">
+      <div class="box" data-step><span class="tag b">Regressão logística regularizada</span><p>Referência estatística transparente <i class="s" title="Proposta v5, seção 3.2">§3.2</i>. É o padrão de comparação em <i>credit scoring</i> <cite data-r="lessmann2015"></cite>, e a penalização é recomendada quando há poucos eventos <cite data-r="pavlou2015"></cite>.</p></div>
+      <div class="box" data-step><span class="tag a">Gradient boosting</span><p>Combina árvores de decisão em sequência e capta não linearidades e interações <cite data-r="friedman2001"></cite>. Métodos de <i>ensemble</i> estão entre os avaliados em comparações amplas de classificadores de crédito <cite data-r="lessmann2015"></cite>.</p></div>
+    </div>
+    <div class="g2">
+      <div class="why" data-step><b class="t">Por que não assumir que o mais complexo vence?</b><p>Ganhos de classificadores sofisticados sobre métodos simples podem ser menores na prática do que em comparações controladas, inclusive por mudança da população <cite data-r="hand2006"></cite>. A superioridade é objeto de teste (H4), não premissa <i class="s" title="Proposta v5, seções 3.2 e 4">§3.2, §4</i>.</p></div>
+      <div class="why" data-step><b class="t">Por que medir calibração dos dois?</b><p>Métodos de <i>boosting</i> podem produzir probabilidades distorcidas mesmo quando ordenam bem <cite data-r="niculescu2005"></cite>. Como a perda esperada usa o nível da probabilidade, comparar só a discriminação seria insuficiente <cite data-r="vancalster2019"></cite>.</p></div>
+    </div>
+  </article>
+
+  <article class="slide" data-t="Validação temporal">
+    <h3>Treino, ajuste e teste separados no tempo</h3>
+    <div class="tl" aria-hidden="true"><span class="win">resultado 12 m</span><div class="dv">Desenvolvimento</div><div class="em">embargo</div><div class="va">Validação interna</div><div class="em">embargo</div><div class="te">Teste futuro, sem reuso</div></div>
+    <p class="small muted">Cada data-base de treino precisa de 12 meses de resultado. As datas-base cuja janela invade a validação ou o teste são excluídas ou separadas por embargo <i class="s" title="Proposta v5, seção 6.8">§6.8</i>.</p>
+    <div class="g3">
+      <div class="box" data-step><h4>Rótulos maturados</h4><p>O rótulo de primeiro evento em 12 meses exige maturação completa do horizonte ou tratamento explícito de censura.</p></div>
+      <div class="box" data-step><h4>Um tomador, um domínio</h4><p>O identificador de tomador controla a dependência entre contratos; ninguém aparece em origem e destino.</p></div>
+      <div class="box" data-step><h4>Tudo dentro da janela</h4><p>Transformações, imputação, seleção, reponderação e recalibração ocorrem só com dados permitidos, sem a PD verdadeira.</p></div>
+    </div>
+    <div class="why" data-step><b class="t">Por que separar cronologicamente?</b><p>O poder preditivo se avalia fora da amostra <cite data-r="shmueli2010"></cite>. Usar informação que não estaria disponível no momento da previsão é vazamento e infla o desempenho estimado <cite data-r="kaufman2012"></cite>.</p></div>
+  </article>
+</section>
+

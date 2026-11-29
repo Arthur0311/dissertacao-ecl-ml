@@ -1,0 +1,51 @@
+<!-- ================= 11 ================= -->
+<section class="view" data-title="Validade e execução" data-desc="Ameaças à validade, cronograma, entregas, contingência e decisões pendentes" data-ic="shield">
+  <article class="slide" data-t="Validade">
+    <h3>Validade: o que o desenho garante e o que não garante</h3>
+    <div class="g4">
+      <div class="box" data-step><span class="tag g">Interna</span><p>Deriva do controle experimental, da geração transparente, dos contrastes pareados e da verdade conhecida. Ameaças: falhas de código, vazamento temporal e escolha retrospectiva de cenários.</p></div>
+      <div class="box" data-step><span class="tag y">De construto</span><p>Instituições virtuais não reproduzem políticas de crédito, seleção, cobrança, renegociação e governança reais. Reduzir a amostra não equivale a início de operação.</p></div>
+      <div class="box" data-step><span class="tag a">Externa</span><p>Calibrar com agregados do SCR não valida relações individuais de risco nem o desempenho em instituições reais. A inferência é condicional aos DGPs estudados.</p></div>
+      <div class="box" data-step><span class="tag b">Robustez</span><p>Repetir conclusões sob DGP linear e não linear, heterogeneidade de composição e condicional, diferentes frequências do evento e ausência de eventos.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:8px"><i class="s" title="Proposta v5, seção 6.12">§6.12</i></p>
+    <div class="why" data-step><b class="t">Por que tratar validade externa como etapa separada?</b><p>Conclusões de simulação valem para os mecanismos geradores considerados <cite data-r="morris2019"></cite>. Se surgirem dados reais autorizados, sua aplicação será validação externa complementar, com protocolo próprio e sem rever as hipóteses confirmatórias <i class="s" title="Proposta v5, seções 6.12 e 8.2">§6.12, §8.2</i>.</p></div>
+  </article>
+
+  <article class="slide" data-t="Cronograma">
+    <h3>Cronograma indicativo de 12 meses</h3>
+    <div class="gm"><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+    <div class="gantt" id="gantt"></div>
+    <p class="small muted" style="margin-top:10px">Os prazos pressupõem aprovação do piloto nos quatro primeiros meses. Se a simulação longitudinal completa exceder os recursos, o núcleo mínimo será um DGP de evento em horizonte fixo, relatado como redução de escopo <i class="s" title="Proposta v5, seção 10.2">§10.2</i>. O roteiro é técnico e não fixa a data de defesa.</p>
+  </article>
+
+  <article class="slide" data-t="Entregas e contingência">
+    <h3>Entregas científicas e plano de contingência</h3>
+    <div class="g2">
+      <div class="box"><h4>Oito entregas</h4><ol style="font-size:14px"><li data-step>Revisão sistematizada e protocolo ADEMP.</li><li data-step>Dicionário sintético inspirado no 3040.</li><li data-step>Gerador longitudinal reproduzível.</li><li data-step>Relatório de calibração frente ao SCR.data.</li><li data-step>Comparação de regimes e algoritmos, com erros de Monte Carlo.</li><li data-step>Mapas de transferência negativa, fronteiras e regra de seleção.</li><li data-step>Repercussão monetária do erro de PD.</li><li data-step>Relatório de validade e de ausência de validação externa automática.</li></ol><p class="small muted"><i class="s" title="Proposta v5, seção 10.1">§10.1</i></p></div>
+      <div>
+        <div class="box" data-step><span class="tag g">Plano principal</span><p>Dados inteiramente sintéticos, com plausibilidade agregada verificada; conclusões condicionais aos DGPs.</p></div>
+        <div class="box" data-step style="margin-top:10px"><span class="tag y">Extensão opcional</span><p>Parte dos regimes em base pública de microdados de crédito legalmente utilizável; não comprova aderência ao mercado brasileiro se for de outra jurisdição.</p></div>
+        <div class="box" data-step style="margin-top:10px"><span class="tag b">Extensão externa posterior</span><p>Acesso autorizado a carteiras reais, em avaliação totalmente separada.</p></div>
+        <p class="small muted" style="margin-top:8px">A dissertação segue executável no plano principal sem as extensões <i class="s" title="Proposta v5, seção 8.2">§8.2</i>.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide" data-t="Decisões pendentes">
+    <h3>Oito decisões pendentes, anteriores aos experimentos confirmatórios</h3>
+    <ul class="chk">
+      <li data-step><b>Revisão da lacuna.</b> Verificar se há estudos com desenho equivalente.</li>
+      <li data-step><b>Agregados do SCR.data.</b> Séries, intervalos e segmentos comparáveis.</li>
+      <li data-step><b>Versão do 3040.</b> Data-base de referência e dicionário congelado.</li>
+      <li data-step><b>DGPs e parâmetros.</b> Hipóteses identificáveis, parcialmente identificáveis e arbitradas.</li>
+      <li data-step><b>Escopo temporal.</b> Horizonte fixo ou trajetórias mensais completas.</li>
+      <li data-step><b>Precisão.</b> Replicações, eventos e faixas de adequação por piloto.</li>
+      <li data-step><b>Contribuição contábil.</b> Aproximação estática ou também fluxos descontados.</li>
+      <li data-step><b>Limite de generalização.</b> Resultados não valem como evidência para instituições reais.</li>
+    </ul>
+    <p class="small muted" style="margin-top:10px"><i class="s" title="Proposta v5, seção 11">§11</i></p>
+    <div class="limit" data-step><p><b>Parecer de viabilidade da própria proposta.</b> A viabilidade deve ser comprovada por um piloto anterior à execução confirmatória. A aplicação comercial posterior exigiria dados legítimos da instituição, validação externa e governança, fora do objeto da dissertação <i class="s" title="Proposta v5, seções 10.3 e 11">§10.3, §11</i>.</p></div>
+  </article>
+</section>
+

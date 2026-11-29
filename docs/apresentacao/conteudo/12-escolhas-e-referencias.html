@@ -1,0 +1,62 @@
+<!-- ================= 12 ================= -->
+<section class="view" data-title="Escolhas e referências" data-desc="Quadro-resumo de cada escolha metodológica com sua justificativa, e o grafo interativo das referências" data-ic="network">
+  <article class="slide" data-t="Quadro de escolhas (1)">
+    <h3>Cada escolha metodológica e sua justificativa</h3>
+    <div class="tw"><table id="choices">
+      <thead><tr><th>Escolha</th><th>Por que foi adotada</th><th>Base</th></tr></thead>
+      <tbody>
+        <tr><td><b>Simulação de Monte Carlo</b></td><td>Verdade conhecida e fatores isoláveis</td><td><cite data-r="morris2019 burton2006"></cite></td></tr>
+        <tr><td><b>Protocolo ADEMP prévio, com piloto separado</b></td><td>Evita escolher cenários pelo resultado</td><td><cite data-r="morris2019 burton2006"></cite></td></tr>
+        <tr><td><b>Várias famílias de DGP</b></td><td>Um único DGP logístico favoreceria o modelo logístico</td><td><cite data-r="morris2019"></cite> <i class="s" title="Proposta v5, seção 6.4">§6.4</i></td></tr>
+        <tr><td><b>Três tipos de heterogeneidade</b></td><td>Cada tipo pede um remédio diferente</td><td><cite data-r="moreno2012 shimodaira2000"></cite></td></tr>
+        <tr><td><b>Evento: atraso superior a 90 dias, em 12 meses</b></td><td>Presunção de 90 dias e perda esperada de 12 meses; <i>proxy</i> declarado</td><td><cite data-r="ifrs9"></cite> <i class="s" title="Proposta v5, seção 1.4">§1.4</i></td></tr>
+        <tr><td><b>Malha por número de eventos</b></td><td>Desempenho e precisão dependem dos eventos</td><td><cite data-r="vansmeden2019 riley2021"></cite></td></tr>
+        <tr><td><b>Regressão logística regularizada</b></td><td>Referência transparente; penalização com poucos eventos</td><td><cite data-r="lessmann2015 pavlou2015"></cite></td></tr>
+        <tr><td><b>Gradient boosting</b></td><td>Capta não linearidades e interações</td><td><cite data-r="friedman2001 lessmann2015"></cite></td></tr>
+        <tr><td><b>Sem presumir superioridade do algoritmo complexo</b></td><td>Ganhos podem não se manter na prática</td><td><cite data-r="hand2006"></cite></td></tr>
+        <tr><td><b>R4: recalibrar intercepto e inclinação</b></td><td>Atualização simples é preferível com amostra local pequena</td><td><cite data-r="steyerberg2004"></cite></td></tr>
+      </tbody></table></div>
+    <p class="small muted" style="margin-top:8px">Continua no próximo bloco.</p>
+  </article>
+
+  <article class="slide" data-t="Quadro de escolhas (2)">
+    <h3>Escolhas de avaliação, inferência e leitura contábil</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Escolha</th><th>Por que foi adotada</th><th>Base</th></tr></thead>
+      <tbody>
+        <tr><td><b>Reponderação só como extensão</b></td><td>Supõe relação condicional estável; pesos instáveis</td><td><cite data-r="shimodaira2000 sugiyama2007"></cite></td></tr>
+        <tr><td><b>Log-loss como medida primária</b></td><td>Regra de pontuação estritamente própria</td><td><cite data-r="gneiting2007"></cite></td></tr>
+        <tr><td><b>Calibração além da discriminação</b></td><td>A perda esperada usa o nível da probabilidade</td><td><cite data-r="vancalster2019 niculescu2005"></cite></td></tr>
+        <tr><td><b>Validação cronológica com embargo</b></td><td>Avaliação fora da amostra, sem vazamento</td><td><cite data-r="shmueli2010 kaufman2012"></cite></td></tr>
+        <tr><td><b>Replicações dimensionadas pelo erro de Monte Carlo</b></td><td>A precisão do contraste define o tamanho</td><td><cite data-r="morris2019"></cite></td></tr>
+        <tr><td><b>Controle de multiplicidade</b></td><td>Vários contrastes confirmatórios</td><td><cite data-r="holm1979"></cite></td></tr>
+        <tr><td><b>Classe “inconclusiva”</b></td><td>Poucos eventos não permitem concluir sobre calibração</td><td><cite data-r="riley2021"></cite></td></tr>
+        <tr><td><b>Arrependimento frente a um oráculo</b></td><td>Mede o custo de não saber o melhor regime</td><td><cite data-r="savage1951"></cite></td></tr>
+        <tr><td><b>ECL sintética com LGD e EAD comuns</b></td><td>Isola o componente monetário da PD</td><td><cite data-r="ifrs9 bcbs2015"></cite> <i class="s" title="Proposta v5, seção 7.2">§7.2</i></td></tr>
+      </tbody></table></div>
+    <div class="limit"><p><b>Sobre as fontes.</b> As referências com borda tracejada são <b>apoio metodológico acrescentado nesta apresentação</b>: não constam na lista da proposta v5 e devem ser confirmadas na mini revisão antes de entrarem no texto da dissertação. Seus metadados foram conferidos no Crossref em 15/11/2026.</p></div>
+  </article>
+
+  <article class="slide wide" data-t="Grafo de referências">
+    <h3>Grafo interativo das referências</h3>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><input type="search" id="gq" placeholder="Buscar autor, ano ou tema" aria-label="Buscar no grafo"><button class="btn" id="gList">Ver lista APA</button><span class="small muted">arraste o fundo para mover · <kbd>Ctrl</kbd> + roda amplia · clique abre a referência · duplo clique foca a vizinhança</span></div>
+    <div class="leg"><span><i style="background:var(--text)"></i>tema</span><span><i style="background:var(--accent)"></i>literatura da proposta v5</span><span><i style="background:var(--amber)"></i>norma ou fonte oficial</span><span><i style="background:var(--blue)"></i>apoio metodológico adicional</span></div>
+    <div class="gw" id="gWrap">
+      <div class="gcol">
+        <div class="gbox">
+          <svg id="graph" viewBox="0 0 1000 680" role="img" aria-label="Grafo das referências por tema e por ano de publicação"></svg>
+          <div class="gseg" id="gSeg" role="group" aria-label="Arranjo do grafo"><button data-m="tema" aria-pressed="true">Por tema</button><button data-m="ano" aria-pressed="false">Por ano</button></div>
+          <div class="gctl"><button id="gZin" aria-label="Ampliar" title="Ampliar">+</button><button id="gZout" aria-label="Reduzir" title="Reduzir">−</button><button id="gFit" aria-label="Enquadrar tudo" title="Enquadrar tudo"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>
+          <div class="ghint" id="gHint">Segure <b>Ctrl</b> e use a roda do mouse para ampliar</div>
+        </div>
+        <div class="gtl">
+          <button class="btn pri" id="gPlay" aria-pressed="false"></button>
+          <div class="gtrack"><div class="gdots" id="gDots"></div><input type="range" id="gYr" aria-label="Mostrar as referências publicadas até o ano"><div class="gscale" id="gScale"></div></div>
+          <output id="gYo">Todas</output>
+        </div>
+      </div>
+      <div class="gd" id="gDet" aria-live="polite"><p class="muted">Selecione um nó. Os temas mostram as referências ligadas; as referências mostram a citação completa e os blocos da apresentação em que aparecem.</p><p class="small muted">O botão <b>Linha do tempo</b> refaz o grafo na ordem de publicação das obras. O arranjo <b>Por ano</b> põe cada tema numa faixa e cada obra no seu ano.</p></div>
+    </div>
+    <ol class="apa" id="apa" hidden></ol>
+  </article>
+</section>

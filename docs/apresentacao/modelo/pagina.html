@@ -1,0 +1,31 @@
+<title>Proposta v5 · PD adaptativa em carteiras sintéticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>{{estilo}}</style>
+
+<div class="readbar" id="readbar"></div>
+<header class="top">
+  <button class="brand" id="homeBtn" aria-label="Voltar à visão geral"><span class="logo">PD</span><b>Dissertação</b></button>
+  <span class="crumb" id="crumb">/ Proposta v5</span>
+  <span class="sp"></span>
+  <button class="btn ghost" id="tocBtn" title="Sumário (S)" aria-controls="toc"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lbl">Sumário</span></button>
+  <button class="btn ghost" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Tema (T)"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button class="btn pri" id="presentBtn" title="Modo apresentação (P)"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg><span class="lbl">Apresentar</span></button>
+</header>
+
+<main id="main">
+{{secoes}}</main>
+
+<div id="pbg"></div><div id="pprog"></div>
+<div id="pbar"><button class="btn ghost" id="pPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn ghost" id="pNext" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button><button class="btn ghost" id="pToc" aria-label="Sumário" title="Sumário (S)" aria-controls="toc"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button><button id="plab" title="Abrir o sumário (S)"></button><span class="sp"></span><span class="mono small" id="pcnt"></span><button class="btn ghost" id="pTheme" aria-label="Alternar tema"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="btn ghost" id="pFull" aria-label="Tela cheia" title="Tela cheia (F)"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button><button class="btn" id="pExit" title="Sair (Esc)">Sair</button></div>
+<div class="pop" id="pop" role="dialog" aria-label="Referência"></div>
+<div id="tocBg"></div>
+<nav id="toc" aria-label="Sumário" aria-hidden="true">
+  <div class="toch"><b>Sumário</b><span class="small muted" id="tocCnt"></span><span class="sp"></span><button class="btn ghost" id="tocX" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <input type="search" id="tocQ" placeholder="Filtrar seções e blocos" aria-label="Filtrar o sumário">
+  <ol id="tocL"></ol>
+  <div class="tocf"><kbd>S</kbd> abre e fecha · <kbd>↑</kbd> <kbd>↓</kbd> percorrem · <kbd>Enter</kbd> vai · <kbd>Esc</kbd> fecha</div>
+</nav>
+
+<script>
+{{app}}</script>
