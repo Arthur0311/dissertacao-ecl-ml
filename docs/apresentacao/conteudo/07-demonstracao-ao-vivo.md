@@ -1,30 +1,31 @@
 ---
-titulo: Demonstração ao vivo
-descricao: Um Monte Carlo de brinquedo, executado no navegador, para entender a lógica do experimento
+titulo: Piloto interativo
+descricao: Explore os resultados preliminares nos 128 blocos de avaliação com perfis setoriais
 icone: play
 ---
 
-## Laboratório de brinquedo
-### Laboratório de brinquedo: a lógica do experimento em miniatura
+## Resultados do piloto
+### Em quais carteiras a recalibração teve menor perda?
 
-Simulação executada agora, no seu navegador. DGP logístico com dois atributos e parâmetros **arbitrários**; modelos logísticos com penalização. Serve para entender o desenho. **Não é o simulador da dissertação e não antecipa resultados.** {.small .muted}
+O primeiro piloto usou atributos contínuos. O segundo incorporou os perfis setoriais do SCR.data. Cada ponto abaixo representa um bloco do **segundo piloto** com os dois ajustes disponíveis. [§9.1] {.small .muted}
 
 ::: colunas 2
-<div class="ctl box">
-  <label>Eventos locais esperados<output id="tEo"></output><input type="range" id="tE" min="0" max="4" step="1" value="2"></label>
-  <label>Diferença de taxa-base (logito)<output id="tAo"></output><input type="range" id="tA" min="0" max="1.5" step="0.1" value="0.5"></label>
-  <label>Diferença de composição<output id="tMo"></output><input type="range" id="tM" min="0" max="1.5" step="0.1" value="0.3"></label>
-  <label>Diferença condicional<output id="tDo"></output><input type="range" id="tD" min="0" max="1" step="0.05" value="0.1"></label>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="tR" aria-label="Número de replicações"><option>20</option><option selected>40</option><option>80</option><option>160</option></select><span class="small muted">replicações</span><span class="sp"></span><button class="btn pri" id="tRun"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>Rodar</button></div>
+<div class="ctl box" id="piloto">
+  <label>Função de risco<select id="tF"><option value="L">L · Aditiva</option><option value="N">N · Interações</option></select></label>
+  <label>Carteiras<select id="tS"><option value="igual">Iguais</option><option value="composicao">Composição</option><option value="intercepto">Nível</option><option value="estrutura">Estrutura</option></select></label>
+  <label>Algoritmo<select id="tAlg"><option value="logistica">Logística</option><option value="boosting">Boosting</option></select></label>
+  <label>Contratos locais<output id="tNo"></output><input type="range" id="tN" min="0" max="3" value="1" step="1"></label>
+  <p id="tMsg" class="small" aria-live="polite"></p>
+  <button type="button" id="tReset" class="btn">Restaurar comparação inicial</button>
 </div>
 
 ::: grupo
-<svg class="pl" id="tStrip" viewBox="0 0 520 150" role="img" aria-label="Diferença pareada de log-loss entre o regime recalibrado e o local, por replicação"></svg>
+<svg class="pl" id="tStrip" viewBox="0 0 520 150" role="img" aria-label="Diferenças por bloco entre a perda de R4 e a de R1"></svg>
 
-<svg class="pl" id="tBars" viewBox="0 0 520 170" role="img" aria-label="Excesso médio de log-loss por regime"></svg>
+<svg class="pl" id="tBars" viewBox="0 0 520 170" role="img" aria-label="Excesso médio de perda nos mesmos blocos disponíveis"></svg>
 :::
 :::
 
-<div class="tiles"><div class="tile"><b id="tk1">–</b><span>eventos locais realizados (média)</span></div><div class="tile"><b id="tk2">–</b><span>R3 pior que o local</span></div><div class="tile"><b id="tk3">–</b><span>R4 pior que o local</span></div><div class="tile"><b id="tk4">–</b><span>local não estimável</span></div></div>
+<div class="tiles"><div class="tile"><b id="tk1"></b><span>eventos locais em média</span></div><div class="tile"><b id="tk2"></b><span>pares R4 e R1 disponíveis</span></div><div class="tile"><b id="tk3"></b><span>perda média de R4 menos R1</span></div><div class="tile"><b id="tk4"></b><span>pares com menor perda em R4</span></div></div>
 
-Como a PD verdadeira é conhecida, o gráfico usa o **excesso de log-loss esperado** sobre a PD verdadeira, que não depende do sorteio do evento. Barras: média ± 1,96 erro-padrão de Monte Carlo; aumente as replicações e veja o intervalo encolher [@morris2019]. “Pior que o local” usa margem zero; na dissertação haverá margem de irrelevância pré-especificada [§6.9]. {.small .muted style="margin-top:10px"}
+Os gráficos mostram a perda logarítmica esperada em milésimos. A média de eventos usa todos os blocos. As barras usam apenas os pares disponíveis e mostram o excesso sobre a previsão com risco conhecido. Sem histórico local, a comparação com R1 é inviável. [§7.1, §9.1] {.small .muted style="margin-top:10px"}

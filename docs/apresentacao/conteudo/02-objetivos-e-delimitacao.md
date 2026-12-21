@@ -1,67 +1,56 @@
 ---
 titulo: Objetivos e delimitação
-descricao: Objetivo geral, sete objetivos específicos e as fronteiras do que a pesquisa afirma
+descricao: Cinco objetivos específicos e os limites do que a simulação permitirá concluir
 icone: target
 ---
 
 ## Objetivos
-### Objetivo geral e objetivos específicos
+### O que se pretende investigar
 
-Avaliar, por simulações de Monte Carlo com carteiras de crédito sintéticas, como disponibilidade de dados locais, heterogeneidade entre carteiras e complexidade dos algoritmos influenciam a qualidade da PD em 12 meses obtida por estratégias com e sem transferência de aprendizado, examinando a repercussão na perda esperada simulada [§2.1]. {.lead2}
+O objetivo geral é avaliar como a quantidade de informação local, as diferenças entre as carteiras e a flexibilidade dos modelos afetam a qualidade das estimativas de PD com e sem transferência de aprendizado. [§1.2] {.lead2}
 
 ```componente objetivos
-marca: "[§2.2]"
+marca: "[§1.2]"
 itens:
-- rotulo: 1 Cenários
+- rotulo: 1 Carteiras
   texto: |
-    **Construir cenários** de carteiras sintéticas com diferentes históricos, perfis de tomadores e relações de risco, utilizando estatísticas públicas brasileiras para fundamentar características agregadas selecionadas.
-- rotulo: 2 Comparar
+    Construir carteiras simuladas que permitam variar a composição dos contratos e a relação entre suas características e o risco de inadimplência.
+- rotulo: 2 Histórico
   texto: |
-    **Comparar** as estimativas de PD de 12 meses de modelos locais, transferidos e recalibrados com as referências disponíveis em cada cenário, avaliando também o treinamento agrupado quando houver acesso aos dados individuais da origem.
-- rotulo: 3 Informação local
+    Comparar as estimativas obtidas apenas com dados locais às que incorporam informações de outra carteira, conforme aumenta o número de contratos e de eventos observados.
+- rotulo: 3 Adaptação
   texto: |
-    **Examinar** como o número de tomadores, a extensão do histórico e a quantidade de eventos locais observados afetam a viabilidade e o desempenho de cada estratégia.
-- rotulo: 4 Heterogeneidade
+    Identificar em que situações basta corrigir o nível das probabilidades externas e em quais é preciso rever o peso das características dos contratos.
+- rotulo: 4 Interações
   texto: |
-    **Analisar** como diferenças de composição, nível de risco e relação entre os atributos e a inadimplência afetam a transferência entre carteiras.
-- rotulo: 5 Algoritmo
+    Verificar como a inclusão de interações afeta a precisão das probabilidades quando o modelo é estimado localmente e quando a instituição recalibra uma previsão externa.
+- rotulo: 5 Perda esperada
   texto: |
-    **Avaliar** como a complexidade do algoritmo interage com a disponibilidade de dados e a estrutura do risco, comparando regressão logística regularizada e *gradient boosting* sob diferentes mecanismos geradores.
-- rotulo: 6 Condições
-  texto: |
-    **Identificar** as condições em que cada estratégia produz melhores probabilidades na carteira de destino, considerando desempenho preditivo, calibração, erro frente à PD de referência e estabilidade entre replicações.
-- rotulo: 7 Perda esperada
-  texto: |
-    **Quantificar** a repercussão dos erros de PD sobre a perda esperada simulada, sob premissas comuns de exposição, recuperação e desconto.
+    Medir como o valor dos contratos e a compensação dos erros de previsão afetam a estimativa da perda esperada de crédito.
 ```
 
+::: porque +
+**Por que comparar os mesmos contratos?** Se dois métodos fossem avaliados em grupos de risco distintos, uma diferença na carteira de teste poderia parecer uma diferença de qualidade entre os modelos. [@morris2019]
+:::
+
 ## Delimitação
-### Delimitação: o que está dentro e o que está fora
+### Quais contratos e quais eventos entrarão na análise?
 
-::: colunas 3
+::: colunas 2
 ::: caixa +
-[selo a: Objeto estatístico]
-PD do primeiro atraso superior a 90 dias em até 12 meses, para contratos sem o evento na data-base. É *proxy* operacional [§1.4].
+[selo g: Experimento principal]
+- Operações simuladas de capital de giro de pessoas jurídicas, com prazo definido.
+- Um contrato por tomador, sem atraso anterior superior a 90 dias no histórico considerado.
+- Primeiro atraso que ultrapassar 90 dias nos doze meses seguintes, antes da quitação.
 :::
-
 ::: caixa +
-[selo a: População]
-Instituições e carteiras **virtuais**, com perfis estilizados. Não é amostra representativa de instituições brasileiras [§1.4].
-:::
-
-::: caixa +
-[selo a: Fontes]
-Leiaute público do Documento 3040, agregados do SCR.data, séries macroeconômicas públicas e literatura [@doc3040; @scrdata].
+[selo b: Extensão condicionada ao acesso]
+- Uma base institucional permitiria testar as previsões em períodos posteriores.
+- A quitação encerraria a exposição. Uma interrupção sem explicação deixaria o resultado desconhecido.
+- Uma única instituição não permitiria validar a transferência entre bancos independentes.
 :::
 :::
 
-::: colunas 2 {style="margin-top:14px"}
-::: porque + {style="margin-top:0"}
-**Por que 90 dias e 12 meses?**
-A IFRS 9 adota a presunção refutável de que a inadimplência não ocorre depois de 90 dias de atraso e define a perda esperada de 12 meses a partir dos eventos de inadimplência possíveis nesse horizonte [@ifrs9]. O horizonte único permite comparação uniforme entre métodos; 3 e 6 meses ficam como sensibilidade [§1.4].
-:::
-
-::: limite + {style="margin-top:0"}
-**Exclusões.** Validação regulatória para instituições concretas, ECL por toda a vida em dados reais, balanço integral, piso de provisão por carteira C1–C5, inferência sobre decisões gerenciais e produto comercial. LGD e EAD não são modeladas por ML [§1.4].
-:::
+::: limite +
+Os pilotos usaram registros públicos agregados e contratos simulados. A comparação confirmatória poderá ser realizada sem microdados institucionais. [§5.1, §10]
 :::

@@ -1,54 +1,53 @@
 ---
 titulo: Contexto e problema
-descricao: Da PD à perda esperada, o dilema entre dados locais e informação emprestada, e a questão de pesquisa
+descricao: Como um modelo pode acertar o risco médio e ainda subestimar a perda da carteira
 icone: compass
 ---
 
-## PD não é ECL
-### A PD é um componente da perda esperada, não a perda esperada
+## Da probabilidade à perda
+### Quanto custa errar a probabilidade de inadimplência?
 
-<div class="chain"><div class="cb hot"><b>PD</b><span>probabilidade de inadimplência<br><b style="font:600 11px var(--sans);color:var(--accent)">estimada por ML neste estudo</b></span></div><span class="op">×</span><div class="cb"><b>LGD</b><span>severidade da perda<br>mecanismo explícito</span></div><span class="op">×</span><div class="cb"><b>EAD</b><span>exposição no evento<br>mecanismo explícito</span></div><span class="op">→</span><div class="cb"><b>ECL</b><span>perda esperada<br>com horizonte e desconto</span></div></div>
+<div class="chain"><div class="cb hot"><b>PD</b><span>probabilidade de inadimplência<br><b style="font:600 11px var(--sans);color:var(--accent)">componente em análise</b></span></div><span class="op">×</span><div class="cb"><b>LGD</b><span>fração perdida<br>em caso de atraso</span></div><span class="op">×</span><div class="cb"><b>EAD</b><span>exposição no evento<br>aproximada pelo saldo</span></div><span class="op">→</span><div class="cb"><b>ECL</b><span>perda esperada<br>aproximação simulada</span></div></div>
 
 ::: colunas 2
 ::: caixa +
-#### O que a norma contábil pede da mensuração
-A perda esperada deve refletir um valor imparcial e ponderado por probabilidades, o valor do dinheiro no tempo e informações razoáveis e sustentáveis [@ifrs9]. O arcabouço brasileiro de perdas esperadas decorre da Resolução CMN nº 4.966/2021 e de normas complementares do BCB [@cmn4966; @bcb352].
+#### Dois empréstimos de capital de giro
+Uma instituição empresta R$ 10 mil a uma empresa e R$ 100 mil a outra. Se houver inadimplência, admite-se que metade de cada saldo será perdida. O modelo exagera o risco da primeira empresa em dois pontos percentuais e subestima o da segunda na mesma medida.
 :::
 ::: caixa +
-#### O que isso implica para o estudo
-A PD não se confunde com a ECL: esta depende também da exposição, da recuperação dos fluxos de caixa, do horizonte e do desconto [§1.1]. A multiplicação PD × LGD × EAD é uma representação simplificada, não uma fórmula universal da IFRS 9 [§7.3].
+#### Uma diferença de R$ 900
+O erro acrescenta R$ 100 à perda do primeiro contrato e retira R$ 1.000 da perda do segundo. A probabilidade média de inadimplência (PD) está correta. Ainda assim, a perda esperada da carteira ficou **R$ 900 abaixo** do valor de referência. [§1]
 :::
 :::
 
 ::: porque +
-**Por que estimar só a PD por ML?**
-Para isolar um único componente. Com LGD, EAD e desconto gerados por mecanismos explícitos e comuns a todos os métodos, a diferença de perda esperada entre métodos decorre apenas da diferença de PD [§1.4, §3.1, §7.2]. Orientações de supervisão tratam a robustez e a documentação dos modelos de risco como parte da qualidade da estimativa de perdas [@bcbs2015].
+**Por que começar pela PD?** Ao comparar previsões para os mesmos contratos, mantendo a exposição e a fração perdida, será possível medir quanto da diferença em reais decorre da escolha do modelo de PD. [§2.1]
 :::
 
 ## Relevância contábil
-### Por que a qualidade da PD é um problema contábil
+### O que a comparação em reais poderá esclarecer
 
 ::: colunas 3
 ::: caixa +
-[selo a: Estrutura conceitual]
-Relevância e representação fidedigna são as características qualitativas fundamentais da informação útil; a representação fidedigna requer informação completa, neutra e isenta de erro [@cpc00].
+[selo a: Mensuração]
+A perda esperada de crédito (ECL) considera os fluxos de caixa, o valor do dinheiro no tempo e as informações disponíveis na data da estimativa. [@ifrs9; @cmn2021; @bcb2023]
 :::
 ::: caixa +
-[selo a: Literatura contábil]
-A provisão para perdas de crédito é a principal estimativa contábil dos bancos, e a pesquisa empírica associa suas propriedades à qualidade da informação financeira [@beatty2014].
+[selo a: Julgamento]
+Mudanças no risco dos clientes, nas expectativas de recuperação e nos critérios de classificação podem alterar provisões. [@beatty2014; @lopez2021; @du2023; @behn2026]
 :::
 ::: caixa +
-[selo a: Posição da proposta]
-Uma PD mal calibrada pode introduzir desvios na mensuração mesmo sem discricionariedade gerencial oportunista [§1.3].
+[selo a: Recorte proposto]
+A simulação permitirá isolar uma fonte de incerteza da mensuração. Será possível verificar em quais contratos os erros se concentram e quanto se compensa na soma. [@cpc2019] [§8]
 :::
 :::
 
 ::: limite +
-**Limite assumido.** Calibração, erro probabilístico e desvio monetário são **indicadores operacionais parciais**. Não são tratados como equivalentes diretos de neutralidade ou de ausência de erro [§1.1, §3.1].
+**O horizonte de doze meses** delimita a ocorrência do evento. As perdas que decorrem dele podem se estender pela vida do instrumento. A aproximação com saldo fixo servirá à comparação dos modelos. Uma provisão efetiva exigiria informações adicionais sobre os fluxos e o desconto. [@ifrs9] [§2.1]
 :::
 
 ## O dilema
-### O dilema: poucos dados locais ou informação emprestada
+### Até que ponto a experiência de outra carteira ajuda?
 
 ::: colunas 2
 ::: grupo
@@ -63,34 +62,32 @@ Uma PD mal calibrada pode introduzir desvios na mensuração mesmo sem discricio
 :::
 ::: grupo
 ::: caixa +
-[selo b: Estimar só com dados locais]
-Carteiras com poucos ou nenhum evento tornam instável a estimação da PD; a literatura trata o caso com informação prévia e estimadores específicos [@kiefer2009; @blumke2020].
+[selo b: Usar o histórico local]
+Cinquenta contratos acompanhados por um ano sem atraso fornecem informação sobre o risco. Cinquenta contratos concedidos há dois meses ainda não tiveram tempo de registrar um atraso superior a 90 dias. [@kiefer2009; @blumke2020]
 :::
 ::: caixa + {style="margin-top:10px"}
-[selo a: Aproveitar outra população]
-A transferência de aprendizado e a adaptação de domínio já foram aplicadas à modelagem de risco de crédito [@suryanto2022]. Quando origem e destino diferem, a transferência pode piorar o desempenho: é a **transferência negativa** [@panyang2010].
+[selo a: Aprender com a origem]
+Uma instituição pode aproveitar uma previsão externa enquanto reúne dados próprios. Se a relação entre o perfil do cliente e o risco mudar, a transferência pode piorar a previsão. [@suryanto2022; @ben2010]
 :::
 :::
 :::
 
-::: limite +
-**Distinção da proposta.** A escassez de dados não decorre do enquadramento prudencial: a restrição **informacional** é tratada no experimento; a restrição **operacional** (equipe, orçamento, infraestrutura) é apenas caracterizada [§1.1].
+::: porque +
+**Por que variar o volume local?** A mesma previsão externa pode ajudar nos primeiros contratos e perder a vantagem quando o destino acumula informação suficiente para estimar seu próprio modelo. [§3]
 :::
 
 ## Questão de pesquisa
-### Problema científico e questão de pesquisa
+### Questão de pesquisa
 
-Nem o uso de Machine Learning nem a possibilidade de transferência negativa constituem, isoladamente, uma lacuna [§1.2]. O problema é determinar **sob quais condições** a transferência melhora ou prejudica a estimativa. {.lead2}
-
-> Como a ==disponibilidade de dados locais==, a ==heterogeneidade entre carteiras== e a ==complexidade dos algoritmos== influenciam a ==qualidade das estimativas de probabilidade de inadimplência em 12 meses=={.o} obtidas por estratégias de Machine Learning com e sem transferência de aprendizado? {+}
+> Como a ==disponibilidade de dados locais==, a ==heterogeneidade entre carteiras== e a ==flexibilidade dos modelos preditivos== influenciam a ==qualidade das estimativas de probabilidade de inadimplência=={.o} obtidas com e sem transferência de aprendizado? {+}
 
 ::: colunas 2 {style="margin-top:18px"}
 ::: caixa +
-#### Três fatores manipulados
-Disponibilidade, heterogeneidade e algoritmo. Em carteiras reais eles se combinam e os dados individuais raramente estão disponíveis à pesquisa, o que dificulta separar seus efeitos [§1.1].
+#### O que vai variar
+O número de contratos disponíveis, as diferenças entre as carteiras e a capacidade dos modelos de representar interações entre características dos clientes. [§1.1]
 :::
 ::: caixa +
-#### Um desfecho central
-A **qualidade da PD**. O cálculo da perda esperada é desdobramento contábil subordinado. Conformidade de instituições reais e produto comercial ficam fora [§1.2].
+#### Como avaliar a resposta
+Primeiro, será comparada a qualidade das probabilidades por contrato. Depois, será examinado se a escolha do método muda quando se considera a perda em reais da carteira inteira. [§1.2]
 :::
 :::

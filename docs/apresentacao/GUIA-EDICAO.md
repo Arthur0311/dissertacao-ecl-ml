@@ -5,7 +5,7 @@ A apresentação é montada pelo `build.py` a partir de três fontes:
 | Onde | O quê |
 |---|---|
 | `conteudo/NN-nome.md` | o texto de cada seção, em Markdown; `NN` dá a ordem |
-| `referencias.bib` (raiz do repositório) | as obras citadas |
+| `../proposta/v7.6/referencias.bib` e `temas.json` | as obras citadas |
 | `modelo/` | o design: página, estilo e comportamento |
 
 Depois de editar, rode na raiz do repositório:
@@ -44,8 +44,8 @@ Texto do bloco.
 |---|---|
 | `**negrito**`, `*itálico*` | negrito, itálico |
 | `[@ifrs9]`, `[@kiefer2009; @blumke2020]` | botões de citação |
-| `[§1.1]`, `[§1.4, §3.1, §7.2]` | marca da proposta, com a dica "Proposta v5, seção…" |
-| `[§4](Proposta v5, seção 4, matriz de amarração)` | marca com dica escrita à mão |
+| `[§1.1]`, `[§1.4, §3.1, §7.2]` | marca da proposta, com a dica "Proposta v7.6, seção…" |
+| `[§4](Proposta v7.6, seção 4, matriz de amarração)` | marca com dica escrita à mão |
 | `[selo a: Literatura contábil]` | selo colorido (`a` vermelho, `b` azul, `g` verde, `y` âmbar) |
 | `==texto==`, `==texto=={.o}` | destaque, destaque alternativo |
 | `Parágrafo… {.lead2}` | parágrafo com a classe `lead2` (texto de abertura maior) |
@@ -133,8 +133,8 @@ Os textos aceitam a mesma marcação do resto: `**negrito**`, `[@chave]`, `[§n]
 | `heterogeneidades` | 3 · Três heterogeneidades | `titulo`, `termo`, `texto` | — (são 3; a curva de cada um está no código, na ordem) |
 | `ademp` | 4 · ADEMP | `letra`, `nome`, `titulo`, `texto` | `fonte` |
 | `entidades` | 5 · Base sintética | `nome`, `grao`, `descricao`, `trancada: sim` (opcional) | — |
-| `dgp` | 5 · Famílias de DGP | `rotulo`, `papel`, `titulo`, `texto` | — (são 5; o gráfico de cada um está no código, na ordem) |
-| `regimes` | 6 · Regimes R0–R4 | `codigo` (R0 a R4), `nome`, `descricao`, `zero_evento`, `por_que` | `marca` |
+| `dgp` | 5 · Funções e controles | `rotulo`, `papel`, `titulo`, `texto` | — (são 5; o gráfico de cada um está no código, na ordem) |
+| `regimes` | 6 · Estratégias de estimação | `codigo` (R0, RB, RB2, R1 a R5), `nome`, `descricao`, `zero_evento`, `por_que` | `marca` |
 | `hipoteses` | 9 · H1–H4 e C1 | `rotulo`, `titulo`, `texto` | `marca` |
 | `cronograma` | 11 · Cronograma | `de`, `ate` (meses de 1 a 12), `tarefa` | — |
 
@@ -147,29 +147,9 @@ Os textos aceitam a mesma marcação do resto: `**negrito**`, `[@chave]`, `[§n]
 
 ## Referências
 
-Cada obra é uma entrada do `referencias.bib`:
+Edite a bibliografia de `docs/proposta/v7.6/referencias.bib` em sintaxe BibTeX. A apresentação usa apenas as chaves selecionadas em `docs/apresentacao/temas.json`. Cada chave recebe uma lista de temas. O primeiro indica onde a obra aparece no grafo.
 
-```bibtex
-@article{riley2021,
-  author     = {Riley, R. D. and Debray, T. P. A. and Collins, G. S.},
-  year       = {2021},
-  title      = {Minimum sample size for external validation of a clinical prediction model with a binary outcome},
-  journal    = {Statistics in Medicine},
-  volume     = {40},
-  number     = {19},
-  pages      = {4230--4251},
-  doi        = {10.1002/sim.9025},
-  temas      = {cal, inf, low},
-  origem     = {v5}
-}
-```
-
-- O build gera a referência em APA, a citação curta ("Riley et al., 2021"), o ano da linha do tempo e o nó do grafo.
-- `temas`: eixos do grafo (`cont`, `fonte`, `low`, `transf`, `sim`, `alg`, `cal`, `inf`).
-- `origem`: `v5` (literatura da proposta), `norma` (norma ou fonte oficial) ou `apoio` (apoio metodológico adicional, com borda tracejada).
-- `shortauthor`: sigla do autor institucional (`BCB`). Duas obras do mesmo autor e ano recebem `a` e `b` na ordem do arquivo.
-- `apa`: texto APA escrito à mão (com `*itálico*`) para tipos que o formatador não cobre, como normas e conjuntos de dados.
-- A ordem das entradas é a ordem dos nós no grafo.
+Os temas são `cont` (contabilidade), `fonte` (dados), `low` (poucos eventos), `transf` (transferência), `sim` (simulação), `alg` (algoritmos), `cal` (calibração) e `inf` (inferência). Os rótulos abreviados de fontes oficiais ficam em ROTULOS no arquivo de construção. Cada entrada precisa de DOI ou URL. Uma citação desconhecida interrompe a construção.
 
 ## Conferir que o visual não mudou
 

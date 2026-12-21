@@ -1,137 +1,142 @@
 ---
-titulo: Fatores e regimes
-descricao: O que é manipulado, os cinco regimes de estimação, os dois algoritmos e a validação temporal
+titulo: Fatores e estratégias
+descricao: O que cada modelo poderá conhecer da origem e como será feita a comparação no destino
 icone: sliders
 ---
 
-## Fatores experimentais
-### Três fatores manipulados
+## Combinações experimentais
+### Como separar as três dimensões da pergunta?
 
 ::: colunas 3
 ::: caixa +
-[selo a: Disponibilidade local]
-Número de tomadores, número de eventos e extensão do histórico, variados separadamente quando possível. Malha candidata para o piloto: <b class="mono">0 · 5 · 20 · 50 · 200</b> eventos maturados, e níveis maiores [§6.6].
+#### Histórico local
+Os modelos terão acesso aos resultados de **0, 50, 250, 1.000 ou 3.000 contratos**. Os primeiros 50 permanecem entre os 250 e assim por diante.
 :::
-
 ::: caixa +
-[selo a: Heterogeneidade]
-Taxa-base (interceptos), composição (distribuição dos atributos e suporte) e relação condicional (coeficientes, interações ou funções). As diferenças de parâmetros são a verdade experimental [§6.6].
+#### Diferença entre carteiras
+Haverá **quatro condições**. A igualdade será a referência. Nas demais, mudarão a composição, o nível do risco ou a relação entre o perfil do contrato e o atraso.
 :::
-
 ::: caixa +
-[selo a: Algoritmo]
-Regressão logística regularizada e *gradient boosting*, com protocolo comparável de seleção de hiperparâmetros. O custo observado é reportado à parte [§6.6].
+#### Flexibilidade
+A regressão logística e o *gradient boosting* serão estimados em duas populações. Na função **L**, os efeitos se somam. Na **N**, eles também interagem. [@friedman2001]
 :::
-:::
-
-::: colunas 2
-::: porque +
-**Por que contar eventos, e não só contratos?**
-O desempenho de modelos de risco binário depende do número de eventos e da fração de eventos, não apenas do total de observações [@vansmeden2019]; a precisão das medidas de calibração também [@riley2021].
 :::
 
 ::: porque +
-**Por que desenho fracionário?**
-O desenho fatorial completo pode ser inviável computacionalmente, e desenhos parciais são admitidos desde que declarados [@morris2019]. A proposta parte de dois níveis por fator e amplia só as regiões de mudança relevante, sem usar o resultado final reservado [§6.6].
-:::
+**Por que registrar os eventos?** Com 250 contratos e risco médio de 5%, esperam-se 12,5 atrasos. A 1%, a expectativa cai para 2,5. O desenho fixa o número de contratos. A contagem de eventos depende também do risco e do acaso. [§5.3, §5.4]
 :::
 
-## Regimes R0–R4
-### Cinco regimes de estimação
+## Estratégias de estimação
+### O que a instituição precisa conhecer da origem?
 
 ```componente regimes
-marca: "[§6.7]"
+marca: "[§6]"
 itens:
 - codigo: R0
-  nome: Referência simples
+  nome: Taxa externa
   descricao: |
-    Taxa agregada comparável ao evento e ao horizonte, ou estimativa suavizada fundamentada nas informações disponíveis na data-base.
+    Todos recebem a taxa de eventos da origem, com um pequeno ajuste para evitar probabilidades iguais a zero ou um.
   zero_evento: |
-    Aplicável se houver base documentada; sem ela, registra-se indisponibilidade.
+    Pode ser usada mesmo sem contratos locais, desde que o evento e o horizonte sejam comparáveis.
   por_que: |
-    Dá o piso de comparação: um modelo só é útil se superar a referência simples.
+    Mostra quanto se consegue prever conhecendo apenas a frequência externa.
+- codigo: RB
+  nome: Taxa atualizada
+  descricao: |
+    A taxa externa recebe peso equivalente a 50 contratos na referência. A atualização incorpora as contagens locais. Pesos de 10 e 200 serão avaliados separadamente.
+  zero_evento: |
+    Contratos sem atraso reduzem a estimativa. Sem contratos, mantém-se R0.
+  por_que: |
+    Permite estudar quanto confiar na informação inicial quando há poucos eventos.
+- codigo: RB2
+  nome: Faixas
+  descricao: |
+    A mediana do escore externo separa duas faixas. A taxa de cada faixa é atualizada com os resultados locais. É uma análise complementar.
+  zero_evento: |
+    O peso da origem sustenta a estimativa nas faixas com poucas observações.
+  por_que: |
+    Permite observar o que se ganha ao distinguir dois grupos de risco.
 - codigo: R1
   nome: Local
-  descricao: Modelo ajustado apenas com o desenvolvimento do destino.
-  zero_evento: Pode ser não estimável sem regularização ou prior apropriado.
-  por_que: |
-    É o comparador da transferência negativa: transferir só vale se não piorar o local.
-- codigo: R2
-  nome: Agrupado
-  descricao: Modelo único com dados de origem e destino elegíveis.
-  zero_evento: Executável quando houver eventos na origem.
-  por_que: |
-    Representa o compartilhamento mais simples de informação, sem tratar as carteiras como distintas.
-- codigo: R3
-  nome: Transferido
-  descricao: Treinado na origem e aplicado no destino sem atualização.
-  zero_evento: Executável; a calibração local não pode ser comprovada sem rótulos.
-  por_que: |
-    Isola o efeito de usar o modelo alheio sem adaptação; continua disponível com zero evento local.
-- codigo: R4
-  nome: Transferido + recalibração
   descricao: |
-    Modelo da origem atualizado com intercepto e, quando suportado, inclinação estimados no destino, com estabilização.
+    O modelo é ajustado apenas com os atributos e os eventos do destino.
   zero_evento: |
-    A adaptação supervisionada pode ser não estimável; retorna a R3 ou a atualização por prior documentado.
+    Sem as duas classes, o ajuste local do piloto fica indisponível.
   por_que: |
-    Com amostra local pequena, atualizações simples de intercepto e inclinação são preferíveis à reestimação completa [@steyerberg2004].
+    É a referência para medir o que se ganha ou perde ao recorrer à origem.
+- codigo: R2
+  nome: Conjunto
+  descricao: |
+    O modelo reúne registros individuais compatíveis das duas carteiras.
+  zero_evento: |
+    Pode aproveitar os eventos da origem. Sem histórico local, equivale a R3.
+  por_que: |
+    Ajuda a avaliar quando o ganho de tamanho compensa misturar populações.
+- codigo: R3
+  nome: Direto
+  descricao: |
+    O modelo da origem é aplicado ao destino sem alteração.
+  zero_evento: |
+    O modelo pode produzir previsões antes de se conhecer qualquer resultado local.
+  por_que: |
+    Isola o desempenho da previsão que vem da origem, antes de qualquer correção.
+- codigo: R4
+  nome: Recalibração
+  descricao: |
+    O destino estima uma correção penalizada do intercepto do escore externo. A ordem dos clientes é preservada.
+  zero_evento: |
+    Com contratos locais, a penalização pode sustentar a correção mesmo sem atrasos. Sem contratos, não há ajuste.
+  por_que: |
+    A diferença frente a R3 mede o efeito da correção e a diferença frente a R1 mede o ganho relativo ao ajuste local.
+- codigo: R5
+  nome: Adaptação
+  descricao: |
+    A logística revê o intercepto e os coeficientes. A penalização limita o afastamento em relação aos parâmetros da origem.
+  zero_evento: |
+    Exige dados locais. Com poucos eventos, a estimativa tende a depender mais dos coeficientes externos.
+  por_que: |
+    Pode alterar a ordem dos clientes quando uma mudança de nível seria insuficiente.
 ```
 
-R1 a R4 são avaliados com os dois algoritmos, quando a arquitetura do regime comportar. Reponderação por importância, atualização bayesiana e modelo hierárquico parcial são extensões condicionadas ao piloto [§6.7]. {.small .muted style="margin-top:8px"}
-
-## Algoritmos
-### Dois algoritmos, sem presumir um vencedor
+## Flexibilidade
+### De onde pode vir a vantagem de um modelo?
 
 ::: colunas 2
 ::: caixa +
-[selo b: Regressão logística regularizada]
-Referência estatística transparente [§3.2]. É o padrão de comparação em *credit scoring* [@lessmann2015], e a penalização é recomendada quando há poucos eventos [@pavlou2015].
+#### Logística e árvores
+A logística aditiva estima efeitos separados no logito da PD. O *boosting* combina árvores e pode aprender interações sem que o analista as indique antecipadamente. A comparação também muda a forma de estimação e de regularização. [@friedman2001]
 :::
-
 ::: caixa +
-[selo a: Gradient boosting]
-Combina árvores de decisão em sequência e capta não linearidades e interações [@friedman2001]. Métodos de *ensemble* estão entre os avaliados em comparações amplas de classificadores de crédito [@lessmann2015].
+#### A mesma logística com e sem interações
+Serão acrescentados os produtos entre porte e credor e entre porte e prazo. Em R1, os coeficientes serão estimados no destino. Em R4, virão da origem e o destino corrigirá apenas o nível. [§5.6]
 :::
-:::
-
-::: colunas 2
-::: porque +
-**Por que não assumir que o mais complexo vence?**
-Ganhos de classificadores sofisticados sobre métodos simples podem ser menores na prática do que em comparações controladas, inclusive por mudança da população [@hand2006]. A superioridade é objeto de teste (H4), não premissa [§3.2, §4].
 :::
 
 ::: porque +
-**Por que medir calibração dos dois?**
-Métodos de *boosting* podem produzir probabilidades distorcidas mesmo quando ordenam bem [@niculescu2005]. Como a perda esperada usa o nível da probabilidade, comparar só a discriminação seria insuficiente [@vancalster2019].
-:::
+**Por que comparar as duas versões da logística?** Os produtos são conhecidos na simulação. Em L, estimá-los acrescenta parâmetros desnecessários. Em N, eles fazem parte da função verdadeira. Isso ajuda a interpretar o custo de estimar relações adicionais com poucos dados.
 :::
 
-## Validação temporal
-### Treino, ajuste e teste separados no tempo
-
-<div class="tl" aria-hidden="true"><span class="win">resultado 12 m</span><div class="dv">Desenvolvimento</div><div class="em">embargo</div><div class="va">Validação interna</div><div class="em">embargo</div><div class="te">Teste futuro, sem reuso</div></div>
-
-Cada data-base de treino precisa de 12 meses de resultado. As datas-base cuja janela invade a validação ou o teste são excluídas ou separadas por embargo [§6.8]. {.small .muted}
+## Treinamento e teste
+### Quais dados serão compartilhados pelos modelos?
 
 ::: colunas 3
 ::: caixa +
-#### Rótulos maturados
-O rótulo de primeiro evento em 12 meses exige maturação completa do horizonte ou tratamento explícito de censura.
+[selo b: Origem]
+#### 4.000 contratos
+Servirão ao ajuste externo. Os ensaios com 1.000 e 8.000 contratos ajudam a avaliar a dependência do resultado em relação ao tamanho da origem.
 :::
-
 ::: caixa +
-#### Um tomador, um domínio
-O identificador de tomador controla a dependência entre contratos; ninguém aparece em origem e destino.
+[selo a: Destino]
+#### Até 3.000 contratos
+Cada ampliação preservará os contratos das etapas anteriores. O crescimento do histórico representa mais observações disponíveis, sem simular a passagem do tempo.
 :::
-
 ::: caixa +
-#### Tudo dentro da janela
-Transformações, imputação, seleção, reponderação e recalibração ocorrem só com dados permitidos, sem a PD verdadeira.
+[selo g: Teste]
+#### 2.500 contratos
+Uma amostra separada do destino será comum a todos os métodos e tamanhos de histórico dentro de cada repetição.
 :::
 :::
 
-::: porque +
-**Por que separar cronologicamente?**
-O poder preditivo se avalia fora da amostra [@shmueli2010]. Usar informação que não estaria disponível no momento da previsão é vazamento e infla o desempenho estimado [@kaufman2012].
+::: limite +
+Cada conjunto dessas amostras forma um **bloco**. A incerteza será calculada entre blocos independentes. Os cinco tamanhos de histórico do mesmo bloco compartilham contratos e serão analisados em conjunto. [@morris2019] [§5.4]
 :::

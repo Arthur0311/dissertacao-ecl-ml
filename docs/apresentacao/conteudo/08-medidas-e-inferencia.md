@@ -1,31 +1,32 @@
 ---
 titulo: Medidas e inferência
-descricao: O que é medido, por que cada medida, e como a incerteza de Monte Carlo é tratada
+descricao: A diferença entre perdas, a incerteza das simulações e as condições para declarar equivalência
 icone: bars
 ---
 
-## Medidas de desempenho
-### O que é medido, e por quê
+## Desempenho
+### Como saber se uma previsão melhorou?
 
-| Medida | Papel | Por que foi escolhida |
+| Medida | O que revela | Como interpretar |
 |---|---|---|
-| **Log-loss** no destino | Primária | É regra de pontuação estritamente própria: em expectativa, é minimizada pela probabilidade verdadeira, de modo que não premia previsões distorcidas [@gneiting2007]. | {+}
-| **Escore de Brier** | Complementar | Também é regra própria, em escala quadrática [@brier1950; @gneiting2007]. | {+}
-| **Intercepto, inclinação e curva** de calibração | Calibração observada | Separam erro de nível, de dispersão e de forma [@vancalster2019]. | {+}
-| **AUC-ROC** | Complementar | Mede só a ordenação; não informa o nível da probabilidade [@vancalster2019]. | {+}
-| **Erro frente à PD verdadeira** (médio, absoluto, quadrático) | Verdade conhecida | Só a simulação permite; o viés é calculado ao longo das replicações [@morris2019] [§6.9]. | {+}
-| **Frequência de transferência negativa** | Risco da estratégia | Operacionaliza o conceito de transferência que piora o desempenho [@panyang2010], com margem pré-especificada. | {+}
-| **Custo operacional** | Descritivo | Tempo, memória e decisões de ajuste; não sustenta afirmações sobre custo comercial [§6.9]. | {+}
+| **Perda logarítmica esperada** | Qualidade da probabilidade | É mínima quando a previsão coincide com o risco verdadeiro. Será a medida principal. [@gneiting2007] | {+}
+| **Calibração** | Concordância das probabilidades com as frequências | Intercepto e inclinação ajudam a distinguir erros de nível e dispersão. [@vancalster2019] | {+}
+| **Área sob a curva ROC** | Ordenação dos clientes | Uma correção que preserva a ordem pode melhorar a PD sem alterar a AUC. [@beque2017] | {+}
+| **Cobertura** | Disponibilidade do método | Quantos ajustes produziram previsão entre todas as tentativas? [§7.4] | {+}
 
-## Três grandezas
-### Três grandezas que não se confundem
+<div class="f">G = perda de R4 − perda de R1</div>
+
+Um valor negativo favorece a recalibração. Um valor positivo favorece o ajuste local. A média será calculada nos pares disponíveis, sempre acompanhada da cobertura. [§3.1]
+
+## Risco, previsão e evento
+### Um contrato pode ter risco de 8% e terminar em dia
 
 ::: colunas 3
 ::: caixa
 [selo g: PD verdadeira]
 <div class="f" style="margin:4px 0">PD<sup>*</sup><sub>12,i</sub></div>
 
-Produzida pelo DGP. Só o simulador conhece. {.small}
+Probabilidade usada pelo simulador. {.small}
 :::
 
 ::: caixa
@@ -51,73 +52,62 @@ Sujeito à variabilidade aleatória. {.small}
 
 <div style="display:flex;gap:10px;align-items:center"><button class="btn" id="qGo">Sortear outra realização</button><span class="small" id="qMsg" aria-live="polite"></span></div>
 :::
-
 ::: grupo
-Com a mesma PD verdadeira, a taxa observada muda a cada sorteio. A diferença entre PD estimada e evento observado é **erro de previsão realizado**, não medida direta de viés [§7.1].
+Mantendo o risco fixo, sorteie novamente os eventos. A frequência de atrasos pode mudar mesmo que a previsão esteja correta. [§7.1]
 
 ::: porque {style="margin-top:8px"}
-**Por que isso muda o desenho?**
-O desvio sistemático é calculado ao longo de replicações independentes, e não a partir de uma única realização binária [§6.9] [@morris2019].
+**Por que conhecer o risco verdadeiro?**
+É possível ponderar os dois desfechos por suas probabilidades e reduzir a influência de um único sorteio na avaliação dos modelos. [@morris2019]
 :::
 :::
 :::
 
-## Incerteza de Monte Carlo
-### Replicações, pareamento e erro de Monte Carlo
+## Precisão
+### Quantas vezes será preciso repetir a comparação?
 
 ::: colunas 2
 ::: grupo
-<svg class="pl" id="mcPlot" viewBox="0 0 520 220" role="img" aria-label="Erro-padrão de Monte Carlo em função do número de replicações"></svg>
+<svg class="pl" id="mcPlot" viewBox="0 0 520 220" role="img" aria-label="Erro-padrão de Monte Carlo em função do número de repetições"></svg>
 
-Erro-padrão de Monte Carlo de uma média = desvio-padrão entre replicações ÷ √(número de replicações) [@morris2019]. Curva em unidades do desvio-padrão; relação matemática, sem dados. {.small .muted}
+Dividir o desvio-padrão das diferenças pela raiz do número de repetições dá o erro-padrão da média. A curva ilustra essa relação. [@morris2019] {.small .muted}
 :::
 
 ::: grupo
 ::: caixa +
-#### Unidade de incerteza
-A replicação independente. Contratos, tomadores e datas-base dentro de uma replicação não contam como replicações [§6.10].
+#### 6.000 blocos por condição
+O plano prevê 48.000 blocos independentes. A meta contábil é uma meia-largura de 2,5 pontos-base para o erro médio e de dois pontos percentuais para as discordâncias. [§7.6]
 :::
-
 ::: caixa + {style="margin-top:10px"}
-#### Comparação pareada
-Todos os métodos são avaliados nas mesmas operações de teste de cada replicação; a comparação entre métodos aplicados aos mesmos dados simulados é pareada [@morris2019].
-:::
-
-::: caixa + {style="margin-top:10px"}
-#### Multiplicidade
-Os testes confirmatórios são controlados por procedimento pré-especificado, por exemplo o sequencial de Holm [@holm1979].
+#### Sete testes principais
+H1, H2 e H3 serão avaliadas em L e em N. H4 terá um contraste entre as duas funções. Os testes serão bilaterais com ajuste de Holm a 5%. [@holm1979]
 :::
 :::
 :::
 
 ::: porque +
-**Por que não fixar agora o número de replicações?**
-Ele deve ser escolhido para que o erro de Monte Carlo dos contrastes principais seja suficientemente pequeno [@morris2019]. As 100 replicações por condição do piloto são valor ilustrativo, não dimensionamento definitivo [§6.10].
+**O que o piloto permite projetar?** Com a variabilidade observada e todos os pares válidos, as maiores meias-larguras individuais de 95% seriam 0,000108 em H1, 0,000294 em H2, 0,000130 em H3 e 0,000155 em H4. São projeções de precisão de Monte Carlo. [§7.6]
 :::
 
-## Critério de adequação
-### Critério de adequação com três classes
+## Margens de comparação
+### Quando uma diferença justifica a troca de método?
+
+A diferença G será comparada com uma faixa de tolerância de −δ a +δ. As margens exploradas para a perda por contrato serão 0,001 e 0,005. [§7.3] {.lead2}
 
 ::: colunas 3
-::: caixa + {style="border-color:var(--green)"}
-[selo g: Adequada]
-O intervalo e as margens de relevância prática permitem concluir a favor.
+::: caixa +
+[selo g: Vantagem]
+Se o intervalo ficar todo abaixo de −δ, a vantagem será de R4. Se ficar todo acima de +δ, será de R1.
 :::
-
-::: caixa + {style="border-color:var(--accent)"}
-[selo a: Inadequada]
-O intervalo e as margens permitem concluir contra.
+::: caixa +
+[selo b: Equivalência]
+Quando o intervalo inteiro estiver dentro da faixa, os métodos serão considerados equivalentes para a margem escolhida.
 :::
-
-::: caixa + {style="border-color:var(--amber)"}
-[selo y: Inconclusiva]
-O intervalo ou o número de eventos não permite conclusão. **Não é “adequada por ausência de rejeição”.**
+::: caixa +
+[selo y: Incerteza]
+Se o intervalo cruzar um limite, a comparação será inconclusiva. Se faltar um ajuste, será registrada como indisponível.
 :::
 :::
 
-As margens serão fixadas após piloto independente, sem acesso aos resultados confirmatórios [§6.9]. {.small .muted style="margin-top:10px"}
-
-::: porque +
-**Por que uma classe “inconclusiva”?**
-A precisão das medidas de calibração depende do tamanho da amostra e do número de eventos [@riley2021]. Mesmo milhares de replicações não tornam precisa a calibração de uma carteira individual com poucos eventos; apenas descrevem o comportamento esperado do método sob o DGP. A frequência de falha, não estimação ou inconclusão é resultado substantivo [§6.10].
+::: limite +
+Para cada algoritmo e função de risco, os intervalos simultâneos cobrirão quatro condições e quatro tamanhos positivos de histórico. O ajuste de Bonferroni considerará essas 16 comparações. A ausência de rejeição de uma hipótese, por si só, não estabelece equivalência. [§7.6]
 :::

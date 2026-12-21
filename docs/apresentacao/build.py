@@ -3,7 +3,8 @@
 Fontes:
   conteudo/NN-*.md     seções em Markdown (ver GUIA-EDICAO.md); NN dá a ordem
   conteudo/NN-*.html   seções ainda em HTML (aceitas durante a migração)
-  ../../referencias.bib  obras citadas
+  ../proposta/v7.6/referencias.bib  bibliografia da proposta
+  temas.json, piloto.json  temas das citações e dados dos gráficos
   modelo/              página, estilo e comportamento (o design)
 
 Saídas:
@@ -21,8 +22,7 @@ import sys
 from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent
-RAIZ = PASTA.parent.parent
-BIB = RAIZ / "referencias.bib"
+BIB = PASTA.parent / "proposta/v7.6/referencias.bib"
 
 
 class ErroConteudo(Exception):
@@ -73,7 +73,7 @@ def ler_bib(texto: str) -> list[dict]:
 
 
 def _autores(campo: str) -> list[str]:
-    return [a.strip() for a in re.split(r"\s+and\s+", campo) if a.strip()]
+    return [a.strip() for a in re.split(r"\s+and\s+(?![^{}]*})", campo) if a.strip()]
 
 
 def _sem_chaves(s: str) -> str:
@@ -101,17 +101,32 @@ def rotulo(e: dict) -> str:
     return f"{base}, {e.get('year', 's.d.')}"
 
 
+def _autor_apa(nome: str) -> str:
+    if "," not in nome:
+        return _sem_chaves(nome)
+    sobrenome, prenomes = nome.split(",", 1)
+    iniciais = " ".join("-".join(p[0] + "." for p in n.split("-") if p) for n in prenomes.split())
+    return f"{sobrenome}, {iniciais}"
+
+
 def apa(e: dict) -> str:
     """Referência em APA 7 (HTML). Cobre artigo e trabalho em anais; o resto usa o campo apa."""
     if "apa" in e:
         return _italico(e["apa"])
-    au = [_sem_chaves(a) for a in _autores(e.get("author", ""))]
+    au = [_autor_apa(a) for a in _autores(e.get("author", ""))]
     nomes = au[0] if len(au) == 1 else ", ".join(au[:-1]) + ", & " + au[-1]
     ano = e.get("year", "s.d.")
-    titulo = e["title"]
+    titulo = _sem_chaves(e["title"])
     fim_t = "" if titulo[-1] in "?!." else "."
     pag = e.get("pages", "").replace("--", "–")
+    if e["_tipo"] == "misc":
+        extra = e.get("howpublished", e.get("note", ""))
+        return f"{nomes} ({ano}). <i>{titulo}</i>{fim_t}" + (f" {extra}." if extra else "")
+    if e["_tipo"] == "techreport":
+        return f"{nomes} ({ano}). <i>{titulo}</i> (nº {e['number']}). {e['institution']}."
     if e["_tipo"] == "article":
+        if not e.get("volume"):
+            return f"{nomes} ({ano}). {titulo}{fim_t} <i>{e['journal']}</i>. {e.get('note', 'Publicação online')}."
         vol = f"<i>{e['journal']}, {e['volume']}</i>"
         if "number" in e:
             vol += f"({e['number']})"
@@ -122,7 +137,12 @@ def apa(e: dict) -> str:
     raise ErroConteudo(f"referencias.bib:{e['_linha']}: tipo @{e['_tipo']} sem campo apa")
 
 
-ORIGEM = {"v5": "v5", "norma": "nm", "apoio": "ex"}
+ORIGEM = {"literatura": "lit", "norma": "nm", "preprint": "ex"}
+ROTULOS = {
+    "scr": "BCB · SCR.data", "scrmet": "BCB · Metodologia", "sgs": "BCB · SGS",
+    "sidra": "IBGE · SIDRA", "doc3040": "BCB · Doc. 3040", "cmn2021": "CMN, 2021",
+    "cpc2019": "CPC, 2019", "bcb2023": "BCB, 2023", "ifrs9": "IASB, 2014",
+}
 
 
 def refs_js(entradas: list[dict]) -> dict:
@@ -139,14 +159,15 @@ def refs_js(entradas: list[dict]) -> dict:
     for e in entradas:
         k = e["_chave"]
         if "origem" not in e or e["origem"] not in ORIGEM:
-            raise ErroConteudo(f"referencias.bib:{e['_linha']}: {k} sem origem válida (v5, norma ou apoio)")
+            raise ErroConteudo(f"referencias.bib:{e['_linha']}: {k} sem origem válida (literatura, norma ou preprint)")
         if "temas" not in e:
             raise ErroConteudo(f"referencias.bib:{e['_linha']}: {k} sem temas")
         url = "https://doi.org/" + e["doi"] if "doi" in e else e.get("url")
         if not url:
             raise ErroConteudo(f"referencias.bib:{e['_linha']}: {k} sem doi nem url")
         out[k] = {"s": rotulo(e), "t": ORIGEM[e["origem"]],
-                  "th": [t.strip() for t in e["temas"].split(",")], "a": apa(e), "u": url}
+                  "th": [t.strip() for t in e["temas"].split(",")], "a": apa(e), "u": url,
+                  "year": int(e["year"]) if e.get("year") else None}
     return out
 
 
@@ -154,8 +175,8 @@ def refs_js(entradas: list[dict]) -> dict:
 
 def _titulo_secoes(nums: list[str]) -> str:
     if len(nums) == 1:
-        return f"Proposta v5, seção {nums[0]}"
-    return "Proposta v5, seções " + ", ".join(nums[:-1]) + " e " + nums[-1]
+        return f"Proposta v7.6, seção {nums[0]}"
+    return "Proposta v7.6, seções " + ", ".join(nums[:-1]) + " e " + nums[-1]
 
 
 def inline(t: str) -> str:
@@ -399,8 +420,8 @@ def _comp_entidades(conv, n, d):
 def _comp_regimes(conv, n, d):
     its = _itens(conv, n, d, ["codigo", "nome", "descricao", "zero_evento", "por_que"], "regimes")
     for i in its:
-        if str(i["codigo"]) not in ("R0", "R1", "R2", "R3", "R4"):
-            conv.erro(n, f"componente regimes: código '{i['codigo']}' sem desenho no diagrama (use R0 a R4)")
+        if str(i["codigo"]) not in ("R0", "RB", "RB2", "R1", "R2", "R3", "R4", "R5"):
+            conv.erro(n, f"componente regimes: código '{i['codigo']}' sem desenho no diagrama")
     return {"itens": [{"l": str(i["codigo"]), "n": _in(i["nome"]), "d": _in(i["descricao"]), "z": _in(i["zero_evento"]),
                        "w": _in(i["por_que"])} for i in its], "marca": _in(d.get("marca", ""))}
 
@@ -682,7 +703,21 @@ def secao_md(texto: str, arq: str, numero: int, dados: dict | None = None) -> st
 def montar() -> tuple[str, list[str]]:
     avisos = []
     entradas = ler_bib(BIB.read_text(encoding="utf-8"))
-    refs = refs_js(entradas)
+    temas = json.loads((PASTA / "temas.json").read_text(encoding="utf-8"))
+    usadas = []
+    for e in entradas:
+        chave = e["_chave"]
+        if chave not in temas:
+            continue
+        e["temas"] = ", ".join(temas[chave])
+        e["origem"] = ("preprint" if e.get("howpublished") else
+                       "norma" if e["_tipo"] == "misc" else "literatura")
+        if chave in ROTULOS:
+            e["rotulo"] = ROTULOS[chave]
+        usadas.append(e)
+    refs = refs_js(usadas)
+    if set(temas) != set(refs):
+        raise ErroConteudo(f"Obras sem entrada na bibliografia: {sorted(set(temas) - set(refs))}")
     secoes, dados = [], {}
     arquivos = sorted(p for p in (PASTA / "conteudo").iterdir() if re.match(r"\d\d-.*\.(md|html)$", p.name))
     numeros = [p.name[:2] for p in arquivos]
@@ -696,6 +731,10 @@ def montar() -> tuple[str, list[str]]:
     faltam = [c for c in COMPONENTES if c not in dados]
     if faltam:
         raise ErroConteudo("componentes que o código espera e não estão no conteúdo: " + ", ".join(faltam))
+    piloto = json.loads((PASTA / "piloto.json").read_text(encoding="utf-8"))
+    if len(piloto) != 32 or any(len(blocos) != 16 for blocos in piloto.values()):
+        raise ErroConteudo("piloto.json: esperadas 32 combinações com 16 blocos cada")
+    dados["piloto"] = piloto
     dados_js = json.dumps(dados, ensure_ascii=False)
     citadas = set()
     for m in re.finditer(r'data-r=\\?"([^"\\]*)\\?"', corpo + dados_js):

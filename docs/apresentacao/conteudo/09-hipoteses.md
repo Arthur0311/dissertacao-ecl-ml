@@ -1,97 +1,77 @@
 ---
-titulo: Hipóteses
-descricao: H1 a H4, o desdobramento contábil C1, a matriz de amarração e a fronteira de utilidade
+titulo: Hipóteses e evidências
+descricao: As previsões de H1 a H4, os sinais observados nos pilotos e a incerteza sobre a flexibilidade
 icone: bulb
 ---
 
 ## H1–H4 e C1
 ### Quatro hipóteses e um desdobramento contábil
 
-Estimando central: a diferença esperada de desempenho preditivo entre métodos na população de teste do destino, sob mecanismo gerador fixado [§4]. {.lead2}
+Selecione uma hipótese para ver qual resultado seria compatível com ela. Todas as comparações confirmatórias usarão novos sorteios. {.lead2}
 
 ```componente hipoteses
-marca: "[§4]"
+marca: "[§3, §7.6]"
 itens:
-- rotulo: H1 Disponibilidade
-  titulo: H1 — Disponibilidade local
+- rotulo: H1 Histórico
+  titulo: Uma vantagem inicial da recalibração diminui?
   texto: |
-    Onde há compartilhamento informacional útil, a vantagem média do modelo transferido e adaptado sobre o local tende a **diminuir** com o aumento do número de eventos disponíveis no destino.
-
-    Teste: contraste pareado de *log-loss* em função da disponibilidade. A relação não é imposta como monotônica e pode não se verificar em todos os DGPs. {.small .muted}
-- rotulo: H2 Heterogeneidade
-  titulo: H2 — Heterogeneidade e transferência negativa
+    Sob igualdade, espera-se que G com 3.000 contratos supere G com 250. Para falar em redução de uma vantagem, o intervalo de G aos 250 deverá estar abaixo de zero. Se o intervalo final ficar acima de zero, haverá troca de posição.
+- rotulo: H2 Estrutura
+  titulo: A transferência direta perde desempenho quando a ordem de risco muda?
   texto: |
-    Com o aumento da diferença condicional entre carteiras, a frequência e/ou a magnitude da transferência negativa tendem a **aumentar**, sobretudo quando a adaptação não recupera as relações específicas do destino.
-
-    Teste: contrastes pareados sob níveis controlados de heterogeneidade de composição e de relação condicional. {.small .muted}
-- rotulo: H3 Recalibração
-  titulo: H3 — Recalibração
+    Com 250 contratos, espera-se que a perda de R3 menos a de R1 seja maior no estresse estrutural do que sob igualdade. A composição e a PD média por contrato permanecerão constantes.
+- rotulo: H3 Nível
+  titulo: A recalibração corrige um deslocamento comum?
   texto: |
-    Quando as carteiras diferem predominantemente em taxa-base, o transferido com recalibração local tende a ter **melhor calibração média** que o transferido sem adaptação, desde que haja informação local suficiente.
-
-    A hipótese não presume correção adequada de diferenças condicionais. {.small .muted}
-- rotulo: H4 Algoritmo
-  titulo: H4 — Especificação do algoritmo
+    Quando o logito do risco sobe 0,85 em todos os perfis, espera-se que R4 tenha perda menor que R3 com 250 contratos. É um controle positivo, pois a mudança atinge o parâmetro corrigido por R4.
+- rotulo: H4 Flexibilidade
+  titulo: O ganho relativo das árvores muda com o histórico?
   texto: |
-    A vantagem relativa entre *gradient boosting* e regressão logística regularizada depende **conjuntamente** do tamanho amostral e do mecanismo gerador. Prevê-se ausência de superioridade sistemática do algoritmo complexo em DGPs logísticos, com vantagem potencial em DGPs não lineares com informação suficiente.
-
-    Teste: interação entre algoritmo, volume local e tipo de DGP. {.small .muted}
-- rotulo: C1 Contábil
-  titulo: C1 — Desdobramento contábil pré-especificado
+    No ajuste local, será calculada a perda do *boosting* menos a da logística. De 250 para 3.000 contratos, espera-se que essa diferença caia mais na função com interações do que na aditiva, sob igualdade entre as carteiras.
+- rotulo: C1 Mensuração
+  titulo: O método escolhido pela PD também aproxima a perda total?
   texto: |
-    Diferenças de PD entre métodos produzem diferenças no erro da ECL sintética; a magnitude depende da distribuição das exposições, das recuperações e do desconto.
-
-    Análise predominantemente quantitativa e descritiva, com intervalos de Monte Carlo e sensibilidade às hipóteses do simulador. {.small .muted}
+    Com 250 contratos locais, serão comparados R4 e R1 logísticos. A análise medirá o erro líquido absoluto e contará as vezes em que os dois critérios favorecem métodos diferentes, separando as duas direções da mudança.
 ```
 
-::: limite
-**Hipóteses dependentes de cenário.** Os sinais podem variar entre DGPs. Resultados discrepantes são interpretados como dependência das condições de geração, não como inconsistência a ocultar [§4].
-:::
-
-## Matriz de amarração
-
-| Objetivo | Hipótese ou análise | Fatores manipulados | Desfechos |
-|---|---|---|---|
-| 1 | Verificação do DGP | Família de DGP, parâmetros, sementes | Taxas agregadas, eventos, distribuições |
-| 2, 3 e 6 | Cenário sem modelo externo | Histórico e eventos locais | Viabilidade de R0 e R1; diferença pareada de log-loss |
-| 2 e 3 | **H1** | Volume local e número de eventos | Diferença de log-loss, calibração |
-| 4 e 6 | **H2** | Composição e diferença condicional | Transferência negativa, desempenho |
-| 2 e 4 | **H3** | Diferença de taxa-base e tamanho local | Calibração média; log-loss |
-| 5 | **H4** | Complexidade × DGP × volume | Diferença de desempenho |
-| 7 | **C1** | Exposição, LGD, recuperação, desconto | Desvio da ECL estimada frente à verdadeira simulada |
-| 6 | Regra de seleção | Condições conhecidas de treino | Arrependimento e frequência de acerto |
-
-Unidade de inferência: replicação de Monte Carlo × cenário; para a regra de seleção, novas replicações independentes [§4](Proposta v5, seção 4, matriz de amarração). {.small .muted style="margin-top:8px"}
-
-## Fronteira e regra de seleção
-### Fronteira de utilidade e regra de seleção
-
-::: colunas 2
-::: caixa +
-[selo a: Resultado derivado]
-#### Fronteira de utilidade
-Ponto ou faixa de disponibilidade em que o contraste esperado entre a estratégia adaptada e a local cruza zero ou a margem de irrelevância prática. Sem cruzamento na região testada, registra-se **“não identificado no domínio experimental”**, sem extrapolar [§4].
-:::
-
-::: caixa +
-[selo a: Contribuição metodológica]
-#### Regra experimental de seleção
-Usa só o que se conhece antes de estimar o destino: volume local, eventos maturados, duração do histórico e distância de composição. Não usa as diferenças condicionais que só o simulador conhece [§6.11].
-:::
-:::
-
-::: colunas 2
-::: porque +
-**Por que medir arrependimento?**
-A regra é comparada ao local, ao transferido e a um oráculo retrospectivo que escolhe o melhor método conhecendo o desempenho de teste. A distância ao oráculo é o arrependimento, critério clássico da teoria da decisão [@savage1951]. O oráculo não é aplicável por instituição real [§6.11].
-:::
-
-::: porque +
-**Por que testar em novas replicações?**
-A regra é ajustada em replicações de desenvolvimento e testada em replicações geradas com sementes independentes, para não escolher o vencedor conhecendo o conjunto de avaliação [§6.8] [@kaufman2012].
-:::
-:::
-
 ::: limite +
-Se as condições observáveis não permitirem prever qual regime é melhor, esse resultado será relatado. Não há compromisso de produzir um seletor universal [§6.11].
+Uma rejeição com sinal oposto ao previsto contará como evidência contrária. Quando os resultados de L e N divergirem, cada função será descrita separadamente.
+:::
+
+## Evidências preliminares
+### O que mudou com o tamanho da amostra e o risco?
+
+| Contraste do piloto setorial | L · Aditiva | N · Interações |
+|---|---|---|
+| H1 · Mudança de G ao passar de 250 para 3.000 sob igualdade | +0,003643 | +0,003569 |
+| H2 · Mudança de R3 menos R1 entre igualdade e inversão | +0,018991 | +0,013241 |
+| H3 · R4 menos R3 após o aumento de nível | −0,027733 | −0,024814 |
+
+::: colunas 2
+::: caixa +
+#### A origem faz diferença
+Em um ensaio com 3.000 contratos locais, R1 teve menor perda média quando a origem tinha 1.000 contratos. Com 8.000 na origem, a média favoreceu R4. As diferenças ficaram abaixo de 0,001 em módulo. [§9.3]
+:::
+::: caixa +
+#### A referência também importa
+Em L, com mudança de nível e 250 contratos, R4 reduziu a perda em 0,027733 diante de R3. A redução diante de R1 foi de 0,004747. Parte do ganho apenas compensou o erro da previsão externa. [§9.2]
+:::
+:::
+
+Cálculos exploratórios com 16 blocos por condição. As estimativas de H1 a H3 usam a logística aditiva. O relatório detalha os intervalos individuais na seção 12. {.small .muted}
+
+## Interações com e sem transferência
+### A flexibilidade ajuda mais na origem ou no destino?
+
+No piloto, o contraste local de H4 foi +0,000063, com intervalo de 95% de −0,003112 a +0,003239. Para examinar a transferência, a análise também comparará duas versões da logística. **F** é a perda com interações menos a perda sem elas. **D = F de R4 − F de R1**. [§5.6]
+
+| Função e contratos | F em R1 | F em R4 | D | Intervalo simultâneo de 95% para D |
+|---|---|---|---|---|
+| L · 250 | +0,000704 | +0,000158 | −0,000546 | −0,001281 a +0,000190 |
+| L · 3.000 | +0,000242 | +0,000138 | −0,000104 | −0,000236 a +0,000027 |
+| N · 250 | +0,001023 | −0,000322 | −0,001345 | −0,002924 a +0,000234 |
+| N · 3.000 | −0,000377 | −0,000339 | +0,000038 | −0,000112 a +0,000188 |
+
+::: porque +
+**Como ler a primeira linha?** Incluir interações piorou as duas médias. Como R4 piorou menos, D ficou negativo. Os quatro intervalos do piloto incluem zero. Essas estimativas planejadas complementam H4 e ficam fora dos sete testes principais. [§9.4]
 :::
