@@ -1,6 +1,6 @@
 ---
-titulo: Escolhas e referências
-descricao: Fundamentação das decisões e grafo das obras citadas na apresentação
+titulo: Fundamentação e referências
+descricao: As razões das escolhas metodológicas e as obras citadas ao longo da apresentação
 icone: network
 ---
 
@@ -33,8 +33,10 @@ icone: network
 As marcas § indicam as seções do PDF da proposta. As citações abrem as referências externas. Os números dos pilotos são cálculos da investigação exploratória.
 :::
 
-## Grafo de referências {largo}
+## Grafo de referências {.largo .essencial}
 ### Grafo interativo das referências
+
+Escolha um tema para localizar os estudos ou abra a lista em formato APA. As marcas § ao longo do texto remetem às seções da proposta em PDF. {.small .muted}
 
 <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><input type="search" id="gq" placeholder="Buscar autor, ano ou tema" aria-label="Buscar no grafo"><button class="btn" id="gList">Ver lista APA</button><span class="small muted">arraste o fundo para mover · <kbd>Ctrl</kbd> + roda amplia · clique abre a referência · duplo clique foca a vizinhança</span></div>
 

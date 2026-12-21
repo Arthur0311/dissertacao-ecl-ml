@@ -1,30 +1,37 @@
 ---
-titulo: Fatores e estratégias
-descricao: O que cada modelo poderá conhecer da origem e como será feita a comparação no destino
+titulo: Estratégias de estimação
+descricao: O que se pode fazer com uma taxa média, com previsões individuais ou com os registros da origem
 icone: sliders
 ---
 
-## Combinações experimentais
-### Como separar as três dimensões da pergunta?
+## Três alternativas {.essencial}
+### O que a instituição B pode fazer com a previsão de A?
 
 ::: colunas 3
 ::: caixa +
-#### Histórico local
-Os modelos terão acesso aos resultados de **0, 50, 250, 1.000 ou 3.000 contratos**. Os primeiros 50 permanecem entre os 250 e assim por diante.
+[selo b: R1 · Local]
+#### Aprender sozinha
+B estima o risco usando apenas os resultados dos próprios contratos. Essa será a referência para avaliar se a experiência de A acrescenta informação útil.
 :::
 ::: caixa +
-#### Diferença entre carteiras
-Haverá **quatro condições**. A igualdade será a referência. Nas demais, mudarão a composição, o nível do risco ou a relação entre o perfil do contrato e o atraso.
+[selo a: R3 · Direta]
+#### Aplicar a previsão de A
+B mantém a probabilidade que A atribuiu a cada cliente. Pode fazer isso antes mesmo de observar os primeiros atrasos locais.
 :::
 ::: caixa +
-#### Flexibilidade
-A regressão logística e o *gradient boosting* serão estimados em duas populações. Na função **L**, os efeitos se somam. Na **N**, eles também interagem. [@friedman2001]
+[selo g: R4 · Recalibração]
+#### Corrigir o nível
+Se as previsões de A forem sistematicamente baixas em B, o histórico local poderá elevar as probabilidades. A ordem dos clientes, do menor para o maior risco, continuará a mesma.
 :::
 :::
 
 ::: porque +
-**Por que registrar os eventos?** Com 250 contratos e risco médio de 5%, esperam-se 12,5 atrasos. A 1%, a expectativa cai para 2,5. O desenho fixa o número de contratos. A contagem de eventos depende também do risco e do acaso. [§5.3, §5.4]
+**Quando seria preciso ir além?** Suponha que as microempresas sejam o grupo de maior risco em A e o de menor risco em B. Uma correção geral manteria a ordem equivocada. Se B tiver acesso aos coeficientes de A, poderá rever o peso do porte no modelo (R5). [@vergouwe2017] [§6]
 :::
+
+<details><summary>Como decidir quando faltam dados?</summary><p>Se B conhecer apenas a taxa média de A, poderá usá-la como referência inicial e atualizá-la à medida que observar os próprios contratos. Se tiver previsões individuais de A, poderá usá-las diretamente quando o ajuste local falhar. A pesquisa registrará os casos em que nenhuma alternativa estiver disponível.</p></details>
+
+<details><summary>O que significam os outros códigos do gráfico?</summary><p>R0 atribui a todos a taxa de atrasos da origem. R2 reúne os contratos individuais das duas instituições para ajustar um único modelo. Essa opção só existe se os registros forem compatíveis e puderem ser compartilhados.</p></details>
 
 ## Estratégias de estimação
 ### O que a instituição precisa conhecer da origem?
@@ -114,29 +121,4 @@ Serão acrescentados os produtos entre porte e credor e entre porte e prazo. Em 
 
 ::: porque +
 **Por que comparar as duas versões da logística?** Os produtos são conhecidos na simulação. Em L, estimá-los acrescenta parâmetros desnecessários. Em N, eles fazem parte da função verdadeira. Isso ajuda a interpretar o custo de estimar relações adicionais com poucos dados.
-:::
-
-## Treinamento e teste
-### Quais dados serão compartilhados pelos modelos?
-
-::: colunas 3
-::: caixa +
-[selo b: Origem]
-#### 4.000 contratos
-Servirão ao ajuste externo. Os ensaios com 1.000 e 8.000 contratos ajudam a avaliar a dependência do resultado em relação ao tamanho da origem.
-:::
-::: caixa +
-[selo a: Destino]
-#### Até 3.000 contratos
-Cada ampliação preservará os contratos das etapas anteriores. O crescimento do histórico representa mais observações disponíveis, sem simular a passagem do tempo.
-:::
-::: caixa +
-[selo g: Teste]
-#### 2.500 contratos
-Uma amostra separada do destino será comum a todos os métodos e tamanhos de histórico dentro de cada repetição.
-:::
-:::
-
-::: limite +
-Cada conjunto dessas amostras forma um **bloco**. A incerteza será calculada entre blocos independentes. Os cinco tamanhos de histórico do mesmo bloco compartilham contratos e serão analisados em conjunto. [@morris2019] [§5.4]
 :::

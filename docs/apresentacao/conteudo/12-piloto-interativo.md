@@ -1,13 +1,13 @@
 ---
-titulo: Piloto interativo
-descricao: Explore os resultados preliminares nos 128 blocos de avaliação com perfis setoriais
+titulo: Explorando os resultados
+descricao: As comparações do segundo piloto nos mesmos contratos de teste
 icone: play
 ---
 
-## Resultados do piloto
+## Resultados do piloto {.essencial}
 ### Em quais carteiras a recalibração teve menor perda?
 
-O primeiro piloto usou atributos contínuos. O segundo incorporou os perfis setoriais do SCR.data. Cada ponto abaixo representa um bloco do **segundo piloto** com os dois ajustes disponíveis. [§9.1] {.small .muted}
+**Como ler o gráfico.** Cada ponto representa uma rodada. À esquerda do zero, a recalibração (R4) teve menor perda. À direita, o modelo local (R1) foi melhor. Mantenha os demais controles fixos e passe de Iguais para Estrutura. Observe como os pontos se deslocam quando muda a ordem de risco. [§9.1] {.small .muted}
 
 ::: colunas 2
 <div class="ctl box" id="piloto">
@@ -28,4 +28,4 @@ O primeiro piloto usou atributos contínuos. O segundo incorporou os perfis seto
 
 <div class="tiles"><div class="tile"><b id="tk1"></b><span>eventos locais em média</span></div><div class="tile"><b id="tk2"></b><span>pares R4 e R1 disponíveis</span></div><div class="tile"><b id="tk3"></b><span>perda média de R4 menos R1</span></div><div class="tile"><b id="tk4"></b><span>pares com menor perda em R4</span></div></div>
 
-Os gráficos mostram a perda logarítmica esperada em milésimos. A média de eventos usa todos os blocos. As barras usam apenas os pares disponíveis e mostram o excesso sobre a previsão com risco conhecido. Sem histórico local, a comparação com R1 é inviável. [§7.1, §9.1] {.small .muted style="margin-top:10px"}
+Barras menores indicam previsões melhores. Nos dois gráficos, os valores aparecem multiplicados por 1.000 para facilitar a leitura. A média de eventos usa todos os blocos. As barras usam apenas os pares disponíveis e mostram o excesso sobre a previsão com risco conhecido. Sem histórico local, a comparação com R1 é inviável. [§7.1, §9.1] {.small .muted style="margin-top:10px"}
