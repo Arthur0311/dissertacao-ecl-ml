@@ -16,7 +16,9 @@ python docs/apresentacao/build.py
 
 O build gera `docs/index.html` e para com uma mensagem `arquivo:linha` se algo estiver errado (citação sem obra, contêiner desconhecido, bloco repetido).
 
-Todo o texto da apresentação está nos arquivos de `conteudo/`: a capa, as 12 seções e os textos dos componentes interativos. O HTML direto que sobrou nas seções desenha ilustrações matemáticas (curva de calibração, erro de Monte Carlo, carteira fictícia da ECL, laboratório de Monte Carlo e grafo); os rótulos dos controles dessas ilustrações ficam ali mesmo, e o cálculo fica em `modelo/app.js`.
+Marque os blocos comuns aos dois percursos com `## Título {.essencial}`. No grafo, use `{.largo .essencial}`. Cada seção deve ter ao menos um bloco comum e fazer sentido na leitura essencial sem depender de abas. Os demais blocos entram apenas na exploração completa. A numeração dos blocos segue a versão completa para facilitar a consulta entre percursos.
+
+Todo o texto da apresentação está nos arquivos de `conteudo/`: a capa, as 16 seções e os textos dos componentes interativos. O HTML direto que sobrou nas seções desenha ilustrações matemáticas (curva de calibração, erro de Monte Carlo, carteira fictícia da ECL, laboratório de Monte Carlo e grafo); os rótulos dos controles dessas ilustrações ficam ali mesmo, e o cálculo fica em `modelo/app.js`.
 
 ## Seção e bloco
 
@@ -129,14 +131,14 @@ Os textos aceitam a mesma marcação do resto: `**negrito**`, `[@chave]`, `[§n]
 
 | Componente | Onde está | Campos de cada item | Outros campos |
 |---|---|---|---|
-| `objetivos` | 2 · Objetivos | `rotulo`, `texto` | `marca` (marca da proposta ao fim do painel) |
+| `objetivos` | 5 · Objetivos | `rotulo`, `texto` | `marca` (marca da proposta ao fim do painel) |
 | `heterogeneidades` | 3 · Três heterogeneidades | `titulo`, `termo`, `texto` | — (são 3; a curva de cada um está no código, na ordem) |
-| `ademp` | 4 · ADEMP | `letra`, `nome`, `titulo`, `texto` | `fonte` |
-| `entidades` | 5 · Base sintética | `nome`, `grao`, `descricao`, `trancada: sim` (opcional) | — |
-| `dgp` | 5 · Funções e controles | `rotulo`, `papel`, `titulo`, `texto` | — (são 5; o gráfico de cada um está no código, na ordem) |
-| `regimes` | 6 · Estratégias de estimação | `codigo` (R0, RB, RB2, R1 a R5), `nome`, `descricao`, `zero_evento`, `por_que` | `marca` |
-| `hipoteses` | 9 · H1–H4 e C1 | `rotulo`, `titulo`, `texto` | `marca` |
-| `cronograma` | 11 · Cronograma | `de`, `ate` (meses de 1 a 12), `tarefa` | — |
+| `ademp` | 7 · ADEMP | `letra`, `nome`, `titulo`, `texto` | `fonte` |
+| `entidades` | 7 · Informação disponível | `nome`, `grao`, `descricao`, `trancada: sim` (opcional) | — |
+| `dgp` | 7 · Funções e controles | `rotulo`, `papel`, `titulo`, `texto` | — (são 5; o gráfico de cada um está no código, na ordem) |
+| `regimes` | 9 · Estratégias de estimação | `codigo` (R0, RB, RB2, R1 a R5), `nome`, `descricao`, `zero_evento`, `por_que` | `marca` |
+| `hipoteses` | 10 · H1–H4 e C1 | `rotulo`, `titulo`, `texto` | `marca` |
+| `cronograma` | 14 · Cronograma | `de`, `ate` (meses de 1 a 12), `tarefa` | — |
 
 - Dá para acrescentar ou tirar itens de objetivos, ADEMP, entidades, hipóteses e cronograma. Em heterogeneidades e DGP, o número de itens é fixo, porque cada um tem um desenho próprio no código. Nos regimes, o código diz quais nós do diagrama acendem.
 - O build confere campos obrigatórios, quantidades e meses, e aponta a linha do bloco.

@@ -314,3 +314,35 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
   #tBars text,#tStrip text{font-size:15px}
   #tBars text[text-anchor=end]{font-size:13px}
 }
+
+/* Os dois percursos compartilham os mesmos artigos e números de seção. */
+.slide[hidden],.pathChoice[hidden]{display:none!important}
+.pathChoice{font:500 13px var(--sans);cursor:pointer;padding:7px 8px;max-width:120px}
+.tocPath{display:flex;align-items:center;justify-content:space-between;margin:8px 18px 0;gap:8px;font-size:13px;color:var(--muted)}
+.cover [data-path]{flex-direction:column;gap:2px;min-width:190px;padding:10px 20px;font-size:15px}
+.cover [data-path] small{font-size:12px;font-weight:400;opacity:.9}
+.cover .docs{margin-top:8px}
+.cover .docs .btn{font-size:13px;color:var(--muted);background:transparent;border-color:transparent}
+.cover .docs .btn:hover{border-color:var(--border)}
+#experimento button{font-family:var(--sans);text-align:left;line-height:1.55;color:var(--text)}
+#experimento button:hover,#experimento [aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+#expNotas{margin:12px 0}
+#expNotas p{margin:0}
+details{margin-top:14px;border-top:1px solid var(--border);padding-top:12px;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details p{margin:10px 0 0}
+@media(max-width:650px){
+  .top .brand b{display:none}
+  .cover [data-path]{min-width:0}
+  #pathChoice{font-size:12px;padding:7px 4px}
+  .cover .cta{display:grid;grid-template-columns:1fr 1fr}
+  .cover .cta .btn{padding:8px 4px;font-size:13px}
+  .gridhead{gap:12px}
+  .gridhead span:last-child{text-align:right}
+}
+@media(max-width:370px){
+  .cover [data-path]{font-size:12px}
+  .top{gap:3px}
+  .top .btn.ghost{padding:7px}
+  #presentBtn{padding:7px}
+}
