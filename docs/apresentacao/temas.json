@@ -1,0 +1,144 @@
+{
+  "cpc2019": [
+    "cont"
+  ],
+  "beatty2014": [
+    "cont"
+  ],
+  "lopez2021": [
+    "cont"
+  ],
+  "du2023": [
+    "cont"
+  ],
+  "behn2026": [
+    "cont"
+  ],
+  "ifrs9": [
+    "cont"
+  ],
+  "cmn2021": [
+    "cont"
+  ],
+  "bcb2023": [
+    "cont"
+  ],
+  "jakubik2025": [
+    "cont"
+  ],
+  "xia2022": [
+    "cont"
+  ],
+  "qu2026": [
+    "cont",
+    "transf",
+    "cal"
+  ],
+  "tolikas2026": [
+    "cont"
+  ],
+  "scrmet": [
+    "fonte"
+  ],
+  "scr": [
+    "fonte"
+  ],
+  "doc3040": [
+    "fonte"
+  ],
+  "marins2013": [
+    "fonte"
+  ],
+  "sgs": [
+    "fonte"
+  ],
+  "sidra": [
+    "fonte"
+  ],
+  "sigilo": [
+    "fonte"
+  ],
+  "lgpd": [
+    "fonte"
+  ],
+  "mushava2024": [
+    "fonte",
+    "inf"
+  ],
+  "kiefer2009": [
+    "low"
+  ],
+  "blumke2020": [
+    "low"
+  ],
+  "caprioli2025": [
+    "low",
+    "transf"
+  ],
+  "florez2014": [
+    "low",
+    "transf"
+  ],
+  "gerling2026": [
+    "low",
+    "transf"
+  ],
+  "suryanto2022": [
+    "transf",
+    "alg"
+  ],
+  "li2026": [
+    "transf"
+  ],
+  "wang2026": [
+    "transf",
+    "alg"
+  ],
+  "peng2026": [
+    "transf"
+  ],
+  "did2024": [
+    "transf",
+    "cal"
+  ],
+  "ben2010": [
+    "transf"
+  ],
+  "morris2019": [
+    "sim",
+    "inf"
+  ],
+  "schreck2024": [
+    "sim"
+  ],
+  "mallireddy2026": [
+    "sim"
+  ],
+  "friedman2001": [
+    "alg"
+  ],
+  "khalili2026": [
+    "alg"
+  ],
+  "vancalster2019": [
+    "cal"
+  ],
+  "beque2017": [
+    "cal"
+  ],
+  "vergouwe2017": [
+    "cal"
+  ],
+  "gneiting2007": [
+    "cal"
+  ],
+  "sod2026": [
+    "inf"
+  ],
+  "holm1979": [
+    "inf"
+  ],
+  "wilson1927": [
+    "inf"
+  ]
+}

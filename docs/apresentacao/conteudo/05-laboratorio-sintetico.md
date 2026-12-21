@@ -1,153 +1,102 @@
 ---
-titulo: O laboratório sintético
-descricao: Instituições virtuais, base relacional, famílias de mecanismos geradores e calibração do simulador
+titulo: Construção das carteiras
+descricao: Da composição por saldo à frequência de contratos e às duas funções de risco
 icone: database
 ---
 
-## Instituições virtuais
-### Quatro instituições virtuais, como arquétipos experimentais
+## Do saldo ao contrato
+### Quanto pesam as microempresas na carteira?
 
-::: colunas 4
-::: caixa +
-[selo a: IF-A · iniciante]
-#### Crédito pessoal PF
-Histórico curto, poucos eventos.
+No comércio, a participação das microempresas passa de pouco mais de seis em cada cem reais para cerca de 36 em cada cem contratos simulados. A diferença decorre do saldo médio por operação. [§4.2] {.lead2}
 
-Varia: disponibilidade e ausência de eventos observados. {.small .muted}
-:::
+| Setor | Saldo das microempresas | Contratos simulados de microempresas | Saldo médio simulado do setor |
+|---|---|---|---|
+| Agropecuária | 4,53% | 32,42% | R$ 256.597 | {+}
+| Comércio | 6,36% | 35,51% | R$ 106.826 | {+}
+| Transformação | 3,66% | 36,32% | R$ 190.133 | {+}
 
-::: caixa +
-[selo a: IF-B · especializada]
-#### Consignado PF
-Histórico maior, público específico.
-
-Varia: composição e taxa-base. {.small .muted}
-:::
-
-::: caixa +
-[selo a: IF-C · especializada]
-#### Capital de giro PJ
-Histórico médio, exposição heterogênea.
-
-Varia: relação condicional e sensibilidade econômica. {.small .muted}
-:::
-
-::: caixa +
-[selo b: IF-D · referência]
-#### Conjunto de carteiras
-Histórico longo e maior volume.
-
-Papel: possível origem do aprendizado. {.small .muted}
-:::
-:::
-
-Sugestão inicial da proposta [§6.2]. Não reproduzem empresas reais nem representam segmentos prudenciais. {.small .muted style="margin-top:10px"}
+Cálculos de outubro de 2026 com as premissas de referência. A parcela do saldo exclui operações com atraso superior a 90 dias. O saldo médio considera o setor inteiro. [@scr] [§4.2] {.small .muted}
 
 ::: porque +
-**Por que um núcleo comum de atributos?**
-Instituições de modalidades distintas não dispõem necessariamente das mesmas variáveis. Os testes confirmatórios de transferência usam só atributos representáveis de modo consistente em origem e destino; variáveis específicas ficam para testes complementares [§6.2].
+**Por que separar os pesos?** Um contrato pequeno conta tanto quanto um grande na avaliação da PD por operação. No cálculo monetário, o mesmo erro de probabilidade pesa mais sobre o maior saldo.
 :::
 
-## Base sintética
-### A base sintética: sete entidades e uma tabela trancada
+## Informação disponível
+### O que entra no ajuste e o que fica reservado à avaliação
 
 ```componente entidades
-- nome: Instituição
-  grao: instituição–mês
-  descricao: Perfil, início, política
-- nome: Tomador
-  grao: tomador–mês
-  descricao: Características observáveis
-- nome: Contrato
-  grao: contrato
-  descricao: Modalidade, valor, prazo, taxa, garantias
-- nome: Evolução
-  grao: contrato–mês
-  descricao: Saldo, pagamentos, atraso, renegociação
-- nome: Ambiente econômico
-  grao: mês
-  descricao: Variáveis, projeções, choques
-- nome: Eventos e recuperação
-  grao: contrato–mês
-  descricao: Início do evento, fluxos, baixa
-- nome: Verdade do simulador
-  grao: contrato–data-base
-  descricao: PD verdadeira e perda esperada verdadeira
+- nome: Porte
+  grao: Atributo 1
+  descricao: Indica se o tomador é microempresa.
+- nome: Credor
+  grao: Atributo 2
+  descricao: Indica se o credor é uma cooperativa.
+- nome: Prazo
+  grao: Atributo 3
+  descricao: Indica se o prazo supera 365 dias.
+- nome: Evento
+  grao: Treinamento
+  descricao: Atraso sorteado segundo o risco do contrato.
+- nome: Saldo
+  grao: Mensuração
+  descricao: Pondera os erros no cálculo em reais.
+- nome: PD verdadeira
+  grao: Avaliação
+  descricao: Probabilidade usada no sorteio
   trancada: sim
 ```
 
-::: colunas 2 {style="margin-top:14px"}
-::: caixa +
-#### Quatro classes de atributo
-(a) inspirado na estrutura do 3040; (b) variável analítica adicional; (c) variável latente do DGP, invisível ao algoritmo; (d) parâmetro de cenário [§5.2].
+::: limite +
+Os três atributos binários formam até **oito perfis**. O desenho manterá um contrato por tomador e acompanhamento completo. O modelo será avaliado em uma amostra separada de contratos. [§5.1, §5.2]
 :::
 
-::: caixa +
-#### Restrições de coerência
-Saldos não negativos, amortizações coerentes, atraso compatível com pagamentos e nenhum fluxo após a extinção do contrato, salvo recuperação [§6.3].
-:::
-:::
+## Funções e controles
+### Como o perfil da empresa afeta o risco?
 
-## Famílias de DGP
-### Cinco famílias de mecanismos geradores
+A probabilidade média na origem será de 5% no cenário de referência. Em cada função, o intercepto ajustará essa média. Os coeficientes foram escolhidos para o experimento. [§5.2, §5.3] {.lead2}
 
 ```componente dgp
-- rotulo: DGP-L logístico
+- rotulo: L · Aditiva
   papel: núcleo
-  titulo: Relações aproximadamente logísticas
+  titulo: Efeitos separados
   texto: |
-    Efeitos aditivos, sem interações fortes. É o cenário de referência em que a regressão logística está próxima da especificação verdadeira.
-- rotulo: DGP-N não linear
+    Na escala do logito, o índice é **a + 0,9x₁ − 0,65x₂ + 0,4x₃**. A mudança associada ao prazo é a mesma nos dois grupos de porte.
+- rotulo: N · Interações
   papel: núcleo
-  titulo: Relações não lineares
+  titulo: O efeito depende do porte
   texto: |
-    Interações e limiares de risco, em funções contínuas ou por partes, para que nenhum algoritmo corresponda exatamente a todos os mecanismos.
-- rotulo: DGP-C composição
-  papel: núcleo
-  titulo: Heterogeneidade de composição
+    Somam-se **0,7x₁x₂ − 0,6x₁x₃** ao índice de L. O efeito do prazo passa de +0,4 para −0,2 quando o tomador é microempresa. O desenho permite saber quais interações deveriam ser estimadas.
+- rotulo: Composição
+  papel: cenário
+  titulo: Muda a frequência dos perfis
   texto: |
-    Distribuições de atributos diferentes entre origem e destino, com relação condicional de risco compartilhada e suporte comum documentado.
-- rotulo: DGP-R condicional
-  papel: núcleo
-  titulo: Heterogeneidade condicional
+    O comércio fornecerá a composição da origem e a agropecuária, a do destino. Esse par apresentou a maior distância nas nove combinações de premissas. A função de risco continuará a mesma.
+- rotulo: Estrutura
+  papel: estresse
+  titulo: Muda a ordem de risco
   texto: |
-    A mesma característica observada exerce efeito diferente sobre o risco no destino. Inclui regiões sem suporte comum e avaliação de transferência negativa.
-- rotulo: DGP-T temporal
-  papel: sensibilidade, se o piloto permitir
-  titulo: Mudança temporal
+    O índice recebe **−1,8x₁ + 0,8x₂**. Na função L, o efeito do porte passa de +0,9 a −0,9. O intercepto será reajustado para preservar a média de 5% por contrato.
+- rotulo: Dispersão
+  papel: controle
+  titulo: Muda a distância entre os riscos
   texto: |
-    Alterações de taxa-base, condições macroeconômicas e sensibilidade ao ciclo, com defasagens de maturação e saída da carteira.
+    Multiplicar a parte variável do índice por 0,5 ou 1,5 preserva a ordem dos perfis. O intercepto volta a igualar a PD média. Assim se poderá investigar quando vale corrigir também a inclinação do escore.
 ```
 
-<div class="f" style="font-size:17px">Pr(Y<sub>i,t</sub> = 1 | X<sub>i,t</sub>, M<sub>t</sub>, j) = logit<sup>−1</sup>(α<sub>j</sub> + β<sub>j</sub><sup>⊤</sup>X<sub>i,t</sub> + γ<sub>j</sub><sup>⊤</sup>M<sub>t</sub>) <span class="small muted" style="font-family:var(--sans)">&nbsp; cenário introdutório, apenas uma das famílias</span></div>
-
-::: porque
-**Por que mais de uma família?**
-Um experimento inteiramente logístico favoreceria, por construção, o modelo logístico [§6.4]. A literatura de simulação recomenda que os mecanismos geradores cubram condições variadas e sejam declarados antes da análise [@morris2019]. O núcleo obrigatório é L, N, C e R; T é sensibilidade, se o piloto demonstrar viabilidade.
-:::
-
-## Calibração do simulador
-### Calibrar o simulador em dois níveis que não se confundem
+## Calibração das carteiras
+### Que parte da simulação tem apoio nos dados?
 
 ::: colunas 2
 ::: caixa +
-[selo g: Nível 1]
-#### Coerência estrutural
-Integridade de contratos, transições entre estados, saldos, cronogramas, ausência de eventos impossíveis e consistência do primeiro evento em 12 meses. Verificada por testes unitários e de propriedades.
+#### Saldos observados
+O SCR.data informa quanto se emprestou a cada grupo. Em algumas células com saldo positivo, a quantidade de contratos é desconhecida. No cálculo de referência, foram admitidas cinco operações por célula omitida e saldos médios iguais entre contratos em dia e inadimplentes. [@scrmet]
 :::
-
 ::: caixa +
-[selo y: Nível 2]
-#### Plausibilidade agregada
-Confronto entre métricas da base sintética e indicadores selecionados do SCR.data, com tolerâncias definidas antes. Um recorte público é reservado, quando possível, para verificar a estabilidade [@scrdata].
+#### Premissas que serão variadas
+A análise considera uma, cinco ou vinte operações nas células omitidas. O saldo médio dos inadimplentes pode ser metade, igual ou o dobro do saldo dos demais. As nove combinações ajudam a medir a dependência das conclusões em relação a essas escolhas. [§4.2]
 :::
 :::
 
 ::: limite +
-**Como isso é nomeado.** Parâmetros identificados só por suposição são variados em análise de sensibilidade e não são descritos como “estimados pelo SCR”. Aproximar estatísticas agregadas não é validação microeconômica nem externa [§6.5].
-:::
-
-::: porque +
-**Por que gerar por DGP e não sintetizar a partir de dados reais?**
-A literatura distingue gerar dados por modelo paramétrico de reamostrar dados existentes [@morris2019]. Só a geração por DGP explícito dá a PD verdadeira de cada contrato e dispensa microdados sob sigilo; dados sintéticos derivados de registros reais exigiriam avaliação de risco de reidentificação [§3.3, §9].
+Reproduzir os saldos publicados confere a aritmética da reconstrução. Várias distribuições de contratos podem gerar os mesmos totais. **Os riscos individuais são estipulados para o experimento.** [§5.2]
 :::

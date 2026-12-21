@@ -2,32 +2,31 @@
 tipo: capa
 ---
 
-selo: Projeto de dissertação · PPGCONT/UFRGS · Proposta v5 · 14/11/2026
-titulo: Quando vale a pena *emprestar* informação de outra carteira para estimar a PD?
+selo: Proposta de dissertação · PPGCONT/UFRGS · v7.6 · 21/12/2026
+titulo: Quando vale a pena *aprender* com outra carteira de crédito?
 subtitulo: |
-  Modelagem adaptativa de probabilidades de inadimplência com Machine Learning: experimentos de transferência entre carteiras sintéticas e implicações para a mensuração de perdas esperadas de crédito.
+  Transferência de aprendizado na estimação da probabilidade de inadimplência e seus efeitos na mensuração da perda esperada de crédito
 botao_explorar: Explorar a proposta
 botao_apresentar: Iniciar apresentação
 
-# Rótulos que giram em volta do símbolo; os de "destaques" saem em vermelho.
-orbita_interna: [PD 12m, Calibração, ECL]
-orbita_externa: [DGP, R0–R4, Monte Carlo, SCR.data, Doc. 3040]
+orbita_interna: [PD 12m, Calibração, Perda]
+orbita_externa: [Origem, Destino, Monte Carlo, SCR.data, Risco]
 destaques: [PD 12m, Monte Carlo]
 
 numeros:
+- valor: 12 meses
+  texto: para observar o primeiro atraso superior a 90 dias
 - valor: 5
-  texto: regimes de estimação comparados (R0–R4)
-- valor: 5
-  texto: famílias de mecanismos geradores (L, N, C, R, T)
+  texto: tamanhos de histórico local, de 0 a 3.000 contratos
+- valor: 8
+  texto: condições de comparação entre carteiras
 - valor: 4 + 1
-  texto: hipóteses H1–H4 e desdobramento contábil C1
-- valor: 12 m
-  texto: horizonte principal da PD de primeiro evento
-- valor: 0
-  texto: microdados reais de instituições utilizados
+  texto: hipóteses sobre a PD e um desdobramento contábil
+- valor: 2
+  texto: pilotos exploratórios concluídos
 
 aviso: |
-  **Estado em 15/11/2026.** Proposta para discussão com a orientação. Não há simulador implementado, piloto ou resultado. A lacuna de literatura é candidata e a mini revisão sistemática ainda não foi executada. As demonstrações interativas desta página são didáticas e não antecipam resultados. [§ Situação, §11](Proposta v5, cabeçalho e seção 11)
+  **Proposta para discussão com a orientação.** Os dois pilotos ajudaram a definir as comparações. A seção 7 permite explorar os resultados preliminares do segundo piloto. A etapa confirmatória usará novas carteiras simuladas.
 
 rodape_esquerda: Mestrado em Controladoria e Contabilidade · linha Informações para Usuários Externos
 rodape_direita: Textos e apresentação sob CC BY 4.0

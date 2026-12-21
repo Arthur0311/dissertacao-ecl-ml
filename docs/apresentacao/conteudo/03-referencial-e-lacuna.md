@@ -1,36 +1,35 @@
 ---
-titulo: Referencial e lacuna
-descricao: Tipos de heterogeneidade, calibração e a lacuna candidata, ainda a confirmar pela mini revisão
+titulo: Referencial e contribuição
+descricao: Três mudanças entre carteiras, a calibração das previsões e os estudos mais próximos
 icone: book
 ---
 
-## Três heterogeneidades
-### Três formas de duas carteiras serem diferentes
+## Diferenças entre carteiras
+### O que pode mudar da origem para o destino?
 
-A proposta separa a heterogeneidade em três componentes [§3.2], que correspondem à taxonomia de mudança de distribuição da literatura [@moreno2012]. <span style="color:var(--blue);font-weight:600">Origem</span> em azul, <span style="color:var(--accent);font-weight:600">destino</span> em vermelho. {.lead2}
+As curvas ilustram o risco na <span style="color:var(--blue);font-weight:600">origem</span> e no <span style="color:var(--accent);font-weight:600">destino</span>. A referência para as três comparações será o caso em que as carteiras têm a mesma composição e a mesma relação de risco. [§5.3] {.lead2}
 
 ```componente heterogeneidades
-- titulo: Taxa-base
-  termo: prior shift
+- titulo: Nível
+  termo: intercepto
   texto: |
-    Mesma relação entre atributo e risco, em outro nível. A curva sobe ou desce inteira.
+    O risco aumenta para todos os perfis, preservando a ordem dos clientes. A diferença é constante na escala do logito.
 - titulo: Composição
-  termo: covariate shift
+  termo: perfis
   texto: |
-    A mesma curva de risco, mas o destino concentra tomadores em outra região do atributo.
-- titulo: Relação condicional
-  termo: concept shift
+    O destino recebe mais clientes de certos perfis. O risco de cada perfil se mantém. As áreas coloridas indicam as distribuições dos clientes.
+- titulo: Estrutura
+  termo: efeitos
   texto: |
-    O mesmo atributo tem efeito diferente sobre o risco no destino. A curva muda de forma.
+    A relação entre um atributo e o risco muda. No teste de estresse, grupos de empresas trocam de posição na ordem de risco.
 ```
 
 ::: porque +
-**Por que separar os três?**
-Porque o remédio depende do tipo. A correção de intercepto trata diferenças de taxa-base. A reponderação por importância corrige diferenças de composição, mas supõe relação condicional estável e suporte comum [@shimodaira2000], e pesos extremos aumentam a variância [@sugiyama2007]. Diferenças na relação condicional podem provocar transferência negativa [@panyang2010].
+**Por que separar essas mudanças?** Corrigir o nível pode resolver um deslocamento geral. Se a ordem estiver errada, será necessário rever como as características entram no modelo. [@beque2017; @vergouwe2017]
 :::
 
 ## Calibração
-### Calibração: a probabilidade prevista corresponde ao risco?
+### As probabilidades previstas correspondem ao risco?
 
 ::: colunas 2
 ::: grupo
@@ -46,40 +45,34 @@ Calibração é a concordância entre probabilidades previstas e riscos efetivos
   <p class="small muted" id="calMsg" style="margin:0"></p>
 </div>
 
-Curva: risco = logit⁻¹(a + b · logit(p̂)). A calibração perfeita é a = 0 e b = 1. Ilustração matemática da definição, sem dados. {.small .muted style="margin-top:8px"}
+A diagonal representa a calibração perfeita. Experimente alterar o intercepto mantendo a inclinação em 1. A ordem das previsões permanece a mesma. {.small .muted style="margin-top:8px"}
 :::
 :::
 
 ::: porque
-**Por que calibração e não só discriminação?**
-A perda esperada usa o **valor** da probabilidade, não apenas a ordenação dos contratos. Um modelo que ordena bem e erra o nível distorce o montante estimado. A proposta preserva as distinções entre calibração média, inclinação, discriminação e pontuação probabilística [§3.2] [@vancalster2019].
+**Por que a ordenação pode enganar?** Um modelo que prevê 2% e 6% para dois grupos ainda os ordenará corretamente se os riscos forem 4% e 12%. A perda estimada, porém, ficará pela metade para saldos e frações de perda iguais. [§2.3]
 :::
 
-## Lacuna candidata
-### Lacuna candidata, em três eixos combinados
+## Contribuição em exame
+### O que os estudos mais próximos deixam em aberto?
+
+A triagem inicial reuniu **204 estudos** da Web of Science. A leitura dirigida de cinco trabalhos, incluindo textos da busca complementar, ajudou a delimitar a contribuição pretendida. [§2.4] {.lead2}
 
 ::: colunas 3
 ::: caixa +
-[selo a: Eixo a]
-#### Fronteira de utilidade
-Onde a transferência deixa de ajudar, segundo a disponibilidade de eventos e a diferença entre populações.
+#### Transferência
+Trabalhos sobre crédito e recuperação examinam adaptação, calibração e escassez de dados no destino. A recuperação é um desfecho posterior ao atraso. [@suryanto2022; @did2024; @gerling2026]
 :::
-
 ::: caixa +
-[selo a: Eixo b]
-#### Estabilidade da fronteira
-Entre mecanismos geradores distintos e sob avaliação de calibração, além de discriminação.
+#### Composição do risco
+Uma taxa agregada estável pode ocultar mudanças na distribuição da inadimplência entre grupos. [@tolikas2026]
 :::
-
 ::: caixa +
-[selo a: Eixo c]
-#### Repercussão monetária
-Do erro de PD em uma medida sintética de perda esperada, sob condições conhecidas.
+#### Exposição
+No Brier ponderado pela exposição, erros de sinais opostos contribuem para a soma dos quadrados. Na estimativa monetária, eles podem se compensar. [@qu2026]
 :::
 :::
-
-Antecedentes necessários: [@kiefer2009; @blumke2020; @suryanto2022] [§3.4] {.small .muted style="margin-top:10px"}
 
 ::: limite +
-**A lacuna não está demonstrada.** A mini revisão sistematizada (consultas Q0–Q6 na Web of Science) está estruturada e **não foi executada**. Se houver estudos com a mesma combinação, a contribuição será reclassificada como replicação, extensão metodológica ou aplicação em condições calibradas com dados brasileiros [§3.4, §11].
+Nos cinco trabalhos examinados, não se encontrou o relato conjunto da qualidade da PD, das duas direções de discordância monetária e da frequência de ajustes inviáveis nos mesmos contratos. Essa é a contribuição a investigar. A revisão seguirá aberta a novos antecedentes.
 :::

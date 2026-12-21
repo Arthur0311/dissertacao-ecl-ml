@@ -1,123 +1,100 @@
 ---
 titulo: Validade e execução
-descricao: Ameaças à validade, cronograma, entregas, contingência e decisões pendentes
+descricao: O que os pilotos permitiram decidir, o cronograma e as questões para a orientação
 icone: shield
 ---
 
 ## Validade
-### Validade: o que o desenho garante e o que não garante
+### Até onde os resultados poderão ser generalizados?
 
-::: colunas 4
+::: colunas 2
 ::: caixa +
-[selo g: Interna]
-Deriva do controle experimental, da geração transparente, dos contrastes pareados e da verdade conhecida. Ameaças: falhas de código, vazamento temporal e escolha retrospectiva de cenários.
+#### O que a simulação permite
+- Comparar os métodos nos mesmos contratos, conhecendo a PD usada para gerar cada atraso.
+- Identificar a perda causada por uma inversão da ordem de risco, mesmo com a média preservada.
+- Examinar separadamente as falhas de ajuste e o desempenho entre os pares disponíveis.
 :::
-
 ::: caixa +
-[selo y: De construto]
-Instituições virtuais não reproduzem políticas de crédito, seleção, cobrança, renegociação e governança reais. Reduzir a amostra não equivale a início de operação.
-:::
-
-::: caixa +
-[selo a: Externa]
-Calibrar com agregados do SCR não valida relações individuais de risco nem o desempenho em instituições reais. A inferência é condicional aos DGPs estudados.
-:::
-
-::: caixa +
-[selo b: Robustez]
-Repetir conclusões sob DGP linear e não linear, heterogeneidade de composição e condicional, diferentes frequências do evento e ausência de eventos.
+#### O que ficará em aberto
+- Oito perfis limitam a variedade de relações que o modelo pode aprender.
+- Os saldos agregados admitem diferentes distribuições de contratos.
+- A inversão completa é um teste de estresse. Sua frequência em carteiras reais é desconhecida. [§5.3, §5.5]
 :::
 :::
 
-[§6.12] {.small .muted style="margin-top:8px"}
-
-::: porque +
-**Por que tratar validade externa como etapa separada?**
-Conclusões de simulação valem para os mecanismos geradores considerados [@morris2019]. Se surgirem dados reais autorizados, sua aplicação será validação externa complementar, com protocolo próprio e sem rever as hipóteses confirmatórias [§6.12, §8.2].
+::: limite +
+Uma extensão com dados institucionais dependerá de acesso autorizado e de proteção dos registros. Separar tomadores e datas permitirá reservar períodos posteriores para teste. Reamostrar uma única instituição ainda limita a generalização entre bancos. [@schreck2024; @sigilo; @lgpd] [§10]
 :::
 
 ## Cronograma
-### Cronograma indicativo de 12 meses
+### Como organizar os doze meses de pesquisa
 
 ```componente cronograma
 - de: 1
   ate: 2
-  tarefa: Revisão de literatura; recorte de eventos; indicadores SCR.data
+  tarefa: Atualizar buscas e aprofundar a leitura dos antecedentes
 - de: 2
   ate: 3
-  tarefa: Dicionário inspirado no 3040; DGP piloto; coerência
+  tarefa: Verificar acesso e maturação dos registros institucionais
 - de: 3
   ate: 4
-  tarefa: Calibração agregada; cenários confirmatórios
+  tarefa: Registrar protocolo, sementes, precisão e orçamento
 - de: 4
-  ate: 5
-  tarefa: Modelos locais, agrupados, transferidos, recalibrados
-- de: 5
-  ate: 7
-  tarefa: Simulações confirmatórias; precisão de Monte Carlo
-- de: 7
+  ate: 6
+  tarefa: Executar as comparações confirmatórias
+- de: 6
   ate: 8
-  tarefa: Sensibilidades, zero eventos, custos
+  tarefa: Examinar sensibilidades e, se viável, regras de escolha
 - de: 8
   ate: 9
-  tarefa: ECL sintética; fronteira; regra de seleção
+  tarefa: Decompor os erros e discutir os efeitos contábeis
 - de: 9
-  ate: 10
-  tarefa: Inferência e relatório de limites de validade
-- de: 10
   ate: 12
-  tarefa: Redação, orientação e revisão final
+  tarefa: Redigir, revisar e preparar o material de reprodução
 ```
 
-Os prazos pressupõem aprovação do piloto nos quatro primeiros meses. Se a simulação longitudinal completa exceder os recursos, o núcleo mínimo será um DGP de evento em horizonte fixo, relatado como redução de escopo [§10.2]. O roteiro é técnico e não fixa a data de defesa. {.small .muted style="margin-top:10px"}
+Cronograma indicativo. A etapa principal poderá prosseguir independentemente da extensão institucional. [§10] {.small .muted style="margin-top:10px"}
 
-## Entregas e contingência
-### Entregas científicas e plano de contingência
+## Viabilidade
+### Do ensaio de execução ao experimento confirmatório
 
 ::: colunas 2
-::: caixa
-#### Oito entregas
-<ol style="font-size:14px"><li data-step>Revisão sistematizada e protocolo ADEMP.</li><li data-step>Dicionário sintético inspirado no 3040.</li><li data-step>Gerador longitudinal reproduzível.</li><li data-step>Relatório de calibração frente ao SCR.data.</li><li data-step>Comparação de regimes e algoritmos, com erros de Monte Carlo.</li><li data-step>Mapas de transferência negativa, fronteiras e regra de seleção.</li><li data-step>Repercussão monetária do erro de PD.</li><li data-step>Relatório de validade e de ausência de validação externa automática.</li></ol>
-
-[§10.1] {.small .muted}
-:::
-
-::: grupo
 ::: caixa +
-[selo g: Plano principal]
-Dados inteiramente sintéticos, com plausibilidade agregada verificada; conclusões condicionais aos DGPs.
+[selo g: Realizado]
+#### 32 blocos em 25,91 segundos
+No ensaio de custo, 1.594 das 1.760 tentativas produziram previsões. Em 160 casos faltavam contratos locais por construção. Em seis, observou-se apenas uma classe.
 :::
-
-::: caixa + {style="margin-top:10px"}
-[selo y: Extensão opcional]
-Parte dos regimes em base pública de microdados de crédito legalmente utilizável; não comprova aderência ao mercado brasileiro se for de outra jurisdição.
-:::
-
-::: caixa + {style="margin-top:10px"}
-[selo b: Extensão externa posterior]
-Acesso autorizado a carteiras reais, em avaliação totalmente separada.
-:::
-
-A dissertação segue executável no plano principal sem as extensões [§8.2]. {.small .muted style="margin-top:8px"}
+::: caixa +
+[selo b: Planejado]
+#### 48.000 blocos independentes
+Onze estratégias e cinco históricos por bloco resultarão em 2.640.000 tentativas. As duas versões da logística exigirão 48.000 avaliações adicionais para a comparação das interações sob igualdade.
 :::
 :::
 
-## Decisões pendentes
-### Oito decisões pendentes, anteriores aos experimentos confirmatórios
-
-::: conferir
-- **Revisão da lacuna.** Verificar se há estudos com desenho equivalente. {+}
-- **Agregados do SCR.data.** Séries, intervalos e segmentos comparáveis. {+}
-- **Versão do 3040.** Data-base de referência e dicionário congelado. {+}
-- **DGPs e parâmetros.** Hipóteses identificáveis, parcialmente identificáveis e arbitradas. {+}
-- **Escopo temporal.** Horizonte fixo ou trajetórias mensais completas. {+}
-- **Precisão.** Replicações, eventos e faixas de adequação por piloto. {+}
-- **Contribuição contábil.** Aproximação estática ou também fluxos descontados. {+}
-- **Limite de generalização.** Resultados não valem como evidência para instituições reais. {+}
+::: porque +
+**O que cabe nessa estimativa?** Mantido o ritmo observado, o núcleo exigiria cerca de 10,8 horas em sequência. O cálculo exclui gravação final, controles e análises complementares. As repetições terão quantidade fixa, sem substituir os blocos em que um método falhar. [§7.6]
 :::
 
-[§11] {.small .muted style="margin-top:10px"}
+## Discussão com a orientação
+### Três decisões para a próxima etapa
+
+::: colunas 3
+::: caixa +
+#### Flexibilidade
+Manter H4 como teste do ajuste local e tratar os quatro efeitos relativos da inclusão de interações como estimativas planejadas é suficiente para responder à pergunta? [§5.6]
+:::
+::: caixa +
+#### Repercussão contábil
+A escolha de 250 contratos como referência está adequada, considerando a disponibilidade de todos os pares no piloto e as falhas observadas com 50 contratos? [§7.4]
+:::
+::: caixa +
+#### Escopo
+Convém reservar a escolha automática por nível de acesso e a avaliação institucional para extensões, priorizando a comparação de PD e do erro em reais? [§10]
+:::
+:::
 
 ::: limite +
-**Parecer de viabilidade da própria proposta.** A viabilidade deve ser comprovada por um piloto anterior à execução confirmatória. A aplicação comercial posterior exigiria dados legítimos da instituição, validação externa e governança, fora do objeto da dissertação [§10.3, §11].
+O protocolo confirmatório ainda será registrado. A proposta detalha as hipóteses e os critérios de decisão. O relatório documenta os dados públicos, os pilotos e os ensaios de sensibilidade.
 :::
+
+<div class="cta" style="margin-top:16px"><a class="btn pri" target="_blank" rel="noopener" href="proposta/v7.6/proposta.pdf">Proposta · PDF</a><a class="btn" target="_blank" rel="noopener" href="investigacao/v7.6/relatorio.pdf">Relatório · PDF</a></div>

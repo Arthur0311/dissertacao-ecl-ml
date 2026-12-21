@@ -161,7 +161,7 @@ body.present .slide.cur.wide .apa{overflow:auto;min-height:0;flex:1}
 #graph line{stroke:var(--border2);stroke-width:1;transition:stroke .2s,opacity .2s}#graph .nd{cursor:pointer;transition:opacity .2s}
 #graph .nd circle{stroke:var(--bg);stroke-width:2;transition:r .2s}#graph .nd text{font-size:10.5px;pointer-events:none;fill:var(--text)}
 #graph .hub circle{fill:var(--text)}#graph .hub text{font-size:12px;font-weight:600}
-#graph .v5 circle{fill:var(--accent)}#graph .nm circle{fill:var(--amber)}#graph .ex circle{fill:var(--blue)}
+#graph .lit circle{fill:var(--accent)}#graph .nm circle{fill:var(--amber)}#graph .ex circle{fill:var(--blue)}
 #graph.dim .nd:not(.hi){opacity:.18}#graph.dim line:not(.hi){opacity:.1}#graph line.hi{stroke:var(--accent);stroke-width:1.6}
 .gd{border:1px solid var(--border);border-radius:14px;padding:16px;font-size:13.5px;background:var(--bg);max-height:650px;overflow:auto}
 .gcol{min-width:0;display:flex;flex-direction:column;gap:10px}.gbox{position:relative}
@@ -242,3 +242,75 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--border2);borde
 @media (max-width:560px){.cards,.g3,.g4,.g5{grid-template-columns:1fr}.top{padding:10px 14px}main{padding:0 16px 60px}.btn .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.draw{stroke-dashoffset:0}.slide{opacity:1;transform:none}}
 @media print{.top,#pbar,.nav2,.cta,.readbar{display:none!important}.view{display:block!important}.slide{opacity:1!important;transform:none!important;break-inside:avoid}}
+
+/* Acesso aos documentos e filtros do piloto, com os controles da apresentação. */
+.cta a.btn{text-decoration:none;color:var(--text)}
+.cta a.pri{color:#fff}
+#piloto{align-content:start;gap:15px}
+#piloto label{align-items:center}
+#piloto select{max-width:100%;width:175px}
+#piloto p{margin:0}
+#piloto .btn{justify-self:start}
+@media(max-width:600px){
+  #piloto label{grid-template-columns:minmax(0,1fr) auto}
+  #piloto select{width:135px}
+  .tile{min-width:0}
+  .tile b{font-size:20px}
+  .cover .cta{display:grid;grid-template-columns:1fr 1fr}
+  .cover .cta .btn{justify-content:center;padding:9px 6px}
+}
+
+/* As tarefas continuam legíveis mesmo quando a barra cobre poucos meses. */
+.grow{grid-template-columns:44px repeat(12,minmax(0,1fr));row-gap:4px}
+.gbar{grid-row:1;padding:0;height:12px}
+.grow .tarefa{grid-column:2/-1;font-size:13px;margin-bottom:6px}
+.gtrack{min-width:0}
+.gdots{top:auto;bottom:calc(100% - 26px)}
+.gdots i{width:6px;height:6px}
+.g2>*,.g3>*,.g4>*,.g5>*,.g2 .ctl label,.g2 select,.tw{min-width:0}
+.g2 select{max-width:100%}
+@media(max-width:600px){
+  .top{gap:6px;padding:10px}
+  .top .btn.ghost{padding:7px 9px}
+  .g2,.gw,.g3,.g4,.g5{grid-template-columns:minmax(0,1fr)}
+  .g2 .f{overflow-wrap:anywhere;white-space:normal}
+  .ctl select{font-size:13px}
+  #eW{width:100%}
+  .gtl{padding:8px;gap:6px}
+  #gPlay{min-width:0;font-size:12px;padding:7px 6px}
+  #gq{min-width:0;max-width:100%}
+  .gd,.apa{overflow-wrap:anywhere}
+  .slide{overflow-wrap:break-word}
+  body.present #pbar{padding:7px 6px;gap:3px}
+  body.present #pbar .btn{padding:7px}
+  #pcnt{white-space:nowrap}
+  #plab{min-width:0;flex:1}
+  body.present .slide.cur,body.present .slide.cur.wide{
+    display:block;top:10px;left:10px;width:calc(100vw - 20px);height:auto;max-height:calc(100dvh - 76px);
+    min-height:0;transform:none;padding:20px 14px;overflow:auto;overscroll-behavior:contain;
+  }
+  body.present .slide.cur.divider{top:40%;transform:translateY(-50%)}
+  body.present .slide.cur.divider h2{font-size:36px}
+  body.present .slide.cur.divider p{font-size:18px}
+  body.present .slide.cur.cover .orbit{width:min(72vw,300px)}
+  body.present .slide.cur.wide .gw{display:block}
+  body.present .slide.cur.wide #graph{flex:none;height:55dvh;min-height:310px}
+  body.present .slide.cur.wide .gd{margin-top:12px}
+}
+@media(max-width:380px){
+  .cover h1{font-size:30px}
+  .sat{width:70px;margin-left:-35px}
+  .sat span{font-size:10px}
+  .cover .cta .btn{font-size:12.5px}
+  .brand b{font-size:16px}
+  #piloto label{display:flex;flex-wrap:wrap}
+  #piloto select{width:100%}
+}
+
+@media(max-width:600px){
+  .ghint{white-space:normal;text-align:center;width:85%}
+  .gtl{grid-template-columns:minmax(0,1fr) auto}
+  #gYo{min-width:52px;font-size:19px}
+  #tBars text,#tStrip text{font-size:15px}
+  #tBars text[text-anchor=end]{font-size:13px}
+}
