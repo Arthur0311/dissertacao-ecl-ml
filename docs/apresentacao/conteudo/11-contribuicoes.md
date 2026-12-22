@@ -1,10 +1,10 @@
 ---
 titulo: Contribuições esperadas e discussão
-descricao: O que a dissertação poderá oferecer e quais decisões dependem da orientação
+descricao: Como os resultados poderão orientar a avaliação de uma estimativa de perda
 icone: target
 ---
 
-## Resultado esperado {.essencial}
+## Resultado esperado
 ### O que se pretende entregar ao final da dissertação?
 
 ::: colunas 2
@@ -24,7 +24,7 @@ A análise mostrará com que frequência o método mais preciso por contrato tam
 
 <details><summary>Por que deixar a escolha automática para uma extensão?</summary><p>No piloto, a vantagem média da seleção automática foi de 0,006129 em relação ao modelo externo sem correção. Caiu para 0,000500 diante de uma alternativa que adaptava os coeficientes e, se o ajuste falhasse, usava o modelo externo. Algumas escolhas ainda exigiam acesso a registros individuais. Uma regra aplicável precisaria respeitar, desde o treinamento, a informação disponível em cada instituição (proposta, §9.6).</p></details>
 
-## Discussão com a orientação {.essencial}
+## Discussão com a orientação
 ### Três decisões para a próxima etapa
 
 ::: colunas 3

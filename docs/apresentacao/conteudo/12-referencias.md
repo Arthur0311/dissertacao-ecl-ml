@@ -1,6 +1,6 @@
 ---
 titulo: Fundamentação e referências
-descricao: As razões das escolhas metodológicas e as obras citadas ao longo da apresentação
+descricao: As escolhas metodológicas e as obras que as sustentam
 icone: network
 ---
 
@@ -33,7 +33,7 @@ icone: network
 As marcas § indicam as seções do PDF da proposta. As citações abrem as referências externas. Os números dos pilotos são cálculos da investigação exploratória.
 :::
 
-## Grafo de referências {.largo .essencial}
+## Grafo de referências {.largo}
 ### Grafo interativo das referências
 
 Escolha um tema para localizar os estudos ou abra a lista em formato APA. As marcas § ao longo do texto remetem às seções da proposta em PDF. {.small .muted}

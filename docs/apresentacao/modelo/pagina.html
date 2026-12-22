@@ -8,9 +8,6 @@
   <button class="brand" id="homeBtn" aria-label="Voltar à visão geral"><span class="logo">PD</span><b>Dissertação</b></button>
   <span class="crumb" id="crumb">/ Proposta v7.6</span>
   <span class="sp"></span>
-  <select class="btn pathChoice" id="pathChoice" aria-label="Percurso de leitura" title="Trocar percurso nesta seção">
-    <option value="essencial">Essencial</option><option value="completa">Completa</option>
-  </select>
   <button class="btn ghost" id="tocBtn" title="Sumário (S)" aria-controls="toc"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lbl">Sumário</span></button>
   <button class="btn ghost" id="themeBtn" aria-label="Alternar tema claro e escuro" title="Tema (T)"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <button class="btn pri" id="presentBtn" title="Modo apresentação (P)"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg><span class="lbl">Apresentar</span></button>
@@ -25,9 +22,6 @@
 <div id="tocBg"></div>
 <nav id="toc" aria-label="Sumário" aria-hidden="true">
   <div class="toch"><b>Sumário</b><span class="small muted" id="tocCnt"></span><span class="sp"></span><button class="btn ghost" id="tocX" aria-label="Fechar o sumário"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
-  <label class="tocPath">Percurso de leitura <select class="btn pathChoice">
-    <option value="essencial">Essencial</option><option value="completa">Completa</option>
-  </select></label>
   <input type="search" id="tocQ" placeholder="Filtrar seções e blocos" aria-label="Filtrar o sumário">
   <ol id="tocL"></ol>
   <div class="tocf"><kbd>S</kbd> abre e fecha · <kbd>↑</kbd> <kbd>↓</kbd> percorrem · <kbd>Enter</kbd> vai · <kbd>Esc</kbd> fecha</div>
