@@ -626,7 +626,7 @@ def capa_md(linhas: list[tuple[int, str]], arq: str) -> str:
     conv = Conversor(arq)
     d = ler_yaml(linhas, conv.erro)
     n = linhas[0][0] if linhas else 1
-    _exige(conv, n, d, ["selo", "titulo", "subtitulo", "botao_explorar", "botao_completo", "orbita_interna",
+    _exige(conv, n, d, ["selo", "titulo", "subtitulo", "botao_explorar", "orbita_interna",
                         "orbita_externa", "numeros", "aviso", "rodape_esquerda", "rodape_direita"], "capa")
     quentes = d.get("destaques") or []
 
@@ -645,7 +645,6 @@ def capa_md(linhas: list[tuple[int, str]], arq: str) -> str:
         "selo": _in(d["selo"]),
         "titulo": re.sub(r"<i>(.*?)</i>", r'<em class="a">\1</em>', _in(d["titulo"])),
         "subtitulo": _in(d["subtitulo"]), "botao_explorar": _in(d["botao_explorar"]),
-        "botao_completo": _in(d["botao_completo"]),
         "orbita_interna": orbita(d["orbita_interna"], 10, 25), "orbita_externa": orbita(d["orbita_externa"], 40, 44),
         "numeros": "".join(f'\n      <div class="stat"><b>{_in(it["valor"])}</b><span>{_in(it["texto"])}</span></div>' for it in nums) + "\n    ",
         "aviso": _in(d["aviso"]), "rodape_esquerda": _in(d["rodape_esquerda"]), "rodape_direita": _in(d["rodape_direita"]),
@@ -676,11 +675,9 @@ def secao_md(texto: str, arq: str, numero: int, dados: dict | None = None) -> st
         raise ErroConteudo(f"{arq}: nenhum bloco '## '")
     vistos = set()
     corpo = []
-    essenciais = 0
     for n, nome, ls in slides:
         nome = re.sub(r"\{\s*largo\s*", "{.largo ", nome).replace("{.largo }", "{.largo}")
         nome, cl, ex, ps = atributos(nome)
-        essenciais += int("essencial" in cl)
         if nome in vistos:
             raise ErroConteudo(f"{arq}:{n}: bloco '{nome}' repetido")
         vistos.add(nome)
@@ -694,8 +691,6 @@ def secao_md(texto: str, arq: str, numero: int, dados: dict | None = None) -> st
             resto = ls[prim[0] + 1:]
         corpo.append("  " + abre("article", classes, ex, False) + f"\n    <h3>{inline(tit)}</h3>\n    "
                      + conv.blocos(resto) + "\n  </article>\n")
-    if not essenciais:
-        raise ErroConteudo(f"{arq}: falta um bloco comum aos dois percursos com {{.essencial}}")
     a = (f'<!-- ================= {numero} ================= -->\n'
          f'<section class="view" data-title="{html.escape(meta["titulo"], quote=True)}" '
          f'data-desc="{html.escape(meta["descricao"], quote=True)}" data-ic="{meta["icone"]}">\n')

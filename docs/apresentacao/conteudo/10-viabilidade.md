@@ -1,10 +1,10 @@
 ---
-titulo: Limitações, viabilidade e cronograma
-descricao: Quais conclusões serão possíveis e o que cabe nos doze meses de pesquisa
+titulo: Viabilidade e limites
+descricao: O que a simulação poderá demonstrar e como a pesquisa será executada
 icone: shield
 ---
 
-## Validade {.essencial}
+## Validade
 ### Até onde os resultados poderão ser generalizados?
 
 ::: colunas 2
@@ -23,7 +23,7 @@ icone: shield
 :::
 
 ::: limite +
-A etapa principal prevê 6.000 repetições por condição, 48.000 ao todo. O ensaio de custo sugere cerca de 10,8 horas de processamento para o núcleo das comparações, sem as análises adicionais. [§7.6]
+A etapa principal poderá ser concluída com dados públicos e simulações.
 
 Uma extensão com dados institucionais dependerá de acesso autorizado e de proteção dos registros. Separar tomadores e datas permitirá reservar períodos posteriores para teste. Reamostrar uma única instituição ainda limita a generalização entre bancos. [@schreck2024; @sigilo; @lgpd] [§10]
 :::
@@ -48,7 +48,7 @@ Quatro estratégias (R1 a R4) serão avaliadas com dois algoritmos cada. Somadas
 **O que cabe nessa estimativa?** Mantido o ritmo observado, o núcleo exigiria cerca de 10,8 horas em sequência. O cálculo exclui gravação final, controles e análises complementares. As repetições terão quantidade fixa, sem substituir os blocos em que um método falhar. [§7.6]
 :::
 
-## Cronograma {.essencial}
+## Cronograma
 ### Como organizar os doze meses de pesquisa
 
 ```componente cronograma

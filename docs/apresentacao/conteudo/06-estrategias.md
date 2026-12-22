@@ -1,25 +1,25 @@
 ---
-titulo: Estratégias de estimação
-descricao: O que se pode fazer com uma taxa média, com previsões individuais ou com os registros da origem
+titulo: Como estimar o risco na nova carteira
+descricao: Que informações a instituição B precisa ter para aplicar, corrigir ou adaptar o modelo de A?
 icone: sliders
 ---
 
-## Três alternativas {.essencial}
+## Três alternativas
 ### O que a instituição B pode fazer com a previsão de A?
 
 ::: colunas 3
 ::: caixa +
-[selo b: R1 · Local]
-#### Aprender sozinha
+[selo b: Local · R1]
+#### Usar o histórico de B
 B estima o risco usando apenas os resultados dos próprios contratos. Essa será a referência para avaliar se a experiência de A acrescenta informação útil.
 :::
 ::: caixa +
-[selo a: R3 · Direta]
+[selo a: Transferência direta · R3]
 #### Aplicar a previsão de A
 B mantém a probabilidade que A atribuiu a cada cliente. Pode fazer isso antes mesmo de observar os primeiros atrasos locais.
 :::
 ::: caixa +
-[selo g: R4 · Recalibração]
+[selo g: Recalibração · R4]
 #### Corrigir o nível
 Se as previsões de A forem sistematicamente baixas em B, o histórico local poderá elevar as probabilidades. A ordem dos clientes, do menor para o maior risco, continuará a mesma.
 :::
@@ -31,10 +31,10 @@ Se as previsões de A forem sistematicamente baixas em B, o histórico local pod
 
 <details><summary>Como decidir quando faltam dados?</summary><p>Se B conhecer apenas a taxa média de A, poderá usá-la como referência inicial e atualizá-la à medida que observar os próprios contratos. Se tiver previsões individuais de A, poderá usá-las diretamente quando o ajuste local falhar. A pesquisa registrará os casos em que nenhuma alternativa estiver disponível.</p></details>
 
-<details><summary>O que significam os outros códigos do gráfico?</summary><p>R0 atribui a todos a taxa de atrasos da origem. R2 reúne os contratos individuais das duas instituições para ajustar um único modelo. Essa opção só existe se os registros forem compatíveis e puderem ser compartilhados.</p></details>
-
 ## Estratégias de estimação
-### O que a instituição precisa conhecer da origem?
+### O que muda quando B tem acesso a mais informações?
+
+Com uma taxa média, B já pode fazer uma estimativa inicial. Para reunir as duas amostras em um único modelo, precisará dos registros individuais. Selecione uma estratégia para ver quais dados ela exige. [§6]
 
 ```componente regimes
 marca: "[§6]"
@@ -106,12 +106,12 @@ itens:
 ```
 
 ## Flexibilidade
-### De onde pode vir a vantagem de um modelo?
+### Por que comparar a regressão logística com árvores de decisão?
 
 ::: colunas 2
 ::: caixa +
 #### Logística e árvores
-A logística aditiva estima efeitos separados no logito da PD. O *boosting* combina árvores e pode aprender interações sem que o analista as indique antecipadamente. A comparação também muda a forma de estimação e de regularização. [@friedman2001]
+A regressão de referência soma os efeitos do porte, do credor e do prazo. O *gradient boosting* combina árvores de decisão e pode aprender, por exemplo, que o efeito do prazo depende do porte. A comparação também muda a forma de estimação e de regularização. [@friedman2001]
 :::
 ::: caixa +
 #### A mesma logística com e sem interações

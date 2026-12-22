@@ -1,13 +1,13 @@
 ---
 titulo: Transferência de aprendizado
-descricao: Como aproveitar um modelo desenvolvido por outra instituição e quando rever suas previsões
+descricao: Como aproveitar a experiência de outra carteira e reconhecer os limites dessa escolha
 icone: sliders
 ---
 
-## O dilema {.essencial}
-### Até que ponto a experiência de outra carteira ajuda?
+## O dilema
+### O que a instituição B pode aprender com a instituição A?
 
-A instituição A acompanhou 4.000 contratos por um ano. A instituição B tem resultados de apenas 250. Usar em B o que se aprendeu em A é uma forma de **transferência de aprendizado**. Neste exemplo, A é a origem e B é o destino. [@suryanto2022] [§5.4]
+Imagine que a instituição A já acompanhou 4.000 contratos por um ano. A instituição B, que começou a emprestar há pouco, acompanhou apenas 250. Usar em B o que se aprendeu em A é uma forma de **transferência de aprendizado**. Neste exemplo, A é a origem e B é o destino. [@suryanto2022] [§5.4]
 
 ::: colunas 2
 ::: grupo
@@ -45,7 +45,7 @@ As curvas ilustram o risco na <span style="color:var(--blue);font-weight:600">or
 - titulo: Nível
   termo: intercepto
   texto: |
-    O risco aumenta para todos os perfis, preservando a ordem dos clientes. O aumento é constante na escala do logito, que transforma uma probabilidade p no logaritmo da razão p/(1 − p).
+    O risco aumenta para todos os perfis. Quem tinha risco maior antes da mudança continua no topo da classificação.
 - titulo: Composição
   termo: perfis
   texto: |
@@ -69,7 +69,7 @@ As curvas ilustram o risco na <span style="color:var(--blue);font-weight:600">or
 :::
 
 ::: grupo
-Calibração é a concordância entre probabilidades previstas e riscos efetivos. A literatura distingue calibração média, inclinação e curva de calibração, e mostra que boa discriminação não garante boa calibração [@vancalster2019].
+Se o modelo atribuir risco de 5% a um grupo de empresas, espera-se que, em média, cinco em cada cem entrem em atraso. Essa correspondência é chamada de **calibração**. [@vancalster2019]
 
 <div class="ctl box">
   <label>Intercepto de calibração (a)<output id="calAo"></output><input type="range" id="calA" min="-1.5" max="1.5" step="0.05" value="0"></label>
