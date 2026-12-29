@@ -1,6 +1,6 @@
 # 02 · Elaboração da proposta
 
-Comece pela [proposta v7.6](../docs/proposta/v7.6/proposta.pdf) e pela [bibliografia correspondente](../docs/proposta/v7.6/referencias.bib). Esses arquivos ficam junto ao site para preservar os links públicos. A [apresentação](../docs/apresentacao/README.md) oferece uma leitura guiada da investigação.
+Comece pela [proposta vigente v7.6.2](../docs/proposta/v7.6.2/proposta.pdf), pela [versão para orientação](../docs/proposta/v7.6.2/proposta-para-orientacao.pdf) e pela [bibliografia correspondente](../docs/proposta/v7.6.2/referencias.bib). Esses arquivos ficam junto ao site para preservar os links públicos. A [apresentação](../docs/apresentacao/README.md) oferece uma leitura guiada da v7.6, preservada como referência histórica.
 
 ## Como a proposta evoluiu
 

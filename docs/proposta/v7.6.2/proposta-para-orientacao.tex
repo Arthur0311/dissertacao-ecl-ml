@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,longtable,graphicx,microtype,geometry,hyperref,xcolor,csquotes}
+\usepackage[backend=biber,style=apa,natbib=true]{biblatex}
+\DeclareLanguageMapping{brazilian}{brazilian-apa}
+\DefineBibliographyStrings{brazilian}{jourarticle={Artigo}}
+\addbibresource{referencias.bib}
+\geometry{margin=2.65cm}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{1.2em}
+\renewcommand{\arraystretch}{1.18}
+\title{\textbf{Transferência de aprendizado na estimação da probabilidade de inadimplência e seus efeitos na mensuração da perda esperada de crédito}}
+\author{Proposta de dissertação --- versão 7.6.2\\PPG em Controladoria e Contabilidade, UFRGS\\Linha: Informações para Usuários Externos}
+\date{28 de dezembro de 2026 --- texto para discussão com a orientação}
+\usepackage{placeins}
+\setlength{\emergencystretch}{2em}
+\setcounter{biburlnumpenalty}{150}
+\setcounter{biburlucpenalty}{250}
+\setcounter{biburllcpenalty}{350}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\newcommand{\nota}[1]{\par\smallskip\begin{minipage}{\linewidth}\small\textit{Nota.} #1\end{minipage}}
+\AtBeginBibliography{\raggedright\setlength{\baselineskip}{12.5pt}\setlength{\bibitemsep}{1pt}}
+\hypersetup{pdftitle={Transferência de aprendizado na estimação da probabilidade de inadimplência},pdfsubject={Proposta de dissertação para discussão com a orientação, versão 7.6.2}}
+\DeclareBibliographyCategory{texto}
+\addtocategory{texto}{bcb2023,beque2017,blumke2020,caprioli2025,cmn2021,cpc2019,did2024,doc3040,friedman2001,gneiting2007,holm1979,kiefer2009,marins2013,morris2019,scr,scrmet,sgs,sidra,suryanto2022,vancalster2019,vergouwe2017,xia2022}
+\begin{document}
+\begingroup
+\linespread{1.07}\selectfont
+\maketitle
+\section{Como cheguei ao problema de pesquisa}
+
+Meu interesse pelo tema surgiu ao estudar como as instituições financeiras reconhecem, na contabilidade, as perdas que esperam ter com os empréstimos concedidos. Uma das informações que podem orientar essa estimativa é o histórico de pagamentos dos clientes. Comecei a me perguntar como uma instituição faz essa avaliação quando acaba de entrar em uma modalidade de crédito e ainda está formando esse histórico.
+
+Pensei, por exemplo, em uma financeira que passou a oferecer capital de giro em janeiro. Esse crédito ajuda a empresa a pagar fornecedores ou a manter suas atividades enquanto aguarda o recebimento das vendas. Em março, a financeira já conhece o valor e o prazo de cada operação, mas ainda sabe pouco sobre como esses clientes vão pagar suas parcelas. Mesmo que ninguém tenha acumulado mais de 90 dias de atraso, nenhum dos contratos teve tempo de chegar a essa situação.
+
+A financeira, porém, já precisa registrar uma provisão para as perdas esperadas. Para avaliar se o valor registrado é suficiente, ela precisa considerar a chance de os clientes deixarem de pagar, quanto estará em risco e quanto conseguirá recuperar se isso acontecer. A primeira dessas perguntas me pareceu especialmente difícil de responder com apenas dois meses de experiência.
+
+Essa dúvida me levou às instituições de menor porte dos segmentos S4 e S5 que adotam a metodologia simplificada. À primeira vista, os percentuais de provisão definidos pelo Banco Central conforme a carteira e a situação da operação poderiam resolver essa dificuldade. Mas duas financeiras podem aplicar o mesmo percentual e atender empresas com capacidades de pagamento bem diferentes. Cabe a cada uma avaliar se os valores apurados cobrem a perda que espera ter com suas operações \citep{cmn2021,bcb2023}.
+
+Uma possibilidade seria recorrer à experiência de quem já concede esse tipo de crédito. Mas o que a financeira poderia aproveitar dessa experiência? E quanto ela precisaria conhecer dos próprios clientes antes de confiar nas previsões feitas a partir de outra carteira?
+
+\clearpage
+\section{Da dúvida prática à questão de pesquisa}
+
+Volto ao exemplo da financeira. Suponha que, em outra carteira, cinco de cada cem contratos tenham ultrapassado 90 dias de atraso ao longo de um ano. A taxa de 5\% oferece uma primeira referência. Se eu a aplicar a todos os novos contratos, porém, uma microempresa com empréstimo de curto prazo receberá a mesma estimativa que uma empresa maior com dívida de prazo mais longo. Para distinguir esses riscos, preciso saber como o porte e o prazo se relacionam com os atrasos \citep{kiefer2009,blumke2020}.
+
+Por isso, escolhi estudar a \emph{probabilidade de inadimplência} (PD) de cada contrato. Nesta pesquisa, ela representa a chance de o atraso ultrapassar 90 dias pela primeira vez nos doze meses seguintes à previsão, antes da quitação. Escolhi um ano para comparar os modelos no mesmo horizonte. A regra de doze meses do primeiro estágio da Resolução CMN nº~4.966 não se aplica a quem adota a metodologia simplificada \citep[art.~51, \S~5º]{cmn2021}.
+
+Aproveitar em uma carteira o que um modelo aprendeu em outra é uma forma de \emph{transferência de aprendizado} \citep{suryanto2022}. Para avaliar se vale a pena fazer isso, preciso saber quanto a financeira consegue aprender com seus próprios dados e até que ponto as duas carteiras se parecem. As diferenças no perfil dos clientes e no risco de empresas semelhantes compõem o que chamo de \emph{heterogeneidade} entre as carteiras.
+
+Uma terceira dúvida diz respeito à \emph{flexibilidade} do modelo. E se o efeito do prazo sobre o risco variar conforme o porte da empresa? Um modelo mais flexível pode representar essa interação, mas, com poucos atrasos, também pode tomar uma coincidência por um padrão. Cheguei, assim, à seguinte questão de pesquisa.
+
+\begin{quote}\textbf{Como a disponibilidade de dados locais, a heterogeneidade entre carteiras e a flexibilidade dos modelos preditivos influenciam a qualidade das estimativas de probabilidade de inadimplência obtidas com e sem transferência de aprendizado?}\end{quote}
+
+\subsection*{Objetivos}
+Meu objetivo geral é avaliar em que condições a informação de outra carteira melhora a estimativa da PD. Para separar o efeito da quantidade de dados, das diferenças entre carteiras e da flexibilidade dos modelos, organizei a investigação em cinco objetivos específicos.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Construir carteiras simuladas que permitam variar a composição dos contratos e a relação entre suas características e o risco de inadimplência.
+\item Comparar as estimativas obtidas apenas com dados locais às que incorporam informações de outra carteira, conforme aumenta o número de contratos e de eventos observados.
+\item Identificar em que situações basta corrigir o nível das probabilidades externas e em quais é preciso rever o peso das características dos contratos.
+\item Verificar como a inclusão de interações afeta a precisão das probabilidades quando o modelo é estimado localmente e quando a instituição recalibra uma previsão externa.
+\item Medir como o valor dos contratos e a compensação dos erros de previsão afetam a estimativa da perda esperada de crédito.
+\end{enumerate}
+
+\clearpage
+\section{O que os dados brasileiros permitem investigar}
+
+Antes de escolher os modelos, procurei entender se seria possível acompanhar os empréstimos com as informações públicas do Banco Central. Escolhi o capital de giro com prazo definido porque, nesse recorte, posso comparar operações de empresas por porte, setor e faixa de prazo. Separei o crédito rotativo porque a possibilidade de voltar a usar o limite dificultaria a comparação das exposições \citep{doc3040,scrmet}.
+
+\subsection*{Por que a taxa publicada não responde à pergunta?}
+
+Em outubro de 2026, as operações com parcelas vencidas havia mais de 90 dias representavam 5,42\% do saldo no recorte de capital de giro examinado \citep{scr,scrmet}. A primeira dificuldade está na unidade de medida. Se apenas um entre dez contratos estiver em atraso e ele concentrar metade do dinheiro emprestado, teremos 10\% dos contratos e 50\% do saldo nessa condição. As duas porcentagens descrevem a mesma carteira.
+
+A segunda dificuldade é o tempo. Um contrato em atraso em outubro pode continuar em atraso em novembro e aparecer nas duas estatísticas. Para estimar uma PD, eu precisaria identificar os contratos elegíveis em uma data e acompanhar quais deles entraram nessa condição pela primeira vez no ano seguinte. Os dados públicos agregados ajudam a construir os perfis da carteira, mas deixam essa trajetória individual em aberto.
+
+\subsection*{O que aconteceu com a ideia de incluir a macroeconomia?}
+
+Também procurei saber se juros, inflação e atividade econômica ajudariam a antecipar mudanças na inadimplência. Para isso, usei uma regressão de série temporal, que relaciona a variação mensal da taxa nacional à sua variação anterior e a indicadores econômicos de meses anteriores. O teste mais simples foi comparar suas previsões com o que se obteria repetindo a taxa do último mês \citep{marins2013,sgs,sidra,scr}.
+
+Nas doze previsões de 2024, repetir a última taxa gerou erro menor. Um ano é pouco para concluir como a regressão se comportaria em outras fases do ciclo econômico. A limitação mais importante para esta proposta é outra. Mesmo uma boa previsão nacional deixaria em aberto quanto o risco mudou para cada empresa. Por isso, mantive essa análise como investigação preliminar e deixei os indicadores macroeconômicos fora do cálculo das PDs individuais.
+
+\subsection*{Por que recorrer à simulação?}
+
+Mesmo com acesso ao histórico de uma empresa, eu saberia se ela atrasou o pagamento. Continuaria sem saber se, um ano antes, uma previsão de 3\% era mais próxima do seu risco do que uma de 8\%. Na simulação posso definir esse risco, sortear o resultado e guardar a probabilidade original para avaliar os modelos. Essa vantagem tem um custo. As conclusões dependem das relações que eu escolher para gerar os atrasos \citep{morris2019}.
+
+\clearpage
+\section{Como pretendo comparar as alternativas}
+
+Imagine que a financeira já tenha acompanhado cinquenta contratos por um ano e nenhum deles tenha ultrapassado 90 dias de atraso. Agora há informação sobre o comportamento dos clientes. Ainda assim, seria precipitado atribuir risco zero a uma nova operação. Se os cinquenta contratos fossem independentes e cada um tivesse risco de 5\%, a chance de observar uma amostra inteira sem atrasos dessa duração seria de quase 8\%.
+
+\subsection*{Quanto peso dar à experiência externa?}
+
+Se conheço apenas a taxa de 5\% da outra carteira, posso começar por ela e revê-la à medida que chegam os resultados locais. Na \emph{atualização bayesiana}, preciso explicitar quanto peso atribuo à informação inicial \citep{blumke2020,caprioli2025}. Se lhe der o peso de cinquenta contratos, ela terá a mesma influência que os cinquenta contratos locais sem atrasos. A estimativa passará a 2,5\%. Esse peso é uma hipótese de trabalho. Vou variá-lo para saber quanto a conclusão depende da confiança depositada na origem.
+
+A carteira que fornece o modelo é a \emph{origem}. A carteira da financeira é o \emph{destino}. Posso usar as previsões do modelo externo diretamente ou corrigir seu nível geral com o histórico local. Essa segunda alternativa, a \emph{recalibração}, preserva a ordem de risco dos clientes. Se as microempresas forem as mais arriscadas na origem e as menos arriscadas no destino, essa correção conservará o erro de ordenação. Nesse caso, vale investigar o que se ganha ao rever também o peso das características \citep{beque2017,vergouwe2017}.
+
+\subsection*{Por que comparar regressão logística e árvores de decisão?}
+
+Para descobrir quanto a informação externa acrescenta, preciso de uma referência construída só com os contratos locais. Começo pela regressão logística porque observo dois resultados possíveis, a ocorrência ou a ausência do atraso, e quero estimar uma probabilidade. A regressão atribui pesos às características e converte a combinação delas em um número entre zero e um. Com poucos casos, um único atraso pode influenciar muito esses pesos. Por isso, vou usar a \emph{regularização}, que limita o tamanho dos pesos quando os dados oferecem pouco apoio para valores extremos.
+
+Uma árvore de decisão pode separar as empresas por porte e, dentro de um dos grupos, fazer uma nova divisão por prazo. O \emph{gradient boosting} ajusta árvores em sequência. Cada nova árvore procura corrigir parte dos erros que as anteriores deixaram \citep{friedman2001}. Escolhi esse método de aprendizado de máquina para verificar quando descobrir combinações de características nos dados compensa o risco de aprender padrões passageiros.
+
+Trocar de algoritmo muda várias coisas ao mesmo tempo. Para isolar o efeito de uma \emph{interação}, também vou comparar duas regressões logísticas. Em uma, o prazo entra com o mesmo peso no índice de risco de todas as empresas. Na outra, esse peso pode variar conforme o porte. Vou repetir a comparação com aprendizado local e com recalibração externa.
+
+\clearpage
+\section{Como vou saber se a transferência ajudou?}
+
+Para que a comparação seja justa, todos os métodos vão prever o risco dos mesmos contratos, separados daqueles que serviram para estimar os modelos. Em cada repetição, vou ampliar o histórico local de zero para 50, 250, 1.000 e 3.000 contratos. Os primeiros cinquenta continuam no grupo de 250 e assim por diante. Se eu trocasse a carteira inteira a cada aumento, seria mais difícil distinguir o efeito de acumular informação do efeito de mudar de clientes.
+
+\subsection*{O que vou mudar entre uma carteira e outra?}
+
+Vou partir de duas carteiras semelhantes. Em seguida, vou alterar uma condição por vez. Na primeira comparação, mudam as proporções dos perfis de empresas, mantendo o risco de cada perfil. Para dar conteúdo a essa diferença, usarei as composições estimadas para comércio e agropecuária. Na segunda, o risco sobe para todos os perfis, preservando sua ordem. Na terceira, alguns grupos trocam de posição, embora a PD média permaneça igual. Assim, posso investigar por que uma correção geral funciona em uma situação e falha em outra.
+
+Vou repetir as quatro situações com duas maneiras de gerar o risco, uma com efeitos separados e outra com interações. Chamo de \emph{mecanismo gerador de dados} o conjunto de regras que produz os contratos, atribui os riscos e sorteia os atrasos. No treinamento, os modelos só terão acesso às características e aos resultados observados. Vou guardar as probabilidades que geraram os atrasos para avaliar as previsões.
+
+\subsection*{O que considero uma boa previsão?}
+
+Se cinco em cada cem clientes atrasarem, um modelo que classifique todos como adimplentes acertará 95 de cada cem classificações. Para calcular uma perda esperada, faz diferença se o modelo atribuiu a esses clientes risco de 0,1\% ou de 5\%. Por isso, vou usar como medida principal a \emph{perda logarítmica esperada}. Trata-se de uma pontuação estatística que atinge seu menor valor quando a probabilidade prevista coincide com a que gerou o evento \citep{gneiting2007}. Também examinarei se o modelo ordena os clientes corretamente e se, entre contratos com previsão próxima de 5\%, a frequência de atraso se aproxima de 5\% \citep{vancalster2019}.
+
+Um único sorteio pode favorecer um método por acaso. Com base na variação observada nos pilotos, planejei 6.000 repetições independentes em cada uma das oito condições, totalizando 48.000. Essa simulação de Monte Carlo permitirá estimar a diferença média entre os métodos e indicar, por meio de intervalos de confiança, a incerteza dessa estimativa \citep{morris2019}.
+
+Tenho três expectativas sobre a transferência. A vantagem de recalibrar deve diminuir à medida que a financeira aprende com os próprios dados. A transferência direta pode prejudicar a previsão se a ordem dos riscos mudar. Se apenas o nível mudar, espero que a recalibração ajude. Vou testar cada hipótese nas duas formas de gerar o risco. Um sétimo teste examinará se, com mais dados, as árvores ganham terreno sobre a regressão principalmente quando há interações. Como são várias comparações, usarei o ajuste de Holm para limitar o risco de identificar por acaso uma diferença inexistente \citep{holm1979}.
+
+\clearpage
+\section{O que uma previsão melhor muda na contabilidade?}
+
+Até aqui, cada contrato teve o mesmo peso na avaliação da PD. Para estimar quanto a financeira espera perder, preciso saber também o valor exposto e a parcela que ela espera deixar de recuperar em caso de inadimplência. É nesse ponto que a escolha de um modelo de previsão se torna uma questão de mensuração contábil \citep{cpc2019}.
+
+Considere dois empréstimos de capital de giro. Para simplificar, suponha que, em caso de inadimplência, a financeira perca metade do saldo de cada contrato. Se a PD do primeiro for superestimada em dois pontos percentuais e a do segundo for subestimada na mesma medida, a média das duas previsões estará correta. O que acontece com a perda estimada?
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Operação & Saldo & Erro na PD & Efeito na perda estimada\\
+\midrule
+Primeira & R\$~10.000 & $+2$ p.p. & $+$R\$~100\\
+Segunda & R\$~100.000 & $-2$ p.p. & $-$R\$~1.000\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+No primeiro contrato, 2\% de R\$~10 mil correspondem a R\$~200. Como a perda no evento é de metade do saldo, o efeito é de R\$~100. No segundo, o mesmo erro de probabilidade incide sobre um saldo dez vezes maior e opera em sentido oposto. A financeira chegaria a uma estimativa R\$~900 abaixo da referência. Somando os erros de cada operação sem considerar os sinais, a distância chegaria a R\$~1.100.
+
+\subsection*{Por que acompanhar os dois erros?}
+
+Um valor próximo do esperado para a carteira pode resultar de previsões precisas ou da compensação entre erros grandes. A distinção importa porque os níveis regulamentares de provisão devem ser observados por ativo financeiro \citep[art.~80]{bcb2023}. Os R\$~900 do exemplo medem apenas o efeito dos erros de previsão. Para isolar esse efeito, vou manter iguais entre os modelos o saldo de cada contrato e a fração perdida em caso de inadimplência.
+
+Na prática, a financeira precisaria dar outro passo. Suponha que, para uma operação, os níveis regulamentares aplicáveis somem R\$~2.000 e que a instituição apure uma perda esperada de R\$~2.500 em bases comparáveis. Os R\$~500 de excedente teriam de ser registrados separadamente \citep[art.~79, III]{bcb2023}. A simulação ajuda a entender quanto a escolha da PD pode influenciar essa avaliação. Apurar o excedente exigiria considerar também os fluxos de caixa, as recuperações e as regras aplicáveis à operação.
+
+Na leitura inicial da literatura encontrei trabalhos sobre transferência de modelos de crédito, calibração de probabilidades e diferenças entre desempenho preditivo e mensuração de capital \citep{suryanto2022,did2024,xia2022}. A pergunta que ficou para mim foi com que frequência os mesmos métodos trocam de posição quando passo da precisão da PD para o erro em reais. Quero examinar as duas direções dessa troca e registrar quando a falta de dados impede a própria comparação. A revisão ainda está em andamento e poderá revelar outros trabalhos com esse recorte.
+
+\clearpage
+\section{O que aprendi com os primeiros testes}
+
+Antes de definir o experimento principal, fiz dois estudos-piloto. O primeiro permitiu testar a comparação em carteiras simuladas com características que variavam de forma contínua. No segundo, passei a usar perfis construídos com os dados setoriais brasileiros. Três observações desse segundo piloto influenciaram o que proponho investigar.
+
+\textbf{Às vezes falta uma das previsões.} Com cinquenta contratos, em 14 das 128 repetições de avaliação, a regressão logística local ficou indisponível. Se eu considerasse só os casos em que os dois métodos funcionaram, deixaria de fora justamente parte das carteiras com maior dificuldade para estimar o risco. Com 250 contratos, as duas regressões puderam ser estimadas em todas as repetições. Por isso escolhi esse tamanho como referência da comparação contábil. Ele não estabelece um mínimo de contratos para uma instituição real.
+
+\textbf{O tipo de diferença entre as carteiras importa.} Com 250 contratos, a recalibração externa apresentou, em média, melhor previsão individual em seis das oito condições. Nas duas em que a ordem de risco entre grupos se inverteu, o ajuste local teve melhor desempenho. Esse resultado me levou a manter na análise tanto a transferência direta quanto a revisão dos pesos das características. Assim, poderei separar o que se ganha ao aproveitar o modelo externo do que se ganha ao corrigi-lo.
+
+\textbf{A escolha pode mudar quando se olha o valor em reais.} Para evitar que diferenças mínimas decidissem a comparação, contei apenas divergências superiores a 0,001 na pontuação estatística e a 0,25\% do saldo no erro monetário. Com 250 contratos, os critérios favoreceram métodos diferentes em 19 das 128 comparações. Em 14, a recalibração melhorou a previsão individual e aumentou o erro em reais. Nas outras cinco, ocorreu o inverso. Como usei esses resultados para planejar a pesquisa, vou avaliar as hipóteses com novos sorteios.
+
+\subsection*{O que gostaria de discutir com a orientação}
+
+Minha principal dúvida é até onde posso levar a interpretação contábil dos resultados sem observar carteiras reais. Proponho concentrar a dissertação nas condições em que a escolha do modelo de PD faz diferença e na dimensão dessa diferença em reais. Se houver acesso autorizado a dados de uma instituição, gostaria de verificar também se as conclusões se mantêm quando o modelo é aplicado a contratos de um período posterior.
+
+Outra decisão diz respeito à seleção automática. No piloto, quando a regra pôde se abster diante de diferenças pequenas, deixou de escolher em 62,34\% das decisões. Antes de recomendar uma estratégia, preciso entender o que acontece nesses casos. Por isso, proponho manter a seleção automática como extensão. O desenvolvimento de uma ferramenta de apoio ao cálculo da perda e à avaliação da suficiência da provisão ficaria para uma etapa posterior.
+
+\clearpage
+\endgroup
+\printbibliography[category=texto,heading=bibintoc,title={Referências}]
+\end{document}

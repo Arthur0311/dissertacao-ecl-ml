@@ -2,7 +2,7 @@
 
 Pesquisa de mestrado em Controladoria e Contabilidade da UFRGS. Quando uma instituição começa a conceder crédito, em que condições a experiência de outra carteira ajuda a estimar a inadimplência? A pesquisa também investiga se uma previsão mais precisa por contrato reduz o erro da perda estimada em reais.
 
-**Para começar** · [Proposta publicada v7.6](docs/proposta/v7.6/proposta.pdf) · [Apresentação interativa](https://arthur0311.github.io/dissertacao-ecl-ml/) · [Relatório de investigação](docs/investigacao/v7.6/relatorio.pdf)
+**Para começar** · [Proposta vigente v7.6.2](docs/proposta/v7.6.2/proposta.pdf) · [Versão para orientação](docs/proposta/v7.6.2/proposta-para-orientacao.pdf) · [Apresentação interativa (v7.6)](https://arthur0311.github.io/dissertacao-ecl-ml/) · [Relatório de investigação](docs/investigacao/v7.6/relatorio.pdf)
 
 ## Etapas da pesquisa
 

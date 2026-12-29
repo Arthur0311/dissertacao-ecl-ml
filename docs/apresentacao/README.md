@@ -1,6 +1,6 @@
 # Apresentação da proposta de dissertação v7.6
 
-A [página](../index.html) apresenta a [proposta](../proposta/v7.6/proposta.pdf) para discussão com a orientação. O [relatório](../investigacao/v7.6/relatorio.pdf) documenta os ensaios exploratórios. Os dois PDFs estão disponíveis na capa e na seção 11.
+A [página](../index.html) apresenta a [proposta](../proposta/v7.6/proposta.pdf) para discussão com a orientação. O [relatório](../investigacao/v7.6/relatorio.pdf) documenta os ensaios exploratórios. A [versão vigente v7.6.2](../proposta/v7.6.2/proposta.pdf) também está disponível na capa e na seção 11. As remissões às seções da proposta nesta apresentação continuam vinculadas à v7.6.
 
 ## Como usar
 

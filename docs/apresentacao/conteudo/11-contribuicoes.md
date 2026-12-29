@@ -46,4 +46,4 @@ A seleção automática do modelo conforme os dados disponíveis e o teste em um
 O protocolo confirmatório ainda será registrado. A proposta detalha as hipóteses e os critérios de decisão. O relatório documenta os dados públicos, os pilotos e os ensaios de sensibilidade.
 :::
 
-<div class="cta" style="margin-top:16px"><a class="btn pri" target="_blank" rel="noopener" href="proposta/v7.6/proposta.pdf">Proposta · PDF</a><a class="btn" target="_blank" rel="noopener" href="investigacao/v7.6/relatorio.pdf">Relatório · PDF</a></div>
+<div class="cta" style="margin-top:16px"><a class="btn pri" target="_blank" rel="noopener" href="proposta/v7.6.2/proposta.pdf">Proposta vigente v7.6.2 · PDF</a><a class="btn pri" target="_blank" rel="noopener" href="proposta/v7.6/proposta.pdf">Proposta v7.6 (histórica) · PDF</a><a class="btn" target="_blank" rel="noopener" href="investigacao/v7.6/relatorio.pdf">Relatório · PDF</a></div>
