@@ -1,7 +1,7 @@
 # Template LaTeX do PPGCONT/UFRGS
 
 `ppgcont.sty` reproduz a formatação do `MODELO_PROJETO_PPGCONT-UFRGS_2024.doc` e é
-usado pelo [projeto](../projeto/) e pela [dissertação](../dissertacao/). Mudou uma
+usado pelo [projeto](../05-qualificacao) e pela [dissertação](../06-dissertacao). Mudou uma
 regra de formatação? Altere só este arquivo.
 
 ## O que o template aplica

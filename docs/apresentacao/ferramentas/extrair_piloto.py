@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 base = Path(__file__).resolve().parents[1]
-arquivo = base.parents[1] / "experiments/piloto-v73/resultados/avaliacao/replicacoes.csv"
+arquivo = base.parents[1] / "04-experimentos/execucoes/piloto-v73/resultados/avaliacao/replicacoes.csv"
 blocos = {}
 with arquivo.open(encoding="utf-8-sig", newline="") as entrada:
     for r in csv.DictReader(entrada):

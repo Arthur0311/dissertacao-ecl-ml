@@ -28,8 +28,8 @@ A média de eventos usa as 16 tentativas de cada condição. Para as barras e os
 
 Para reconstruir a página na raiz do repositório, execute `python docs/apresentacao/build.py`. A construção usa a biblioteca padrão do Python. Ela gera `docs/index.html` e `docs/apresentacao/apresentacao-fragmento-artefato.html`. Os dados ficam incorporados no HTML. Para abrir os links localmente, mantenha os PDFs nos caminhos relativos da pasta `docs`.
 
-A atualização dos dados é uma etapa separada. Com o arquivo `experiments/piloto-v73/resultados/avaliacao/replicacoes.csv` do pacote de reprodução na raiz, execute `python docs/apresentacao/ferramentas/extrair_piloto.py` e reconstrua o HTML. Os demais ensaios e o protocolo de confirmação estão descritos no relatório.
+A atualização dos dados é uma etapa separada. Com o arquivo `04-experimentos/execucoes/piloto-v73/resultados/avaliacao/replicacoes.csv` do pacote de reprodução na raiz, execute `python docs/apresentacao/ferramentas/extrair_piloto.py` e reconstrua o HTML. Os demais ensaios e o protocolo de confirmação estão descritos no relatório.
 
 ## Versões anteriores
 
-As apresentações da v3, da v4 e da v5 estão no histórico do Git (ver [acervo histórico](../historico/README.md)). A [apresentação da v2](../historico/2026-11-06-v2/docs/index.html) foi preservada em cópia integral. Todas contêm formulações superadas.
+As apresentações da v3, da v4 e da v5 estão no histórico do Git (ver [acervo histórico](../../99-historico/README.md)). A [apresentação da v2](../../99-historico/2026-11-06-v2/docs/index.html) foi preservada em cópia integral. Todas contêm formulações superadas.

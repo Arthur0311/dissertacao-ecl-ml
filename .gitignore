@@ -23,8 +23,8 @@ dist/
 .ipynb_checkpoints/
 
 # Experimentos: artefatos pesados
-experiments/**/models/
-experiments/**/outputs/
+04-experimentos/execucoes/**/models/
+04-experimentos/execucoes/**/outputs/
 mlruns/
 
 # Sistema e editores
@@ -34,16 +34,14 @@ Thumbs.db
 .idea/
 *.log
 
-# Bibliografia: exceções restritas; data/ continua protegida
-!literature/raw/*.xlsx
-!literature/processed/*.xlsx
-!literature/analysis/*.xlsx
-
-# Web of Science: registros completos e resumos ficam só no disco (repositório público)
+# Apenas planilhas públicas da revisão. Exportações e resumos ficam locais.
+!01-pesquisa-bibliografica/processed/triagem_estudos.xlsx
+!01-pesquisa-bibliografica/analysis/matriz-extracao.xlsx
+!01-pesquisa-bibliografica/analysis/lista_estudo_versionada.xlsx
+01-pesquisa-bibliografica/raw/*
+!01-pesquisa-bibliografica/raw/README.md
+!01-pesquisa-bibliografica/raw/.gitkeep
+01-pesquisa-bibliografica/processed/*.jsonl
 literature/raw/*.bib
-literature/raw/*.xls
-literature/processed/wos_consolidado.xlsx
-literature/processed/wos_deduplicado.xlsx
-literature/processed/registros_unicos.jsonl
-literature/analysis/lista_estudo_priorizada.xlsx
+literature/processed/*.jsonl
 ~$*
